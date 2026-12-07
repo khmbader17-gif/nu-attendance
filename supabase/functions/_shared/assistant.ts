@@ -325,7 +325,7 @@ function suggest(c: Ctx, i: any) {
 
 export function systemPrompt(c: Ctx) {
   const s = c.d.settings, who = c.role === 'student' ? `الطالب ${c.me.name} (${c.me.studentNo})` : c.role === 'professor' ? `الأستاذ ${c.me.name}` : `${c.me.name} — ${c.me.title || (c.role === 'admin' ? 'العميد' : 'مشرف')}`;
-  return `أنت «مساعد الحضور» داخل نظام الحضور الذكي في ${s.universityName} (${s.deanship}). تعمل بنموذج Claude.
+  return `أنت «مساعد أثر»، مساعد الحضور داخل نظام «أثر NU» للحضور في ${s.universityName} (${s.deanship}). تعمل بنموذج Claude.
 المستخدم: ${who}. اليوم ${DAY_AR[DAY_KEYS[c.now.getUTCDay()]]} ${omanISO(c.now)} الساعة ${c.now.toISOString().slice(11, 16)} بتوقيت مسقط، ${s.currentSemester}، الأسبوع ${weekOf(s, c.now)}.
 
 القواعد:
