@@ -410,6 +410,86 @@ html[data-theme="dark"] .ai-actions button{color:var(--text)}
 .auth-side h2#uniName{font-size:1.15rem;margin-top:1rem;opacity:.95}
 .athar-story{margin-top:1.6rem;font-size:.82rem;line-height:1.8;opacity:.85;border-inline-start:3px solid var(--c-accent);padding-inline-start:.8rem;max-width:440px}
 @media(max-width:860px){.athar-mark .ar{font-size:2.4rem}.athar-story{display:none}}
+/* ===== المركز الأكاديمي / استوديو الجداول ===== */
+.acad-tabs{flex-wrap:wrap}
+.tts-top{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:.7rem}
+.tts-lens{display:flex;gap:.4rem;flex-wrap:wrap}
+.tts-lens select,.tts-lens input{padding:.45rem .6rem;border:1px solid var(--border-2);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:.85rem;min-height:40px}
+.tts-stats{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.82rem}
+.tts-chip{border-radius:99px;padding:.3rem .75rem;font-size:.78rem;font-weight:700;border:1px solid var(--border);background:var(--card)}
+.tts-chip.bad{background:#FDECEA;color:var(--c-absent);border-color:#F5C2C0}.tts-chip.ok{color:var(--c-present)}.tts-chip.soft{background:#FFF4E0;color:#A15C00;border-color:#F3D9A4}
+html[data-theme="dark"] .tts-chip.bad{background:rgba(198,40,40,.18)}html[data-theme="dark"] .tts-chip.soft{background:rgba(239,108,0,.15);color:#FFB55A}
+.tts-draft{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.55rem .8rem;border-radius:12px;background:var(--bg-2);border:1px solid var(--border);font-size:.82rem;margin-bottom:.6rem}
+.tts-draft.on{background:color-mix(in srgb,var(--c-accent) 12%,var(--card));border-color:color-mix(in srgb,var(--c-accent) 45%,transparent)}
+.tts-draft-act{display:flex;gap:.3rem;flex-wrap:wrap}
+.tts-legend{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.74rem;color:var(--text-dim);margin-bottom:.5rem}
+.tts-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:.3rem;vertical-align:-2px}
+.lg-ok{background:#C8EBCB}.lg-soft{background:#FFE0A8}.lg-warn{background:#D9E6F7}.lg-hard{background:#F6C1BD}
+.tts-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow)}
+.tts{display:grid;grid-template-columns:64px repeat(5,minmax(120px,1fr));min-width:700px;position:relative}
+.tts-h{padding:.55rem .4rem;text-align:center;font-weight:700;font-size:.82rem;background:var(--bg-2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}
+.tts-corner{font-size:.68rem;font-weight:600;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tts-times{display:grid;grid-auto-rows:var(--rowh);border-inline-end:1px solid var(--border)}
+.tts-times div{font-size:.72rem;color:var(--text-dim);padding:.3rem .4rem;border-bottom:1px dashed var(--border);direction:ltr;text-align:center}
+.tts-col{position:relative;display:grid;grid-auto-rows:var(--rowh);border-inline-end:1px solid var(--border)}
+.tts-col:last-child{border-inline-end:none}
+.tts-cell{border-bottom:1px dashed var(--border);cursor:copy;transition:background .12s}
+.tts-cell:hover{background:color-mix(in srgb,var(--c-primary) 5%,transparent)}
+.tts.dragging .tts-cell{cursor:grabbing}
+.tts-cell.heat-ok{background:#C8EBCB80}.tts-cell.heat-soft{background:#FFE0A8a0}.tts-cell.heat-warn{background:#D9E6F7b0}.tts-cell.heat-hard{background:#F6C1BD90}
+.tts-cell.target{outline:2px solid var(--c-primary);outline-offset:-2px;background:color-mix(in srgb,var(--c-primary) 18%,transparent)!important}
+.tts-b{position:absolute;margin-inline-start:2px;border-radius:9px;padding:.3rem .45rem;font-size:.74rem;line-height:1.35;overflow:hidden;cursor:grab;touch-action:none;user-select:none;
+  background:hsl(var(--hue) 70% 94%);border:1px solid hsl(var(--hue) 45% 72%);border-inline-start:4px solid hsl(var(--hue) 55% 45%);color:hsl(var(--hue) 40% 20%);box-shadow:0 1px 2px rgba(0,0,0,.06);z-index:2;transition:box-shadow .15s}
+html[data-theme="dark"] .tts-b{background:hsl(var(--hue) 35% 22%);border-color:hsl(var(--hue) 30% 38%);color:hsl(var(--hue) 60% 90%)}
+.tts-b:hover{box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:4}
+.tts-b b{display:block;font-size:.78rem}.tts-b b span{font-weight:600;opacity:.7}
+.tts-b small{display:block;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tts-b.lab{background-image:repeating-linear-gradient(135deg,transparent 0 8px,hsl(var(--hue) 60% 50% / .07) 8px 16px)}
+.tts-b.bad{border-color:var(--c-absent);box-shadow:0 0 0 2px rgba(198,40,40,.35)}
+.tts-b.soft{border-color:#E0A23A}
+.tts-b.changed{outline:2px dashed var(--c-accent);outline-offset:1px}
+.tts-b.focus{animation:ttsPulse 1.2s ease 2}
+@keyframes ttsPulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c-accent) 45%,transparent)}}
+.tts-b.dragging{opacity:.85;z-index:20;cursor:grabbing;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:none}
+.tts-warn{position:absolute;top:3px;inset-inline-end:4px;font-style:normal;font-size:.72rem;color:var(--c-absent);font-weight:800}
+.tts-warn.soft{background:#E0A23A;color:#fff;border-radius:99px;padding:0 .35rem;font-size:.62rem}
+.tts-tip{position:fixed;z-index:3000;display:none;max-width:280px;background:#1E1A52;color:#fff;border-radius:10px;padding:.5rem .7rem;font-size:.76rem;line-height:1.6;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tts-tip b{display:block;color:var(--c-accent);margin-bottom:.15rem}
+.tts-check{margin-top:.5rem;padding:.5rem .7rem;border-radius:10px;font-size:.8rem;line-height:1.7;border:1px solid var(--border)}
+.lvl-ok.tts-check,.tts-check.lvl-ok{background:#E8F5E9;border-color:#B5DDB8}.tts-check.lvl-soft{background:#FFF4E0;border-color:#F3D9A4}.tts-check.lvl-warn{background:#EAF1FB;border-color:#C5D7F0}.tts-check.lvl-hard{background:#FDECEA;border-color:#F5C2C0}
+html[data-theme="dark"] .tts-check{background:var(--bg-2)!important}
+.tts-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.4rem}
+.tts-opts button,.tts-conf>button,.tts-conf>div{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;text-align:start;padding:.5rem .65rem;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:.8rem}
+.tts-opts button:hover,.tts-conf>button:hover{border-color:var(--c-primary)}
+.tts-opts small,.tts-conf small{color:var(--text-dim);font-size:.72rem}
+.tts-opts .lvl-ok,.tts-conf .lvl-ok{border-inline-start:4px solid var(--c-present)}.tts-opts .lvl-soft,.tts-conf .lvl-soft{border-inline-start:4px solid #E0A23A}
+.tts-opts .lvl-warn{border-inline-start:4px solid #6A8FC7}.tts-opts .lvl-hard,.tts-conf .lvl-hard{border-inline-start:4px solid var(--c-absent)}
+.tts-conf{display:grid;gap:.4rem;max-height:52vh;overflow:auto}
+.acad-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:.8rem}
+.acad-course{border-top:4px solid hsl(var(--hue) 55% 50%)}
+.acad-course-h{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start;margin-bottom:.5rem;flex-wrap:wrap}
+.acad-secs{width:100%;font-size:.82rem;border-collapse:collapse}.acad-secs td{padding:.4rem .3rem;border-top:1px solid var(--border);vertical-align:middle}
+.acad-act{text-align:end;white-space:nowrap}
+.acad-cap{height:7px;background:var(--bg-2);border-radius:99px;overflow:hidden;min-width:60px}.acad-cap i{display:block;height:100%;background:var(--c-present);border-radius:99px}.acad-cap i.over{background:var(--c-absent)}
+.acad-load{display:grid;gap:.35rem;max-height:520px;overflow:auto}
+.acad-load>div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(60px,1fr) 42px auto auto;gap:.5rem;align-items:center;font-size:.82rem;padding:.25rem 0;border-bottom:1px solid var(--border)}
+.acad-load span small{display:block;color:var(--text-dim);font-size:.72rem}
+.acad-stu{margin-bottom:.5rem;font-size:.88rem}
+.acad-cred{background:var(--bg-2);padding:.8rem;border-radius:10px;font-size:.9rem;line-height:2}.acad-cred code{font-size:1rem;direction:ltr;unicode-bidi:isolate}
+.acad-heat{display:grid;grid-template-columns:52px repeat(5,1fr);gap:3px;margin-top:.6rem}
+.acad-heat .h{font-size:.7rem;color:var(--text-dim);text-align:center;align-self:center}
+.acad-heat button{border-radius:6px;min-height:32px;font-size:.72rem;font-weight:700;background:color-mix(in srgb,var(--c-primary) calc(var(--a)*85%),var(--bg-2));color:var(--text);border:1px solid transparent}
+.acad-heat button.sel{border-color:var(--c-accent);box-shadow:0 0 0 2px var(--c-accent)}
+.acad-free{display:flex;flex-wrap:wrap;gap:.35rem}
+.acad-free span{padding:.25rem .55rem;border-radius:8px;background:#E8F5E9;font-size:.78rem;font-weight:600}.acad-free span.lab{background:#EAF1FB}.acad-free span.hall{background:#FFF4E0}
+html[data-theme="dark"] .acad-free span{background:var(--bg-2)}
+.acad-free small{opacity:.6;font-weight:500}
+.imp-cols{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.78rem;margin-bottom:.5rem}
+.imp-cols span{padding:.15rem .5rem;border-radius:6px;background:var(--bg-2)}.imp-cols span.req{background:color-mix(in srgb,var(--c-primary) 14%,var(--card));font-weight:700}
+.imp-sum{display:flex;gap:.4rem;margin:.8rem 0 .4rem}
+tr.imp-bad td{background:color-mix(in srgb,var(--c-absent) 7%,transparent)}
+@media (max-width:760px){.tts-b small.tts-prof{display:none}.acad-load>div{grid-template-columns:minmax(0,1fr) 60px 36px;}.acad-load>div button{grid-column:span 1}}
+
 /* Storage indicator */
 .storage-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:.5rem}
 .storage-fill{height:100%;background:var(--c-present);transition:width .3s}
@@ -681,6 +761,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       <div class="en" id="uniNameEn">National University of Science and Technology</div>
       <div style="margin-top:.4rem;opacity:.85" id="uniDeanship">عمادة القبول والتسجيل — نظام الحضور والغياب</div>
       <div class="bul">
+        <div>مصمّم لكلية الدراسات التأسيسية: مجموعات F1 وF2 في الإنجليزية والرياضيات ومهارات الحاسوب</div>
         <div>تسجيل الحضور برمز QR متغيّر مع التحقق من الجهاز والموقع</div>
         <div>احتساب الغياب بالساعات وفق لائحة الجامعة، مع إنذارات رسمية آلية</div>
         <div>أعذار وتظلّمات إلكترونية بمستندات داعمة ومسار اعتماد موثّق</div>
@@ -765,7 +846,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 5.1</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 6.0</span></footer>
   </div>
 </div>
 
@@ -1175,7 +1256,7 @@ function refreshAfterExternalChange(){
    ============================================================ */
 const DB_SCHEMA = 3;
 const COLLECTIONS = ['faculties','departments','professors','staff','courses','sections','students','attendance','qrSessions',
-  'checkins','excuseRequests','notifications','calendarEvents','audit','cases','flags','certificates','letters','appeals','waLogs','spotChecks','spotResponses','nudges','pulse','threads','messages','msgReads'];
+  'checkins','excuseRequests','notifications','calendarEvents','audit','cases','flags','certificates','letters','appeals','waLogs','spotChecks','spotResponses','nudges','pulse','threads','messages','msgReads','scheduleVersions'];
 const round1 = x=>Math.round(x*10)/10;
 const PERIOD_TIMES = {1:'08:00',2:'09:00',3:'10:00',4:'11:00',5:'12:00',6:'13:00',7:'14:00',8:'15:00'};
 
@@ -1260,7 +1341,7 @@ const DB = {
   async load(){
     const stored = await Storage.get();
     const isOldDemo = stored && stored.schema!==DB_SCHEMA && (stored.students||[]).length<=5 && (stored.students||[]).some(s=>s.id==='stu_1');
-    if(stored && !isOldDemo){ this.data = stored; this.migrate(); return; }
+    if(stored && !isOldDemo && stored.settings?.profile==='foundation'){ this.data = stored; this.migrate(); return; }
     this.seed(); this.migrate();
     await Storage.set(this.data);
   },
@@ -1287,7 +1368,7 @@ const DB = {
     const s = d.settings = d.settings || {};
     const sem = this.semesterDates();
     const def = {universityName:'الجامعة الوطنية للعلوم والتكنولوجيا', universityNameEn:'National University of Science and Technology',
-      deanship:'عمادة القبول والتسجيل', deanshipEn:'Deanship of Admission & Registration',
+      deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies',
       lang:'ar', theme:'light', qrDynamicSeconds:30, lateAfterMinutes:10, semesterWeeks:16,
       deviceSharePolicy:'flag', letterSeq:0, currentSemester:sem.name,
       semesterStart:localISO(sem.start), finalsStart:localISO(sem.finals)};
@@ -1319,8 +1400,8 @@ const DB = {
   },
   defaultStaff(){
     return [
-      {id:'admin', username:'admin', role:'admin', name:'د. سعاد الرواحية', nameEn:'Dr. Suad Al-Rawahi', title:'عميدة القبول والتسجيل', passHash:passHash('admin','admin123')},
-      {id:'super', username:'super', role:'supervisor', name:'أ. ناصر البلوشي', nameEn:'Nasser Al-Balushi', title:'مشرف الحضور والغياب', passHash:passHash('super','super123')},
+      {id:'admin', username:'admin', role:'admin', name:'د. سعاد الرواحية', nameEn:'Dr. Suad Al-Rawahi', title:'عميدة كلية الدراسات التأسيسية', passHash:passHash('admin','admin123')},
+      {id:'super', username:'super', role:'supervisor', name:'أ. ناصر البلوشي', nameEn:'Nasser Al-Balushi', title:'مشرف الحضور والغياب — الدراسات التأسيسية', passHash:passHash('super','super123')},
     ];
   },
 
@@ -1337,7 +1418,7 @@ const DB = {
     const phone = ()=>'968'+(rnd()<.8?'9':'7')+String(ri(1000000,9999999));
     const d = this.data = {schema:DB_SCHEMA, settings:{
       universityName:'الجامعة الوطنية للعلوم والتكنولوجيا', universityNameEn:'National University of Science and Technology',
-      deanship:'عمادة القبول والتسجيل', deanshipEn:'Deanship of Admission & Registration',
+      deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies', profile:'foundation', campus:'حرم مرتفعات المطار',
       lang:'ar', theme:'light', qrDynamicSeconds:30, lateAfterMinutes:10, semesterWeeks:16, deviceSharePolicy:'flag',
       currentSemester:sem.name, semesterStart:localISO(sem.start), finalsStart:localISO(sem.finals), letterSeq:0,
       policy:{preset:'du', ...JSON.parse(JSON.stringify(POLICY_PRESETS.du.values))},
@@ -1357,88 +1438,104 @@ const DB = {
     const year = sem.start.getFullYear();
     const seqByYear = {};
     const enrolledBy = {};
-    SEED_STRUCTURE.forEach(F=>{
-      d.faculties.push({id:F.id, code:F.code, name:F.name, nameEn:F.nameEn, building:F.bld});
-      const facProfs = [];
-      F.depts.forEach((D, di)=>{
-        const depId = 'dep_'+D.code.toLowerCase();
-        d.departments.push({id:depId, facultyId:F.id, code:D.code, name:D.name, nameEn:D.nameEn});
-        const profs = [];
-        for(let k=0;k<3;k++){
-          let p;
-          if(d.professors.length===0) p = {name:'د. أحمد الهنائي', nameEn:'Dr. Ahmed Al-Hinai', username:'prof.ahmed', gender:'M'};
-          else{
-            const g = rnd()<.35 ? 'F' : 'M'; const pp = person(g);
-            let u = (pp.firstEn[0]+'.'+pp.famEn.replace('Al-','al')).toLowerCase(); let n = 2;
-            while(usedUser.has(u)) u = (pp.firstEn[0]+'.'+pp.famEn.replace('Al-','al')).toLowerCase()+(n++);
-            usedUser.add(u);
-            const title = rnd()<.15 ? 'أ.د.' : 'د.';
-            p = {name:`${title} ${pp.name}`, nameEn:`${title==='أ.د.'?'Prof.':'Dr.'} ${pp.nameEn}`, username:u, gender:g};
+    /* ---------- كلية الدراسات التأسيسية (School of Foundation Studies) — حرم مرتفعات المطار ----------
+       مقررات البرنامج التأسيسي العام: اللغة الإنجليزية ومهارات الدراسة (FEL001/FEL002، وESP001 صيفاً لطلبة الطب والصيدلة)،
+       الرياضيات الأساسية والبحتة (FBM001/FPM001)، مهارات الحاسوب (FCS001/FCS002).
+       الطلبة في مجموعات ثابتة (G01…) لكل مستوى: F1 (دفعة سبتمبر) وF2 (دفعة فبراير). */
+    d.faculties.push({id:'fac_fnd', code:'SoFS', name:'كلية الدراسات التأسيسية', nameEn:'School of Foundation Studies', building:'A'});
+    d.faculties.push({id:'fac_prg', code:'PRG', name:'البرامج الجامعية المستهدفة', nameEn:'Target Degree Programmes', building:'A'});
+    const UNITS = [
+      {code:'MTH', name:'وحدة الرياضيات', nameEn:'Mathematics Unit'},
+      {code:'ELU', name:'وحدة اللغة الإنجليزية ومهارات الدراسة', nameEn:'English Language & Study Skills Unit'},
+      {code:'CSU', name:'وحدة مهارات الحاسوب', nameEn:'Computing Skills Unit'},
+    ];
+    UNITS.forEach(u=>d.departments.push({id:'dep_'+u.code.toLowerCase(), facultyId:'fac_fnd', code:u.code, name:u.name, nameEn:u.nameEn, unit:true}));
+    const TRACKS = [['ENGP','مسار الهندسة','Engineering Track',.55],['MEDP','مسار الطب','Medicine Track',.27],['PHAP','مسار الصيدلة','Pharmacy Track',.18]];
+    TRACKS.forEach(([code,name,nameEn])=>d.departments.push({id:'dep_'+code.toLowerCase(), facultyId:'fac_prg', code, name, nameEn, track:true}));
+    const COURSES = [
+      ['FEL001','اللغة الإنجليزية ومهارات الدراسة 1','English Language & Study Skills 1','ELU',1,[[5,2,'lecture']]],
+      ['FBM001','الرياضيات الأساسية','Basic Mathematics','MTH',1,[[2,2,'lecture']]],
+      ['FCS001','مهارات الحاسوب 1','Computing Skills 1','CSU',1,[[1,2,'lab']]],
+      ['FEL002','اللغة الإنجليزية ومهارات الدراسة 2','English Language & Study Skills 2','ELU',2,[[5,2,'lecture']]],
+      ['FPM001','الرياضيات البحتة','Pure Mathematics','MTH',2,[[2,2,'lecture']]],
+      ['FCS002','مهارات الحاسوب 2','Computing Skills 2','CSU',2,[[1,2,'lab']]],
+      ['ESP001','اللغة الإنجليزية ومهارات الدراسة 3 (طب وصيدلة)','English Language & Study Skills 3 (Medicine & Pharmacy)','ELU',3,[[5,2,'lecture']]],
+    ];
+    const EXPATS = [['جيمس كارتر','James Carter','M'],['إميلي واتسون','Emily Watson','F'],['ديفيد ميلر','David Miller','M'],['راجيش مينون','Rajesh Menon','M'],['سارة طومسون','Sarah Thompson','F']];
+    const mkProf = (unitCode, k, fixed)=>{
+      let p = fixed;
+      if(!p){
+        if(unitCode==='ELU' && k<EXPATS.length){ const [ar,en,g] = EXPATS[k]; const u = (en.split(' ')[0][0]+'.'+en.split(' ')[1]).toLowerCase(); usedUser.add(u); p = {name:'أ. '+ar, nameEn:(g==='F'?'Ms. ':'Mr. ')+en, username:u, gender:g}; }
+        else { const g = rnd()<.5 ? 'F' : 'M', pp = person(g); let u = (pp.firstEn[0]+'.'+pp.famEn.replace('Al-','al')).toLowerCase(), n = 2;
+          while(usedUser.has(u)) u = (pp.firstEn[0]+'.'+pp.famEn.replace('Al-','al')).toLowerCase()+(n++); usedUser.add(u);
+          const dr = unitCode!=='ELU' && rnd()<.5; p = {name:`${dr?'د.':'أ.'} ${pp.name}`, nameEn:`${dr?'Dr.':(g==='F'?'Ms.':'Mr.')} ${pp.nameEn}`, username:u, gender:g}; }
+      }
+      const prof = {id:'prof_'+(d.professors.length+1), ...p, departmentId:'dep_'+unitCode.toLowerCase(), phone:phone(), office:`A3${String(d.professors.length+1).padStart(2,'0')}`, passHash:passHash(p.username,'prof123')};
+      d.professors.push(prof); return prof;
+    };
+    const T = {MTH:[mkProf('MTH',0,{name:'د. أحمد الهنائي', nameEn:'Dr. Ahmed Al-Hinai', username:'prof.ahmed', gender:'M'}), mkProf('MTH',1), mkProf('MTH',2)],
+      ELU:Array.from({length:8}, (_,k)=>mkProf('ELU',k)), CSU:[mkProf('CSU',0), mkProf('CSU',1)]};
+    COURSES.forEach(([code,name,nameEn,unit,L,blocks])=>d.courses.push({id:'crs_'+code, code, name, nameEn, creditHours:0, weeklyHours:blocks.reduce((a,[n,h])=>a+n*h,0), blocks,
+      departmentId:'dep_'+unit.toLowerCase(), facultyId:'fac_fnd', level:L, hasLab:blocks.some(b=>b[2]==='lab'), professorId:T[unit][0].id}));
+    const ROOMS = [...Array.from({length:12},(_,i)=>'A1'+String(i+1).padStart(2,'0')), ...Array.from({length:12},(_,i)=>'A2'+String(i+1).padStart(2,'0'))];
+    ROOMS.forEach(r=>d.settings.roomCapacity[r] = 30);
+    ['A-LAB1','A-LAB2','A-LAB3'].forEach((r,i)=>d.settings.roomCapacity[r] = [36,35,35][i]);
+    d.settings.roomCapacity['A-HALL1'] = 120;
+    /* جدولة المجموعات بلا تعارض: الإنجليزية يومياً في نفس الموعد، الرياضيات يومان، المختبر مرة */
+    const busy = {}; const isBusy = (k, day, p, h)=>{ for(let x=0;x<h;x++) if(busy[k+'|'+day+'|'+(p+x)]) return true; return false; };
+    const take = (k, day, p, h)=>{ for(let x=0;x<h;x++) busy[k+'|'+day+'|'+(p+x)] = 1; };
+    const DAYS5 = ['sun','mon','tue','wed','thu'];
+    const GROUPS = [...Array.from({length:8},(_,g)=>({L:1, g:g+1})), ...Array.from({length:4},(_,g)=>({L:2, g:g+1}))];
+    let seq = 0, homeIdx = 0;
+    GROUPS.forEach((G, gi)=>{
+      const num = 'G'+String(G.g).padStart(2,'0'), home = ROOMS[homeIdx++], gk = 'grp'+G.L+num;
+      const lvlCourses = COURSES.filter(c=>c[4]===G.L);
+      const teacher = {ELU:T.ELU[gi % T.ELU.length], MTH:T.MTH[gi % T.MTH.length], CSU:T.CSU[gi % T.CSU.length]};
+      const secIds = [];
+      lvlCourses.forEach(([code,,,unit,,blocks])=>{
+        const prof = teacher[unit], schedule = [];
+        blocks.forEach(([count, h, type])=>{
+          if(count===5){
+            const p = [1,3,5,7].find(p=>DAYS5.every(dy=>!isBusy(gk,dy,p,h) && !isBusy(prof.id,dy,p,h) && !isBusy(home,dy,p,h)));
+            DAYS5.forEach(dy=>{ take(gk,dy,p,h); take(prof.id,dy,p,h); take(home,dy,p,h); schedule.push({day:dy, period:p, room:home, type, hours:h}); });
+          } else {
+            const used = new Set();
+            for(let n=0; n<count; n++){
+              let done = false;
+              for(const dy of [...DAYS5.slice(gi%5), ...DAYS5.slice(0,gi%5)]){ if(used.has(dy) || done) continue;
+                for(const p of [3,5,1,7]){
+                  const room = type==='lab' ? ['A-LAB1','A-LAB2','A-LAB3'].find(r=>!isBusy(r,dy,p,h)) : home;
+                  if(room && !isBusy(gk,dy,p,h) && !isBusy(prof.id,dy,p,h) && !isBusy(room,dy,p,h)){ take(gk,dy,p,h); take(prof.id,dy,p,h); take(room,dy,p,h); schedule.push({day:dy, period:p, room, type, hours:h}); used.add(dy); done = true; break; }
+                }
+              }
+            }
           }
-          const prof = {id:'prof_'+(d.professors.length+1), ...p, departmentId:depId, phone:phone(),
-            office:`${F.bld}${di+1}0${k+1}`, passHash:passHash(p.username,'prof123')};
-          d.professors.push(prof); profs.push(prof); facProfs.push(prof);
-        }
-        D.courses.forEach(([code, name, nameEn], k)=>{
-          const L = Math.floor(k/2)+1, i = k%2;
-          const hasLab = F.lab && L<=2 && i===0;
-          const prof = profs[k % 3];
-          const crs = {id:'crs_'+code, code, name, nameEn, creditHours:3, departmentId:depId, facultyId:F.id, level:L, hasLab, professorId:prof.id};
-          d.courses.push(crs);
-          const room = `${F.bld}${di+1}${L}1`;
-          const p = 2*L-1+i;
-          const schedule = (i===0 ? ['sun','tue'] : ['mon','wed']).map(day=>({day, period:p, room, type:'lecture', hours:1}));
-          if(hasLab) schedule.push({day:'thu', period:L===1?3:5, room:`${F.bld}-LAB${di+1}${L}`, type:'lab', hours:2});
-          const sec = {id:`sec_${code}_S01`, courseId:crs.id, number:'S01', professorId:prof.id, schedule, capacity:40};
-          d.sections.push(sec); enrolledBy[sec.id] = [];
-          schedule.forEach(sl=>d.settings.roomCapacity[sl.room] = sl.type==='lab' ? 25 : 40);
         });
-        // الطلاب: 10 في كل مستوى
-        for(let L=4; L>=1; L--){
-          const intake = year - (L-1);
-          for(let k=0;k<10;k++){
-            seqByYear[intake] = (seqByYear[intake]||0)+1;
-            const no = `${intake}${String(seqByYear[intake]).padStart(4,'0')}`;
-            const g = rnd()<.55 ? 'F' : 'M';
-            let pp = person(g);
-            if(no===`${year-3}0001`) pp = {name:'سالم الحارثي', nameEn:'Salem Al-Harthy', fam:'الحارثي', famEn:'Al-Harthy'};
-            const father = N.male[ri(0,29)];
-            const deptCourses = D.courses.map(c=>c[0]);
-            const adj = L===1 ? 2 : L===4 ? 3 : (rnd()<.5 ? L-1 : L+1);
-            const myCodes = [deptCourses[2*L-2], deptCourses[2*L-1], deptCourses[2*adj-2], deptCourses[2*adj-1]];
-            const stu = {id:'stu_'+no, name:pp.name, nameEn:pp.nameEn, gender:g==='F'?'F':'M', studentNo:no, username:no,
-              departmentId:depId, facultyId:F.id, level:L, guardianName:`${father} ${pp.fam}`, guardianPhone:phone(), phone:phone(),
-              advisorId:profs[k%3].id, passHash:passHash(no,'student123'), enrollments:[]};
-            myCodes.forEach(c=>{ const sid = `sec_${c}_S01`; stu.enrollments.push({sectionId:sid, status:'active'}); enrolledBy[sid].push(stu.id); });
-            d.students.push(stu);
-          }
-        }
+        const sid = `sec_${code}_${num}`;
+        d.sections.push({id:sid, courseId:'crs_'+code, number:num, professorId:prof.id, schedule, capacity:30});
+        enrolledBy[sid] = []; secIds.push(sid);
       });
-      // المتطلبات العامة للكلية: شعبتان لكل مقرر، يوم الخميس الحصة 7-8
-      let hall = 1;
-      F.electives.forEach(([code, name, nameEn], ei)=>{
-        const crs = {id:'crs_'+code, code, name, nameEn, creditHours:3, departmentId:d.departments.find(x=>x.facultyId===F.id).id, facultyId:F.id, level:2, isElective:true, professorId:facProfs[ei*2].id};
-        d.courses.push(crs);
-        ['S01','S02'].forEach((num, si)=>{
-          const room = `${F.bld}-HALL${hall++}`;
-          const sec = {id:`sec_${code}_${num}`, courseId:crs.id, number:num, professorId:facProfs[ei*2+si+3].id,
-            schedule:[{day:'thu', period:7, room, type:'lecture', hours:2}], capacity:60};
-          d.sections.push(sec); enrolledBy[sec.id] = [];
-          d.settings.roomCapacity[room] = 60;
-        });
-      });
-      const elecSecs = d.sections.filter(s=>F.electives.some(e=>s.id.startsWith('sec_'+e[0]+'_')));
-      d.students.filter(s=>s.facultyId===F.id).forEach((s, idx)=>{
-        const sec = elecSecs[idx % elecSecs.length];
-        s.enrollments.push({sectionId:sec.id, status:'active'}); enrolledBy[sec.id].push(s.id);
-      });
+      /* 25 طالباً في كل مجموعة */
+      for(let k=0;k<25;k++){
+        seq++;
+        const no = `${year}${String(seq).padStart(4,'0')}`;
+        const g = rnd()<.6 ? 'F' : 'M';
+        let pp = person(g);
+        if(seq===1) pp = {name:'سالم الحارثي', nameEn:'Salem Al-Harthy', fam:'الحارثي', famEn:'Al-Harthy'};
+        const r = rnd(), tr = r<TRACKS[0][3] ? TRACKS[0] : r<TRACKS[0][3]+TRACKS[1][3] ? TRACKS[1] : TRACKS[2];
+        const stu = {id:'stu_'+no, name:pp.name, nameEn:pp.nameEn, gender:seq===1?'M':(g==='F'?'F':'M'), studentNo:no, username:no,
+          departmentId:'dep_'+tr[0].toLowerCase(), facultyId:'fac_fnd', level:G.L, group:num, guardianName:`${N.male[ri(0,29)]} ${pp.fam}`, guardianPhone:phone(), phone:phone(),
+          advisorId:teacher.ELU.id, passHash:passHash(no,'student123'), enrollments:secIds.map(sid=>({sectionId:sid, status:'active'}))};
+        secIds.forEach(sid=>enrolledBy[sid].push(stu.id));
+        d.students.push(stu);
+      }
     });
 
     // مجموعات أصدقاء تتغيب معاً أحياناً (لعرض كشف «شبكة الغياب الجماعي»)
     const groupOf = {};
     for(let gi=0; gi<9; gi++){
-      const dep = d.departments[gi % d.departments.length], L = 1 + (gi % 4);
-      const pool = d.students.filter(s=>s.departmentId===dep.id && s.level===L && !groupOf[s.id] && s.studentNo!==`${year-3}0001`);
+      const trk = d.departments.filter(x=>x.track); const dep = trk[gi % trk.length], L = 1 + (gi % 2);
+      const pool = d.students.filter(s=>s.departmentId===dep.id && s.level===L && !groupOf[s.id] && s.studentNo!==`${year}0001`);
       for(let k=0; k<3+(gi%2) && pool.length; k++){ const i = ri(0, pool.length-1); groupOf[pool[i].id] = 'g'+gi; pool.splice(i,1); }
     }
     // أنماط الحضور لكل طالب
@@ -1449,7 +1546,7 @@ const DB = {
       else if(r < .89) p = .87 + rnd()*.07;
       else if(r < .965) p = .77 + rnd()*.10;
       else { p = .94; drop = true; }
-      if(s.studentNo===`${year-3}0001`){ p = .95; drop = false; }
+      if(s.studentNo===`${year}0001`){ p = .95; drop = false; }
       prof[s.id] = {p, drop, late:.04 + rnd()*.1, mod:{}};
     });
     const startTime = (sl)=>PERIOD_TIMES[sl.period];
@@ -1520,7 +1617,7 @@ const DB = {
 
     // تقويم أكاديمي
     const ev = (n, title, type)=>d.calendarEvents.push({id:'ev_'+(d.calendarEvents.length+1), date:localISO(addDays(sem.start,n)), title, type});
-    ev(0,'بداية الدراسة للفصل '+sem.name,'lecture'); ev(11,'آخر موعد للحذف والإضافة','deadline');
+    ev(-6,'اختبارات تحديد المستوى (Placement Tests) للطلبة الجدد','exam'); ev(0,'بداية الدراسة للفصل '+sem.name,'lecture'); ev(104,'اختبار الخروج من البرنامج التأسيسي (Exit Test)','exam'); ev(11,'آخر موعد للحذف والإضافة','deadline');
     ev(49,'بداية أسبوع الامتحانات النصفية','exam'); ev(53,'نهاية الامتحانات النصفية','exam');
     ev(67,'آخر موعد للانسحاب من المقررات (W)','deadline'); ev(108,'آخر يوم دراسي','lecture');
     ev(112,'بداية الامتحانات النهائية','exam'); ev(112-POLICY_PRESETS.du.values.appealDaysBeforeFinal,'آخر موعد لتظلمات الحرمان','deadline');
@@ -1817,7 +1914,7 @@ const Session = {
     if(['checkIn','studentPortal','planner'].includes(page) && this.role!=='student') return false;
     if(this.role==='admin') return true;
     if(this.role==='supervisor'){
-      const req = {settings:'settings.edit', audit:'audit.view', attendance:'attendance.edit', permissions:'device.policy'}[page];
+      const req = {settings:'settings.edit', audit:'audit.view', attendance:'attendance.edit', permissions:'device.policy', academic:'academic.manage'}[page];
       return !req || this.has(req);
     }
     if(this.role==='professor') return ['dashboard','attendance','qrSession','excuses','reports','timetable','insights','warnings','leaderboard','calendar','campusMap','nudges','pulse'].includes(page);
@@ -1893,7 +1990,7 @@ const I18N = {
     studentPortal:'لوحة الطالب', students:'الطلاب', courses:'المقررات',
     professors:'هيئة التدريس', warnings:'الإنذارات والقرارات', settings:'الإعدادات',
     leaderboard:'لوحة الشرف', calendar:'التقويم', campusMap:'خريطة الحرم',
-    permissions:'الصلاحيات', messages:'المراسلة', planner:'مخطط الغياب', nudges:'التنبيه الاستباقي', pulse:'نبض المحاضرة', network:'شبكة الغياب الجماعي',
+    permissions:'الصلاحيات', messages:'المراسلة', academic:'المركز الأكاديمي', planner:'مخطط الغياب', nudges:'التنبيه الاستباقي', pulse:'نبض المحاضرة', network:'شبكة الغياب الجماعي',
     checkIn:'تسجيل حضوري', insights:'التحليلات الذكية', intervention:'التدخل المبكر', integrity:'نزاهة الحضور', audit:'سجل التدقيق',
     sun:'الأحد', mon:'الاثنين', tue:'الثلاثاء', wed:'الأربعاء', thu:'الخميس',
   },
@@ -1903,7 +2000,7 @@ const I18N = {
     studentPortal:'Student Portal', students:'Students', courses:'Courses',
     professors:'Professors', warnings:'Warnings', settings:'Settings',
     leaderboard:'Leaderboard', calendar:'Calendar', campusMap:'Campus Map',
-    permissions:'Permissions', messages:'Messages', planner:'Absence Planner', nudges:'Proactive Nudges', pulse:'Lecture Pulse', network:'Group Absence Network',
+    permissions:'Permissions', messages:'Messages', academic:'Academic Centre', planner:'Absence Planner', nudges:'Proactive Nudges', pulse:'Lecture Pulse', network:'Group Absence Network',
     checkIn:'Check In', insights:'Smart Insights', intervention:'Early Intervention', integrity:'Attendance Integrity', audit:'Audit Log',
     sun:'Sun', mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu',
   }
@@ -2047,6 +2144,7 @@ const PAGES = {
   campusMap:{ title:()=>t('campusMap'), icon:'🗺️', render: renderCampusMap },
   permissions:{ title:()=>t('permissions'), icon:'🛡️', render: renderPermissions },
   messages:{ title:()=>t('messages'), icon:'💬', render: renderMessages },
+  academic:{ title:()=>t('academic'), icon:'🗓️', render: renderAcademic },
   planner:{ title:()=>t('planner'), icon:'🗓️', render: renderPlanner },
   nudges:{ title:()=>t('nudges'), icon:'🔔', render: renderNudges },
   pulse:{ title:()=>t('pulse'), icon:'💓', render: renderPulse },
@@ -2073,6 +2171,7 @@ function renderSidebar(){
   let groups = [];
   if(role==='admin' || role==='supervisor') groups = [
     {sec:'الرئيسية', links:['dashboard','messages']},
+    {sec:'الإدارة الأكاديمية', links:['academic']},
     {sec:'العمليات اليومية', links:['attendance','qrSession','excuses','timetable']},
     {sec:'الابتكار', links:['nudges','network','pulse']},
     {sec:'اللوائح والمتابعة', links:['warnings','intervention','integrity','insights']},
@@ -5115,6 +5214,7 @@ const PERMS = {
   'students.manage': 'إضافة الطلاب وتعديل بياناتهم',
   'audit.view':      'الاطلاع على سجل التدقيق',
   'messages.office': 'الرد على صندوق رسائل مكتب الحضور',
+  'academic.manage': 'إدارة الجداول والمقررات والشعب والأساتذة والتسجيل',
 };
 const SUPERVISOR_DEFAULT_PERMS = ['attendance.edit','excuses.decide','letters.issue','integrity.review','cases.manage','nudges.send','messages.office'];
 function supervisorPerms(acc){ return Array.isArray(acc?.perms) ? acc.perms : SUPERVISOR_DEFAULT_PERMS; }
@@ -6050,7 +6150,7 @@ const AUDIT_LABELS = {login:'دخول', logout:'خروج', 'attendance.save':'ح
   'case.open':'فتح حالة متابعة', 'case.update':'تحديث حالة', 'flag.review':'مراجعة تنبيه نزاهة', 'cert.issue':'إصدار شهادة',
   'settings.save':'حفظ الإعدادات', 'device.reset':'فك ربط جهاز', 'attendance.edit':'تعديل رصد', 'letters.issue':'إصدار خطابات',
   'letter.ack':'إقرار بالاطلاع', 'excuse.submit':'تقديم عذر', 'appeal.submit':'تقديم تظلّم', 'appeal.decide':'قرار تظلّم', 'report.print':'طباعة وثيقة',
-  'password.change':'تغيير كلمة المرور', 'student.add':'إضافة طالب', 'cloud.enable':'تفعيل السحابة', 'backup.export':'تصدير نسخة', 'system.seed':'تهيئة النظام', 'whatsapp.send':'إرسال واتساب', 'spot.start':'بدء تحقق عشوائي', 'spot.resolve':'نتيجة تحقق عشوائي', 'nudges.send':'إرسال تذكيرات', 'group.refer':'إحالة مجموعة', 'passkey.add':'تفعيل بصمة', 'passkey.remove':'إزالة بصمة', 'passkey.reset':'حذف بصمات طالب', 'login.passkey.fail':'فشل دخول بالبصمة', 'policy.device':'سياسة الهاتف', 'perm.grant':'منح صلاحية', 'perm.revoke':'سحب صلاحية', 'staff.add':'إضافة مشرف', 'staff.enable':'تفعيل مشرف', 'staff.disable':'إيقاف مشرف', 'policy.assistant':'سياسة مساعد الحضور', 'whatsapp.link':'ربط واتساب', 'policy.access':'أوقات الدخول', 'access.lock':'إغلاق النظام', 'access.unlock':'فتح النظام', 'whatsapp.unlink':'فك ربط واتساب', 'whatsapp.test':'رسالة واتساب تجريبية', 'policy.messaging':'سياسة المراسلة', 'messages.broadcast':'إعلان لشعبة', 'messages.remind':'تذكير بإعلان', 'messages.report':'بلاغ عن رسالة', 'messages.report.resolve':'إنهاء بلاغ', 'messages.close':'إغلاق محادثة', 'messages.reopen':'إعادة فتح محادثة', 'attendance.correct':'تصحيح حضور'};
+  'password.change':'تغيير كلمة المرور', 'student.add':'إضافة طالب', 'cloud.enable':'تفعيل السحابة', 'backup.export':'تصدير نسخة', 'system.seed':'تهيئة النظام', 'whatsapp.send':'إرسال واتساب', 'spot.start':'بدء تحقق عشوائي', 'spot.resolve':'نتيجة تحقق عشوائي', 'nudges.send':'إرسال تذكيرات', 'group.refer':'إحالة مجموعة', 'passkey.add':'تفعيل بصمة', 'passkey.remove':'إزالة بصمة', 'passkey.reset':'حذف بصمات طالب', 'login.passkey.fail':'فشل دخول بالبصمة', 'policy.device':'سياسة الهاتف', 'perm.grant':'منح صلاحية', 'perm.revoke':'سحب صلاحية', 'staff.add':'إضافة مشرف', 'staff.enable':'تفعيل مشرف', 'staff.disable':'إيقاف مشرف', 'policy.assistant':'سياسة مساعد الحضور', 'whatsapp.link':'ربط واتساب', 'policy.access':'أوقات الدخول', 'schedule.publish':'نشر تعديل الجدول', 'academic.course.add':'إضافة مقرر', 'academic.course.edit':'تعديل مقرر', 'academic.section.add':'إضافة شعبة', 'academic.section.delete':'حذف شعبة', 'academic.section.prof':'تغيير أستاذ شعبة', 'academic.prof.add':'إضافة أستاذ', 'academic.prof.edit':'تعديل أستاذ', 'academic.enroll':'تسجيل طالب', 'academic.enroll.bulk':'تسجيل جماعي', 'academic.drop':'سحب طالب', 'academic.room.add':'إضافة قاعة', 'academic.dept.add':'إضافة قسم', 'academic.import':'استيراد بيانات', 'access.lock':'إغلاق النظام', 'access.unlock':'فتح النظام', 'whatsapp.unlink':'فك ربط واتساب', 'whatsapp.test':'رسالة واتساب تجريبية', 'policy.messaging':'سياسة المراسلة', 'messages.broadcast':'إعلان لشعبة', 'messages.remind':'تذكير بإعلان', 'messages.report':'بلاغ عن رسالة', 'messages.report.resolve':'إنهاء بلاغ', 'messages.close':'إغلاق محادثة', 'messages.reopen':'إعادة فتح محادثة', 'attendance.correct':'تصحيح حضور'};
 function renderAudit(){
   document.getElementById('mainContent').innerHTML = `
     <div class="page-head"><div><h1>سجل التدقيق</h1>
@@ -7227,13 +7327,14 @@ function saveMessagingPolicy(){
 
 /* ---------- محادثات نموذجية (معرّفات ثابتة حتى لا تتكرر بين الأجهزة) ---------- */
 function seedMessages(d){
+  const DEMO_ID = (d.students.find(s=>s.name==='سالم الحارثي') || d.students[0])?.id;
   if(d.threads.some(t=>t.id.startsWith('th_demo') || t.id.startsWith('bc_'))) return;
   const prof = d.professors.find(p=>p.username==='prof.ahmed') || d.professors[0]; if(!prof) return;
   const secs = d.sections.filter(s=>s.professorId===prof.id); if(!secs.length) return;
   const H = h=>new Date(Date.now()-h*3600000).toISOString();
   const absOf = (sid, secId)=>d.attendance.filter(a=>a.sectionId===secId && a.records.some(r=>r.studentId===sid && r.status==='absent')).sort((x,y)=>y.date.localeCompare(x.date))[0];
   const ctxOf = (sid, a)=>a ? {type:'absence', attId:a.id, studentId:sid, sectionId:a.sectionId, date:a.date, period:a.period} : null;
-  const sec = secs.find(x=>d.students.find(s=>s.id==='stu_20230001')?.enrollments?.some(e=>e.sectionId===x.id)) || secs[0];
+  const sec = secs.find(x=>d.students.find(s=>s.id===DEMO_ID)?.enrollments?.some(e=>e.sectionId===x.id)) || secs[0];
   const roster = d.students.filter(s=>s.enrollments?.some(e=>e.sectionId===sec.id));
   const demoThread = (id, stu, p, a, h, texts)=>{
     d.threads.push({id, kind:'direct', members:[stu.id, p.id], subject: a ? 'تسجيلي غائباً رغم حضوري' : 'استفسار عن الحضور', context:ctxOf(stu.id, a), createdBy:stu.id, createdAt:H(h), status:'open'});
@@ -7241,7 +7342,7 @@ function seedMessages(d){
     if(texts[1]){ d.messages.push({id:'m_'+id+'b', threadId:id, from:p.id, fromName:p.name, side:'user', at:H(h-8), body:texts[1]}); d.msgReads.push({id:id+'__'+p.id, threadId:id, who:p.id, at:H(h)}); }
   };
   // ١) الطالب التجريبي مع أستاذ المقرر الذي سُجّل فيه غائباً
-  const me = d.students.find(s=>s.id==='stu_20230001');
+  const me = d.students.find(s=>s.id===DEMO_ID);
   if(me){
     const pick = (me.enrollments||[]).map(e=>({e, a:absOf(me.id, e.sectionId)})).filter(x=>x.a).sort((x,y)=>y.a.date.localeCompare(x.a.date))[0];
     const p1 = pick ? d.professors.find(p=>p.id===d.sections.find(x=>x.id===pick.e.sectionId)?.professorId) : prof;
@@ -7249,9 +7350,9 @@ function seedMessages(d){
       'وعليكم السلام، وصلت رسالتك. سأتحقق من قائمة الحضور الورقية وأرد عليك.']);
   }
   // ٢) طالب من شعب الأستاذ التجريبي يطلب مراجعة غياب — بانتظار رد الأستاذ
-  const cand = roster.filter(s=>s.id!=='stu_20230001').map(s=>({s, a:absOf(s.id, sec.id)})).find(x=>x.a);
+  const cand = roster.filter(s=>s.id!==DEMO_ID).map(s=>({s, a:absOf(s.id, sec.id)})).find(x=>x.a);
   if(cand) demoThread('th_demo4', cand.s, prof, cand.a, 5, ['مساء الخير دكتور، أرجو مراجعة غيابي في هذه المحاضرة؛ وصلت متأخراً عشر دقائق بسبب زحمة الطريق ومسحت الرمز بعد إغلاق الجلسة.']);
-  const other = d.students.find(s=>s.id!=='stu_20230001' && s.id!==cand?.s.id && d.letters.some(l=>l.studentId===s.id));
+  const other = d.students.find(s=>s.id!==DEMO_ID && s.id!==cand?.s.id && d.letters.some(l=>l.studentId===s.id));
   if(other){
     d.threads.push({id:'th_demo2', kind:'office', members:[other.id, OFFICE_ID], subject:'استفسار عن خطاب الإنذار', context:null, createdBy:other.id, createdAt:H(27), status:'open', assignedTo:null});
     d.messages.push({id:'m_demo2a', threadId:'th_demo2', from:other.id, fromName:other.name, side:'user', at:H(27), body:'السلام عليكم، وصلني خطاب إنذار في أحد مقرراتي. هل الساعات المحسوبة تشمل الغياب بعذر طبي قدّمته الأسبوع الماضي؟'});
@@ -7259,7 +7360,7 @@ function seedMessages(d){
   d.threads.push({id:'bc_'+sec.id, kind:'broadcast', sectionId:sec.id, members:[], subject:'إعلانات الشعبة', createdBy:prof.id, createdAt:H(50), status:'open'});
   d.messages.push({id:'m_demo3a', threadId:'bc_'+sec.id, from:prof.id, fromName:prof.name, side:'user', at:H(50), body:'تذكير: الاختبار القصير الأول في وقت المحاضرة القادمة. الحضور يُرصد بالمسح، فاحرصوا على تفعيل الكاميرا والبصمة مسبقاً.'});
   d.msgReads.push({id:'bc_'+sec.id+'__'+prof.id, threadId:'bc_'+sec.id, who:prof.id, at:H(50)});
-  roster.filter(s=>s.id!=='stu_20230001').forEach((s,i)=>{ if(i%3!==2) d.msgReads.push({id:'bc_'+sec.id+'__'+s.id, threadId:'bc_'+sec.id, who:s.id, at:H(50)}); });
+  roster.filter(s=>s.id!==DEMO_ID).forEach((s,i)=>{ if(i%3!==2) d.msgReads.push({id:'bc_'+sec.id+'__'+s.id, threadId:'bc_'+sec.id, who:s.id, at:H(50)}); });
 }
 
 /* ============================================================
@@ -7421,6 +7522,910 @@ function accessManual(v){
   DB.save(); accessRerender();
 }
 
+/* ============================================================
+   ★ المركز الأكاديمي — الإدارة تضيف وتدير كل شيء
+   استوديو الجداول: سحب وإفلات مع «خريطة الإمكان» الحية — عند سحب محاضرة تتلوّن كل خانة في الأسبوع
+   بحسب ما سيحدث لو وُضعت فيها (الأستاذ مشغول، القاعة محجوزة، طلاب مشتركون في شعبة أخرى…).
+   التعديلات تُحفظ في «مسودة» ولا يراها أحد حتى تنشرها العمادة؛ عند النشر يُبلَّغ الأستاذ وطلاب الشعبة،
+   وتُحفظ نسخة يمكن التراجع عنها.
+   ============================================================ */
+const TT_DAYS = ['sun','mon','tue','wed','thu'], TT_P = [1,2,3,4,5,6,7,8], TT_ROWH = 60;
+let ACAD_TAB = 'studio';
+const TTS = {lens:null, group:null, dept:null, level:'1', prof:null, room:null, student:'', sec:null, focus:null, drag:null};
+let TTD = null, TTX = null;
+const ttEnd = (p, h)=>`${String(7+p+h-1).padStart(2,'0')}:50`;
+const ttSlotText = sl=>`${DAY_NAMES_AR[sl.day]} ${PERIOD_TIMES[sl.period]}–${ttEnd(sl.period, sl.hours||1)} · ${sl.room}${sl.type==='lab'?' (عملي)':''}`;
+const ttHue = code=>{ let h = 0; for(const ch of String(code)) h = (h*31 + ch.charCodeAt(0)) % 360; return h; };
+function acadCan(){ return Session.role==='admin' || Session.has('academic.manage'); }
+
+/* ---------- المسودة ---------- */
+function ttdKey(){ return 'nu_tt_draft_'+(Session.user?.id||''); }
+function ttdLoad(){
+  if(TTD) return TTD;
+  try{ TTD = JSON.parse(localStorage.getItem(ttdKey())||'null'); }catch(e){ TTD = null; }
+  if(!TTD || typeof TTD.sched!=='object') TTD = {sched:{}, undo:[], redo:[]};
+  TTD.undo = TTD.undo||[]; TTD.redo = TTD.redo||[];
+  return TTD;
+}
+function ttdSave(){ try{ localStorage.setItem(ttdKey(), JSON.stringify({sched:TTD.sched, undo:TTD.undo.slice(-30), redo:TTD.redo.slice(-30)})); }catch(e){} }
+function ttEff(secId){ const d = ttdLoad(); return d.sched[secId] || DB.getSection(secId)?.schedule || []; }
+function ttChanged(){ const d = ttdLoad(); return Object.keys(d.sched).filter(id=>DB.getSection(id) && JSON.stringify(d.sched[id])!==JSON.stringify(DB.getSection(id).schedule||[])); }
+function ttCheckpoint(){ const d = ttdLoad(); d.undo.push(JSON.stringify(d.sched)); if(d.undo.length>30) d.undo.shift(); d.redo = []; }
+function ttSet(secId, arr){
+  const d = ttdLoad();
+  if(JSON.stringify(arr)===JSON.stringify(DB.getSection(secId)?.schedule||[])) delete d.sched[secId]; else d.sched[secId] = arr;
+  ttdSave(); TTX = null;
+}
+function ttMutate(secId, fn, checkpoint=true){ if(checkpoint) ttCheckpoint(); const cur = JSON.parse(JSON.stringify(ttEff(secId))); fn(cur); ttSet(secId, cur); }
+function ttUndo(){ const d = ttdLoad(); if(!d.undo.length) return; d.redo.push(JSON.stringify(d.sched)); d.sched = JSON.parse(d.undo.pop()); ttdSave(); TTX = null; renderAcademic(); }
+function ttRedo(){ const d = ttdLoad(); if(!d.redo.length) return; d.undo.push(JSON.stringify(d.sched)); d.sched = JSON.parse(d.redo.pop()); ttdSave(); TTX = null; renderAcademic(); }
+async function ttDiscard(){
+  if(!ttChanged().length) return;
+  if(!await uiConfirm('تجاهل كل التعديلات غير المنشورة على الجداول؟', 'تجاهل')) return;
+  TTD = {sched:{}, undo:[], redo:[]}; ttdSave(); TTX = null; renderAcademic(); toast('عاد الجدول إلى النسخة المنشورة', 'info');
+}
+
+/* ---------- محرك التعارضات ---------- */
+function ttIndex(){
+  if(TTX) return TTX;
+  const slots = [];
+  DB.data.sections.forEach(s=>ttEff(s.id).forEach((sl,i)=>slots.push({secId:s.id, idx:i, day:sl.day, period:sl.period, hours:sl.hours||1, room:sl.room, type:sl.type||'lecture', prof:s.professorId})));
+  const roster = new Map();
+  DB.data.students.forEach(st=>(st.enrollments||[]).forEach(e=>{ if(e.status==='withdrawn') return; if(!roster.has(e.sectionId)) roster.set(e.sectionId, new Set()); roster.get(e.sectionId).add(st.id); }));
+  return TTX = {slots, roster, shared:new Map()};
+}
+function ttShared(a, b){
+  if(a===b) return 0;
+  const X = ttIndex(), k = a<b ? a+'|'+b : b+'|'+a;
+  if(X.shared.has(k)) return X.shared.get(k);
+  const A = X.roster.get(a)||new Set(), B = X.roster.get(b)||new Set(), [s,l] = A.size<B.size ? [A,B] : [B,A];
+  let n = 0; s.forEach(x=>{ if(l.has(x)) n++; });
+  X.shared.set(k, n); return n;
+}
+const ttOverlap = (a, b)=>a.day===b.day && a.period < b.period+(b.hours||1) && b.period < a.period+(a.hours||1);
+function ttRooms(){
+  const cap = DB.data.settings.roomCapacity||{}, meta = DB.data.settings.roomMeta||{};
+  const codes = new Set([...Object.keys(cap), ...ttIndex().slots.map(s=>s.room).filter(Boolean)]);
+  return [...codes].sort().map(c=>({code:c, cap:cap[c]||40, type:meta[c]?.type || (/LAB/i.test(c)?'lab':/HALL/i.test(c)?'hall':'lecture')}));
+}
+function ttCheck(c){
+  const X = ttIndex(), sec = DB.getSection(c.secId), hard = [], soft = [], warn = [];
+  let students = 0;
+  if(c.period<1 || c.period+(c.hours||1)-1 > TT_P.length) hard.push('خارج ساعات الدوام');
+  X.slots.forEach(o=>{
+    if(o.secId===c.secId && o.idx===c.idx) return;
+    if(!ttOverlap(c, o)) return;
+    if(o.secId===c.secId){ hard.push('تتداخل مع محاضرة أخرى للشعبة نفسها'); return; }
+    if(sec && o.prof===sec.professorId) hard.push(`الأستاذ مشغول في ${DB.sectionLabel(o.secId)}`);
+    if(c.room && o.room===c.room) hard.push(`القاعة ${c.room} محجوزة لـ ${DB.sectionLabel(o.secId)}`);
+    const n = ttShared(c.secId, o.secId);
+    if(n){ students += n; soft.push(`${n} طالباً مسجّلون أيضاً في ${DB.sectionLabel(o.secId)}`); }
+  });
+  const r = ttRooms().find(x=>x.code===c.room), size = (X.roster.get(c.secId)||new Set()).size;
+  if(r){
+    if(c.type==='lab' && r.type!=='lab') warn.push('محاضرة عملية في قاعة ليست مختبراً');
+    if(c.type!=='lab' && r.type==='lab') warn.push('محاضرة نظرية في مختبر');
+    if(r.cap < size) warn.push(`سعة القاعة ${r.cap} أقل من ${size} طالباً`);
+  }
+  return {hard:[...new Set(hard)], soft, warn, students, level:hard.length?'hard':students?'soft':warn.length?'warn':'ok'};
+}
+function ttAllConflicts(){
+  const out = [];
+  ttIndex().slots.forEach(s=>{ const r = ttCheck(s); if(r.hard.length || r.students) out.push({s, r}); });
+  return out.sort((a,b)=>b.r.hard.length-a.r.hard.length || b.r.students-a.r.students);
+}
+function ttFreeRoom(c){
+  const X = ttIndex(), size = (X.roster.get(c.secId)||new Set()).size, bld = (c.room||'')[0];
+  const busy = code=>X.slots.some(o=>!(o.secId===c.secId && o.idx===c.idx) && o.room===code && ttOverlap(c, o));
+  const ok = ttRooms().filter(r=>(c.type==='lab' ? r.type==='lab' : r.type!=='lab') && r.cap>=size && !busy(r.code));
+  ok.sort((a,b)=>((a.code[0]===bld?0:1)-(b.code[0]===bld?0:1)) || a.cap-b.cap);
+  return ok[0]?.code || null;
+}
+/* يقيّم كل خانة في الأسبوع لهذه المحاضرة، ويبدّل القاعة تلقائياً إن كانت المشكلة الوحيدة قاعة محجوزة */
+function ttEval(slot, day, p){
+  let c = {...slot, day, period:p}, r = ttCheck(c), roomSwap = null;
+  if(r.hard.length && r.hard.every(h=>h.startsWith('القاعة'))){ const fr = ttFreeRoom(c); if(fr){ c = {...c, room:fr}; r = ttCheck(c); roomSwap = fr; } }
+  const score = (r.hard.length?1000:0) + r.students*10 + r.warn.length*3 + (roomSwap?1:0) + (day===slot.day?0:0.5) + Math.abs(p-slot.period)*0.1;
+  return {c, r, roomSwap, score};
+}
+function ttOptions(slot, limit=6){
+  const res = [];
+  TT_DAYS.forEach(day=>TT_P.forEach(p=>{ if(p+(slot.hours||1)-1 > TT_P.length) return; if(day===slot.day && p===slot.period) return; res.push(ttEval(slot, day, p)); }));
+  return res.sort((a,b)=>a.score-b.score).slice(0, limit);
+}
+
+/* ---------- العدسات: ماذا يُعرض في الشبكة ---------- */
+const lvlLabel = l=>DB.data.settings.profile==='foundation' ? 'F'+l : 'المستوى '+l;
+function ttGroups(){
+  const m = new Map();
+  DB.data.sections.filter(s=>/^G\d/.test(s.number)).forEach(s=>{ const c = DB.getCourse(s.courseId); const k = c.level+'|'+s.number; if(!m.has(k)) m.set(k, {key:k, level:c.level, num:s.number, secs:[]}); m.get(k).secs.push(s.id); });
+  return [...m.values()].sort((a,b)=>a.level-b.level || a.num.localeCompare(b.num));
+}
+function ttLens(){
+  const d = DB.data;
+  if(!TTS.lens) TTS.lens = ttGroups().length ? 'group' : 'cohort';
+  TTS.dept = TTS.dept || d.departments.find(x=>!x.track)?.id;
+  if(TTS.lens==='group'){
+    const gs = ttGroups(); if(!TTS.group || !gs.some(g=>g.key===TTS.group)) TTS.group = gs[0]?.key;
+    const g = gs.find(x=>x.key===TTS.group);
+    return {secs:g?.secs||[], title:g ? `${lvlLabel(g.level)} · ${g.num}` : '—'};
+  }
+  if(TTS.lens==='prof'){ TTS.prof = TTS.prof || d.professors[0]?.id; const secs = d.sections.filter(s=>s.professorId===TTS.prof).map(s=>s.id); return {secs, title:pickName(DB.getProfessor(TTS.prof)||{})}; }
+  if(TTS.lens==='room'){ TTS.room = TTS.room || ttRooms()[0]?.code; return {secs:d.sections.map(s=>s.id), room:TTS.room, title:'القاعة '+TTS.room}; }
+  if(TTS.lens==='student'){ const st = d.students.find(s=>s.studentNo===TTS.student.trim()); return {secs:st ? (st.enrollments||[]).filter(e=>e.status!=='withdrawn').map(e=>e.sectionId) : [], title:st ? pickName(st) : 'أدخل رقماً جامعياً', student:st}; }
+  if(TTS.lens==='section'){ TTS.sec = TTS.sec || d.sections[0]?.id; return {secs:[TTS.sec], title:DB.sectionLabel(TTS.sec)}; }
+  const secs = d.sections.filter(s=>{ const c = DB.getCourse(s.courseId); return c?.departmentId===TTS.dept && (TTS.level==='all' || String(c.level)===String(TTS.level)); }).map(s=>s.id);
+  return {secs, title:`${DB.getDepartment(TTS.dept)?.name||''} — ${TTS.level==='all'?'كل المستويات':lvlLabel(TTS.level)}`};
+}
+function ttLensBar(){
+  const d = DB.data, L = TTS.lens;
+  const sel = (v, opts, on)=>`<select onchange="${on}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+  let second = '';
+  if(L==='group') second = sel(TTS.group, ttGroups().map(g=>[g.key, `${lvlLabel(g.level)} · ${g.num} (${new Set(g.secs.flatMap(id=>[...(ttIndex().roster.get(id)||[])])).size} طالباً)`]), "TTS.group=this.value;renderAcademic()");
+  if(L==='cohort') second = sel(TTS.dept, d.departments.filter(x=>!x.track).map(x=>[x.id, x.name]), "TTS.dept=this.value;renderAcademic()") + sel(TTS.level, [['all','كل المستويات'],...[1,2,3,4].filter(l=>d.courses.some(c=>c.level===l)).map(l=>[l, lvlLabel(l)])], "TTS.level=this.value;renderAcademic()");
+  if(L==='prof') second = sel(TTS.prof, d.professors.map(p=>[p.id, pickName(p)+' — '+ttProfLoad(p.id)+' س/أسبوع']), "TTS.prof=this.value;renderAcademic()");
+  if(L==='room') second = sel(TTS.room, ttRooms().map(r=>[r.code, `${r.code} — ${r.type==='lab'?'مختبر':r.type==='hall'?'قاعة كبرى':'قاعة'} (${r.cap})`]), "TTS.room=this.value;renderAcademic()");
+  if(L==='section') second = sel(TTS.sec, d.sections.map(s=>[s.id, DB.sectionLabel(s.id)+' — '+(DB.getCourse(s.courseId)?.name||'')]), "TTS.sec=this.value;renderAcademic()");
+  if(L==='student') second = `<input list="ttStuList" placeholder="الرقم الجامعي" value="${esc(TTS.student)}" onchange="TTS.student=this.value;renderAcademic()" style="max-width:180px"><datalist id="ttStuList">${d.students.slice(0,400).map(s=>`<option value="${s.studentNo}">${esc(s.name)}</option>`).join('')}</datalist>`;
+  return `<div class="tts-lens">${sel(L, [...(ttGroups().length?[['group','مجموعة طلابية']]:[]),['cohort',DB.data.departments.some(x=>x.unit)?'وحدة ومستوى':'قسم ومستوى'],['prof','أستاذ'],['room','قاعة'],['student','طالب'],['section','شعبة']], "TTS.lens=this.value;renderAcademic()")}${second}</div>`;
+}
+function ttProfLoad(pid){ return DB.data.sections.filter(s=>s.professorId===pid).reduce((a,s)=>a+ttEff(s.id).reduce((b,x)=>b+(x.hours||1),0), 0); }
+
+/* ---------- الاستوديو ---------- */
+function renderStudio(){
+  TTX = null;
+  const L = ttLens(), X = ttIndex(), d = ttdLoad();
+  const lensSecs = new Set(L.secs);
+  const shown = X.slots.filter(s=>lensSecs.has(s.secId) && (!L.room || s.room===L.room));
+  const conf = ttAllConflicts(), hardN = conf.filter(x=>x.r.hard.length).length, softN = conf.length - hardN;
+  const changed = ttChanged(), unsched = DB.data.sections.filter(s=>!ttEff(s.id).length);
+  const confKey = new Map(conf.map(x=>[x.s.secId+'#'+x.s.idx, x.r]));
+  /* توزيع المسارات داخل كل يوم للمحاضرات المتداخلة */
+  const lanes = new Map();
+  TT_DAYS.forEach(day=>{
+    const items = shown.filter(s=>s.day===day).sort((a,b)=>a.period-b.period || b.hours-a.hours);
+    let cluster = [], end = 0;
+    const flush = ()=>{ const ends = []; cluster.forEach(s=>{ let k = ends.findIndex(e=>e<=s.period); if(k<0){ k = ends.length; ends.push(0); } ends[k] = s.period+s.hours; lanes.set(s, {lane:k}); }); cluster.forEach(s=>lanes.get(s).n = ends.length); cluster = []; };
+    items.forEach(s=>{ if(cluster.length && s.period>=end) flush(); cluster.push(s); end = Math.max(end, s.period+s.hours); });
+    flush();
+  });
+  const block = s=>{
+    const sec = DB.getSection(s.secId), c = DB.getCourse(sec.courseId), ln = lanes.get(s), r = confKey.get(s.secId+'#'+s.idx);
+    const isChanged = !!d.sched[s.secId] && JSON.stringify(d.sched[s.secId][s.idx])!==JSON.stringify((sec.schedule||[])[s.idx]);
+    return `<div class="tts-b ${s.type==='lab'?'lab':''} ${r?.hard.length?'bad':r?.students?'soft':''} ${isChanged?'changed':''} ${TTS.focus===s.secId?'focus':''}"
+      style="--hue:${ttHue(c.code)};top:${(s.period-1)*TT_ROWH+2}px;height:${s.hours*TT_ROWH-4}px;inset-inline-start:calc(${ln.lane} * 100% / ${ln.n});width:calc(100% / ${ln.n} - 4px)"
+      data-sec="${s.secId}" data-idx="${s.idx}" onpointerdown="ttDown(event,'${s.secId}',${s.idx})" title="${esc(c.name)} — ${esc(ttSlotText(s))}${r?'\n⚠ '+[...r.hard, ...r.soft].join('\n⚠ '):''}">
+      <b>${esc(c.code)} <span>${esc(sec.number)}</span></b><small>${esc(s.room)}${s.type==='lab'?' · عملي':''}</small>${s.hours>1||ln.n<3?`<small class="tts-prof">${esc((pickName(DB.getProfessor(sec.professorId)||{})||'').replace(/^(أ\.د\.|د\.|أ\.)\s*/,''))}</small>`:''}
+      ${r?.hard.length?'<i class="tts-warn">⚠</i>':r?.students?`<i class="tts-warn soft">${r.students}</i>`:''}</div>`;
+  };
+  const hours = shown.reduce((a,s)=>a+s.hours,0);
+  return `
+  <div class="tts-top">
+    ${ttLensBar()}
+    <div class="tts-stats"><span><b>${shown.length}</b> محاضرة · <b>${hours}</b> ساعة</span>
+      <button class="tts-chip ${hardN?'bad':'ok'}" onclick="ttShowConflicts()">${hardN?`⚠ ${hardN} تعارض حرج`:'✓ لا تعارضات حرجة'}</button>
+      ${softN?`<button class="tts-chip soft" onclick="ttShowConflicts()">${softN} تداخل طلاب</button>`:''}
+      ${unsched.length?`<button class="tts-chip soft" onclick="ttAutoSchedule()">${unsched.length} شعبة بلا جدول — جدولة تلقائية</button>`:''}
+    </div>
+  </div>
+  <div class="tts-draft ${changed.length?'on':''}">
+    <span>${changed.length ? `📝 مسودة: <b>${changed.length}</b> شعبة معدّلة — لا يراها أحد حتى تنشرها` : 'الجدول المعروض هو المنشور حالياً. اسحب أي محاضرة لنقلها، أو اضغط خانة فارغة لإضافة محاضرة.'}</span>
+    <span class="tts-draft-act">
+      <button class="btn btn-sm btn-ghost" onclick="ttUndo()" ${d.undo.length?'':'disabled'} title="تراجع (Ctrl+Z)">↶</button><button class="btn btn-sm btn-ghost" onclick="ttRedo()" ${d.redo.length?'':'disabled'} title="إعادة">↷</button>
+      <button class="btn btn-sm btn-outline" onclick="ttRepairPreview()" ${hardN||conf.some(x=>x.r.students>=3)?'':'disabled'}>✨ حل التعارضات تلقائياً</button>
+      ${changed.length?`<button class="btn btn-sm btn-outline" onclick="ttDiscard()">تجاهل</button><button class="btn btn-sm btn-primary" onclick="ttPublishModal()">نشر وإبلاغ المتأثرين</button>`:''}
+      <button class="btn btn-sm btn-ghost" onclick="ttVersions()">🕘 النسخ</button>
+    </span>
+  </div>
+  <div class="tts-legend"><span><i class="lg-ok"></i>متاح</span><span><i class="lg-soft"></i>تداخل طلاب</span><span><i class="lg-warn"></i>ملاحظة (قاعة/سعة)</span><span><i class="lg-hard"></i>تعارض: أستاذ أو قاعة</span><span class="text-dim">أثناء السحب تتلوّن الخانات بحسب الإمكان</span></div>
+  <div class="tts-wrap"><div class="tts" id="ttsGrid" style="--rowh:${TT_ROWH}px">
+    <div class="tts-h tts-corner">${esc(L.title)}</div>${TT_DAYS.map(dy=>`<div class="tts-h">${DAY_NAMES_AR[dy]}</div>`).join('')}
+    <div class="tts-times">${TT_P.map(p=>`<div>${PERIOD_TIMES[p]}</div>`).join('')}</div>
+    ${TT_DAYS.map(dy=>`<div class="tts-col" data-day="${dy}">${TT_P.map(p=>`<div class="tts-cell" data-day="${dy}" data-p="${p}" onclick="ttCellClick('${dy}',${p})"></div>`).join('')}${shown.filter(s=>s.day===dy).map(block).join('')}</div>`).join('')}
+  </div></div>
+  <div id="ttsTip" class="tts-tip"></div>`;
+}
+
+/* ---------- السحب والإفلات مع خريطة الإمكان ---------- */
+function ttDown(e, secId, idx){
+  if(!acadCan()) return;
+  if(e.button!==undefined && e.button!==0) return;
+  const el = e.currentTarget, slot = ttIndex().slots.find(s=>s.secId===secId && s.idx===idx); if(!slot) return;
+  const rect = el.getBoundingClientRect();
+  TTS.drag = {secId, idx, slot, el, x0:e.clientX, y0:e.clientY, grab:e.clientY-rect.top, moved:false, target:null};
+  try{ el.setPointerCapture(e.pointerId); }catch(_){}
+  el.onpointermove = ttMove; el.onpointerup = ttUp; el.onpointercancel = ttCancelDrag;
+}
+function ttHeat(slot){
+  const cells = document.querySelectorAll('#ttsGrid .tts-cell');
+  TTS.drag.heat = {};
+  cells.forEach(c=>{
+    const day = c.dataset.day, p = +c.dataset.p;
+    if(p+(slot.hours||1)-1 > TT_P.length){ c.className = 'tts-cell heat-hard'; return; }
+    const ev = ttEval(slot, day, p);
+    TTS.drag.heat[day+p] = ev;
+    c.className = 'tts-cell heat-' + (ev.r.hard.length ? 'hard' : ev.r.students ? 'soft' : (ev.r.warn.length || ev.roomSwap) ? 'warn' : 'ok');
+  });
+  document.getElementById('ttsGrid').classList.add('dragging');
+}
+function ttCellAt(x, y){
+  for(const col of document.querySelectorAll('#ttsGrid .tts-col')){
+    const r = col.getBoundingClientRect();
+    if(x>=r.left && x<=r.right && y>=r.top-TT_ROWH && y<=r.bottom) return {day:col.dataset.day, p:Math.max(1, Math.min(TT_P.length, Math.floor((y - r.top)/TT_ROWH)+1))};
+  }
+  return null;
+}
+function ttMove(e){
+  const D = TTS.drag; if(!D) return;
+  if(!D.moved && Math.hypot(e.clientX-D.x0, e.clientY-D.y0) < 6) return;
+  if(!D.moved){ D.moved = true; D.el.classList.add('dragging'); ttHeat(D.slot); }
+  D.el.style.transform = `translate(${e.clientX-D.x0}px, ${e.clientY-D.y0}px)`;
+  const t = ttCellAt(e.clientX, e.clientY - D.grab + TT_ROWH/2);
+  document.querySelectorAll('#ttsGrid .tts-cell.target').forEach(c=>c.classList.remove('target'));
+  const tip = document.getElementById('ttsTip');
+  D.target = t;
+  if(!t){ tip.style.display = 'none'; return; }
+  for(let k=0; k<(D.slot.hours||1); k++) document.querySelector(`#ttsGrid .tts-cell[data-day="${t.day}"][data-p="${t.p+k}"]`)?.classList.add('target');
+  const ev = D.heat[t.day+t.p];
+  tip.innerHTML = ev ? `<b>${DAY_NAMES_AR[t.day]} ${PERIOD_TIMES[t.p]}${ev.roomSwap?` · القاعة ← ${esc(ev.roomSwap)}`:''}</b>${[...ev.r.hard.map(x=>'⛔ '+x), ...ev.r.soft.slice(0,3).map(x=>'👥 '+x), ...ev.r.warn.map(x=>'ℹ️ '+x)].map(x=>`<div>${esc(x)}</div>`).join('') || '<div>✓ متاح بلا تعارض</div>'}` : '<b>خارج ساعات الدوام</b>';
+  tip.style.display = 'block'; tip.style.left = (e.clientX+14)+'px'; tip.style.top = (e.clientY+14)+'px';
+}
+function ttCancelDrag(){ const D = TTS.drag; if(!D) return; D.el.style.transform = ''; TTS.drag = null; document.getElementById('ttsTip')?.style && (document.getElementById('ttsTip').style.display = 'none'); renderAcademic(); }
+async function ttUp(){
+  const D = TTS.drag; if(!D) return;
+  D.el.onpointermove = D.el.onpointerup = D.el.onpointercancel = null;
+  const tip = document.getElementById('ttsTip'); if(tip) tip.style.display = 'none';
+  TTS.drag = null;
+  if(!D.moved){ D.el.style.transform = ''; ttEditSlot(D.secId, D.idx); return; }
+  const t = D.target, ev = t && D.heat[t.day+t.p];
+  if(!t || !ev || (t.day===D.slot.day && t.p===D.slot.period)){ renderAcademic(); return; }
+  if(ev.r.hard.length && !await uiConfirm(`هذا الموضع فيه تعارض:\n${ev.r.hard.join('\n')}\nهل تنقلها رغم ذلك؟`, 'نقل رغم التعارض')){ renderAcademic(); return; }
+  ttMutate(D.secId, arr=>{ arr[D.idx] = {...arr[D.idx], day:ev.c.day, period:ev.c.period, room:ev.c.room}; });
+  TTS.focus = D.secId;
+  renderAcademic();
+  toast(`نُقلت ${DB.sectionLabel(D.secId)} إلى ${DAY_NAMES_AR[ev.c.day]} ${PERIOD_TIMES[ev.c.period]}${ev.roomSwap?` — وتغيّرت القاعة إلى ${ev.roomSwap} لأن الأصلية محجوزة`:''}`, ev.r.hard.length?'warn':'success');
+}
+
+/* ---------- تعديل / إضافة محاضرة ---------- */
+function ttEditSlot(secId, idx){
+  const sec = DB.getSection(secId), sl = ttEff(secId)[idx]; if(!sec || !sl) return;
+  const slot = {secId, idx, day:sl.day, period:sl.period, hours:sl.hours||1, room:sl.room, type:sl.type||'lecture'};
+  const opts = ttOptions(slot, 5);
+  openModal(`${DB.sectionLabel(secId)} — ${esc(DB.getCourse(sec.courseId)?.name||'')}`, `
+    <p class="text-dim" style="font-size:.82rem;margin-bottom:.6rem">الأستاذ: ${esc(pickName(DB.getProfessor(sec.professorId)||{}))} · ${(ttIndex().roster.get(secId)||new Set()).size} طالباً</p>
+    ${ttSlotForm(slot)}
+    <div id="ttCheckOut" class="tts-check"></div>
+    <h4 style="font-size:.88rem;margin:.9rem 0 .4rem">✨ أفضل البدائل لهذه المحاضرة</h4>
+    <div class="tts-opts">${opts.map((o,i)=>`<button onclick="ttApplyOption('${secId}',${idx},${i})" class="lvl-${o.r.level}"><b>${DAY_NAMES_AR[o.c.day]} ${PERIOD_TIMES[o.c.period]}</b><span>${esc(o.c.room)}</span><small>${o.r.hard.length?'⛔ '+esc(o.r.hard[0]):o.r.students?`👥 ${o.r.students} طالباً`:o.r.warn.length?'ℹ️ '+esc(o.r.warn[0]):'✓ بلا تعارض'}</small></button>`).join('')}</div>`,
+    `<button class="btn btn-danger" onclick="ttDeleteSlot('${secId}',${idx})">حذف المحاضرة</button><span style="flex:1"></span><button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="ttSaveSlot('${secId}',${idx})">حفظ في المسودة</button>`);
+  window._ttOpts = opts;
+  ttLiveCheck(secId, idx);
+}
+function ttSlotForm(sl){
+  const rooms = ttRooms();
+  return `<div class="form-row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="field"><label>اليوم</label><select id="tsDay" onchange="ttLiveCheck()">${TT_DAYS.map(x=>`<option value="${x}" ${x===sl.day?'selected':''}>${DAY_NAMES_AR[x]}</option>`).join('')}</select></div>
+    <div class="field"><label>البداية</label><select id="tsP" onchange="ttLiveCheck()">${TT_P.map(p=>`<option value="${p}" ${p===sl.period?'selected':''}>${PERIOD_TIMES[p]}</option>`).join('')}</select></div>
+    <div class="field"><label>المدة</label><select id="tsH" onchange="ttLiveCheck()">${[1,2,3].map(h=>`<option value="${h}" ${h===(sl.hours||1)?'selected':''}>${h===1?'ساعة':h===2?'ساعتان':'3 ساعات'}</option>`).join('')}</select></div>
+    <div class="field"><label>النوع</label><select id="tsType" onchange="ttLiveCheck()"><option value="lecture" ${sl.type!=='lab'?'selected':''}>نظري</option><option value="lab" ${sl.type==='lab'?'selected':''}>عملي</option></select></div>
+  </div>
+  <div class="field"><label>القاعة</label><select id="tsRoom" onchange="ttLiveCheck()">${rooms.map(r=>`<option value="${esc(r.code)}" ${r.code===sl.room?'selected':''}>${esc(r.code)} — ${r.type==='lab'?'مختبر':r.type==='hall'?'قاعة كبرى':'قاعة'} (${r.cap})</option>`).join('')}</select>
+    <button type="button" class="btn btn-sm btn-ghost" style="margin-top:.3rem" onclick="ttPickFreeRoom()">اختر أنسب قاعة شاغرة</button></div>`;
+}
+function ttFormSlot(secId, idx){
+  const v = id=>document.getElementById(id)?.value;
+  return {secId, idx, day:v('tsDay'), period:+v('tsP'), hours:+v('tsH'), room:v('tsRoom'), type:v('tsType')};
+}
+function ttLiveCheck(secId, idx){
+  if(secId!==undefined){ window._ttEdit = {secId, idx}; } const E = window._ttEdit; if(!E) return;
+  const c = ttFormSlot(E.secId, E.idx), r = ttCheck(c), out = document.getElementById('ttCheckOut'); if(!out) return;
+  out.className = 'tts-check lvl-'+r.level;
+  out.innerHTML = [...r.hard.map(x=>'⛔ '+esc(x)), ...r.soft.slice(0,4).map(x=>'👥 '+esc(x)), ...r.warn.map(x=>'ℹ️ '+esc(x))].map(x=>`<div>${x}</div>`).join('') || '<div>✓ هذا الموعد متاح بلا أي تعارض</div>';
+}
+function ttPickFreeRoom(){
+  const E = window._ttEdit; const c = ttFormSlot(E.secId, E.idx), fr = ttFreeRoom(c);
+  if(!fr){ toast('لا توجد قاعة شاغرة مناسبة في هذا الوقت', 'warn'); return; }
+  document.getElementById('tsRoom').value = fr; ttLiveCheck(); toast('اختيرت '+fr, 'success');
+}
+async function ttSaveSlot(secId, idx){
+  const c = ttFormSlot(secId, idx), r = ttCheck(c);
+  if(r.hard.length && !await uiConfirm('يوجد تعارض:\n'+r.hard.join('\n')+'\nالحفظ رغم ذلك؟', 'حفظ')) return;
+  const isNew = idx===null || idx===undefined || idx<0;
+  ttMutate(secId, arr=>{ const sl = {day:c.day, period:c.period, room:c.room, type:c.type, hours:c.hours}; if(isNew) arr.push(sl); else arr[idx] = sl; });
+  window._ttEdit = null; closeModal(); TTS.focus = secId; renderAcademic(); toast(isNew?'أُضيفت المحاضرة إلى المسودة':'حُفظ التعديل في المسودة', 'success');
+}
+function ttApplyOption(secId, idx, i){
+  const o = window._ttOpts?.[i]; if(!o) return;
+  ttMutate(secId, arr=>{ arr[idx] = {...arr[idx], day:o.c.day, period:o.c.period, room:o.c.room}; });
+  closeModal(); TTS.focus = secId; renderAcademic(); toast(`نُقلت إلى ${DAY_NAMES_AR[o.c.day]} ${PERIOD_TIMES[o.c.period]} — ${o.c.room}`, 'success');
+}
+async function ttDeleteSlot(secId, idx){
+  if(!await uiConfirm('حذف هذه المحاضرة من جدول الشعبة؟ (في المسودة)', 'حذف')) return;
+  ttMutate(secId, arr=>arr.splice(idx, 1)); closeModal(); renderAcademic();
+}
+function ttCellClick(day, p){
+  if(!acadCan() || TTS.drag) return;
+  const L = ttLens();
+  let secs = L.secs.map(id=>DB.getSection(id)).filter(Boolean);
+  if(TTS.lens==='room') secs = DB.data.sections;
+  if(!secs.length){ toast('لا توجد شعب في هذه العدسة — أضف شعبة من تبويب «المقررات والشعب»', 'warn'); return; }
+  const first = secs[0];
+  const slot = {secId:first.id, idx:-1, day, period:p, hours:1, room:L.room || (ttEff(first.id)[0]?.room) || ttRooms()[0]?.code, type:'lecture'};
+  openModal('إضافة محاضرة', `
+    <div class="field"><label>الشعبة</label><select id="tsSec" onchange="window._ttEdit.secId=this.value;ttLiveCheck()">${secs.map(s=>`<option value="${s.id}">${esc(DB.sectionLabel(s.id))} — ${esc(DB.getCourse(s.courseId)?.name||'')} (${ttEff(s.id).reduce((a,x)=>a+(x.hours||1),0)} س حالياً)</option>`).join('')}</select></div>
+    ${ttSlotForm(slot)}<div id="ttCheckOut" class="tts-check"></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="ttSaveSlot(document.getElementById('tsSec').value,-1)">إضافة إلى المسودة</button>`);
+  ttLiveCheck(first.id, -1);
+  if(!L.room) setTimeout(()=>{ const fr = ttFreeRoom(ttFormSlot(first.id, -1)); if(fr && ttCheck(ttFormSlot(first.id,-1)).hard.some(h=>h.startsWith('القاعة'))){ document.getElementById('tsRoom').value = fr; ttLiveCheck(); } }, 0);
+}
+
+/* ---------- التعارضات والحل التلقائي ---------- */
+function ttShowConflicts(){
+  const conf = ttAllConflicts();
+  openModal(`تعارضات الجدول (${conf.length})`, conf.length ? `<div class="tts-conf">${conf.slice(0,40).map(x=>`<button onclick="closeModal();ttFocusSection('${x.s.secId}')" class="lvl-${x.r.level}">
+      <b>${esc(DB.sectionLabel(x.s.secId))}</b> <span>${esc(ttSlotText(x.s))}</span><small>${esc([...x.r.hard, ...x.r.soft.slice(0,2)].join(' · '))}</small></button>`).join('')}</div>` : '<p>✓ الجدول خالٍ من التعارضات.</p>',
+    `${conf.length?'<button class="btn btn-outline" onclick="closeModal();ttRepairPreview()">✨ حل تلقائي</button>':''}<button class="btn btn-primary" onclick="closeModal()">إغلاق</button>`);
+}
+function ttFocusSection(secId){
+  const sec = DB.getSection(secId), c = DB.getCourse(sec?.courseId); if(!c) return;
+  TTS.lens = 'cohort'; TTS.dept = c.departmentId; TTS.level = String(c.level); TTS.focus = secId; ACAD_TAB = 'studio'; renderAcademic();
+}
+function ttRepair(){
+  const moves = [];
+  for(let pass=0; pass<4; pass++){
+    TTX = null;
+    const confl = ttAllConflicts().filter(x=>x.r.hard.length || x.r.students>=3);
+    if(!confl.length) break;
+    let changed = false;
+    for(const {s} of confl){
+      TTX = null;
+      const live = ttIndex().slots.find(o=>o.secId===s.secId && o.idx===s.idx); if(!live) continue;
+      const cur = ttCheck(live), curScore = (cur.hard.length?1000:0) + cur.students*10;
+      if(!cur.hard.length && cur.students<3) continue;
+      const best = ttOptions(live, 1)[0];
+      if(!best || best.r.hard.length || best.score >= curScore) continue;
+      ttMutate(s.secId, arr=>{ arr[s.idx] = {...arr[s.idx], day:best.c.day, period:best.c.period, room:best.c.room}; }, false);
+      moves.push({secId:s.secId, from:{...live}, to:{...live, day:best.c.day, period:best.c.period, room:best.c.room}, students:best.r.students});
+      changed = true;
+    }
+    if(!changed) break;
+  }
+  TTX = null; return moves;
+}
+function ttRepairPreview(){
+  if(!acadCan()) return;
+  const before = JSON.stringify(ttdLoad().sched), b0 = ttAllConflicts();
+  ttCheckpoint();
+  const moves = ttRepair(), after = ttAllConflicts();
+  window._ttRepairBefore = before;
+  if(!moves.length){ ttdLoad().undo.pop(); toast('لم أجد نقلاً يقلّل التعارضات دون أن يسبب تعارضاً جديداً', 'warn'); return; }
+  renderAcademic();
+  openModal('✨ اقتراح حل التعارضات', `
+    <p style="font-size:.88rem">ينقل <b>${moves.length}</b> محاضرة فقط: التعارضات الحرجة من <b>${b0.filter(x=>x.r.hard.length).length}</b> إلى <b>${after.filter(x=>x.r.hard.length).length}</b>، وتداخلات الطلاب من <b>${b0.reduce((a,x)=>a+x.r.students,0)}</b> إلى <b>${after.reduce((a,x)=>a+x.r.students,0)}</b>.</p>
+    <div class="tts-conf">${moves.map(m=>`<div class="lvl-ok"><b>${esc(DB.sectionLabel(m.secId))}</b><span>${esc(ttSlotText(m.from))}</span><small>← ${esc(ttSlotText(m.to))}</small></div>`).join('')}</div>
+    <p class="text-dim" style="font-size:.78rem">التغييرات الآن في المسودة وتظهر على الشبكة بإطار متقطع. لا يُبلَّغ أحد حتى تنشرها.</p>`,
+    `<button class="btn btn-outline" onclick="ttRepairRevert()">إلغاء الاقتراح</button><button class="btn btn-primary" onclick="closeModal()">إبقاء في المسودة</button>`);
+}
+function ttRepairRevert(){ const d = ttdLoad(); d.sched = JSON.parse(window._ttRepairBefore||'{}'); d.undo.pop(); ttdSave(); TTX = null; closeModal(); renderAcademic(); }
+/* جدولة تلقائية للشعب التي بلا جدول: محاضرتان نظريتان + مختبر ساعتين إن كان للمقرر جزء عملي */
+function ttAutoSchedule(secIds){
+  if(!acadCan()) return;
+  const list = (secIds || DB.data.sections.filter(s=>!ttEff(s.id).length).map(s=>s.id)).map(id=>DB.getSection(id)).filter(Boolean);
+  if(!list.length){ toast('كل الشعب لها جداول', 'info'); return 0; }
+  ttCheckpoint();
+  let placed = 0, failed = [];
+  list.forEach(sec=>{
+    const c = DB.getCourse(sec.courseId), need = [];
+    if(Array.isArray(c.blocks) && c.blocks.length) c.blocks.forEach(([n,h,type])=>{ for(let k=0;k<n;k++) need.push({type, hours:h}); });
+    else {
+      const lect = Math.max(1, (c.creditHours||3) - (c.hasLab?1:0));
+      for(let k=0; k<Math.min(lect, 3); k++) need.push({type:'lecture', hours:1});
+      if(c.hasLab) need.push({type:'lab', hours:2});
+    }
+    const usedDays = new Set();
+    need.forEach(n=>{
+      TTX = null;
+      const tpl = {secId:sec.id, idx:-1, day:'sun', period:1, hours:n.hours, type:n.type, room:(ttRooms().filter(r=>n.type==='lab'?r.type==='lab':r.type==='lecture').sort((a,b)=>a.cap-b.cap)[0] || ttRooms()[0])?.code};
+      const all = [];
+      TT_DAYS.forEach(day=>TT_P.forEach(p=>{ if(p+n.hours-1>TT_P.length) return; const ev = ttEval(tpl, day, p); ev.score += (usedDays.has(day)?(need.length>5?4:40):0) + (p>=7?2:0) + (p%2===0 && n.hours===2?1:0); all.push(ev); }));
+      all.sort((a,b)=>a.score-b.score);
+      const best = all.find(x=>!x.r.hard.length);
+      if(!best){ failed.push(DB.sectionLabel(sec.id)); return; }
+      usedDays.add(best.c.day);
+      ttMutate(sec.id, arr=>arr.push({day:best.c.day, period:best.c.period, room:best.c.room, type:n.type, hours:n.hours}), false);
+      placed++;
+    });
+  });
+  TTX = null;
+  if(!secIds){ renderAcademic(); toast(`جُدولت ${placed} محاضرة في المسودة${failed.length?` — تعذّر: ${failed.join('، ')}`:''}`, failed.length?'warn':'success'); }
+  return placed;
+}
+
+/* ---------- النشر والإبلاغ والنسخ ---------- */
+function ttDiffText(before, after){
+  const lines = [], n = Math.max(before.length, after.length);
+  for(let i=0; i<n; i++){
+    const a = before[i], b = after[i];
+    if(a && b && JSON.stringify(a)!==JSON.stringify(b)) lines.push(`• من ${ttSlotText(a)} إلى ${ttSlotText(b)}`);
+    else if(a && !b) lines.push(`• أُلغيت: ${ttSlotText(a)}`);
+    else if(!a && b) lines.push(`• أُضيفت: ${ttSlotText(b)}`);
+  }
+  return lines.join('\n');
+}
+function ttPublishModal(){
+  if(!acadCan()) return;
+  const ids = ttChanged(), conf = ttAllConflicts().filter(x=>x.r.hard.length);
+  const affected = new Set(); ids.forEach(id=>(ttIndex().roster.get(id)||new Set()).forEach(s=>affected.add(s)));
+  const profs = new Set(ids.map(id=>DB.getSection(id)?.professorId));
+  openModal('نشر تعديلات الجدول', `
+    ${conf.length?`<div class="tts-check lvl-hard" style="margin-bottom:.7rem">⚠ ما زال في الجدول ${conf.length} تعارض حرج. يمكنك النشر، لكن يُفضّل حلها أولاً.</div>`:''}
+    <p style="font-size:.88rem">ستُنشر تعديلات <b>${ids.length}</b> شعبة، ويصل إشعار لـ <b>${profs.size}</b> أستاذ و<b>${affected.size}</b> طالب في قناة إعلانات شعبهم.</p>
+    <div class="tts-conf">${ids.map(id=>`<div><b>${esc(DB.sectionLabel(id))}</b><small style="white-space:pre-line">${esc(ttDiffText(DB.getSection(id).schedule||[], ttdLoad().sched[id]))}</small></div>`).join('')}</div>
+    <div class="field" style="margin-top:.6rem"><label>ملاحظة تُرفق بالإشعار (اختياري)</label><input id="ttNote" maxlength="140" placeholder="مثال: بسبب أعمال صيانة في المبنى E"></div>
+    <label style="display:flex;gap:.5rem;align-items:center;font-size:.85rem"><input type="checkbox" id="ttNotify" checked> إبلاغ الأساتذة والطلاب المتأثرين</label>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="ttPublish()">نشر الآن</button>`);
+}
+function ttPublish(){
+  if(!acadCan()) return;
+  const d = DB.data, ids = ttChanged(); if(!ids.length){ closeModal(); return; }
+  const note = (document.getElementById('ttNote')?.value||'').trim().slice(0,140), notify = document.getElementById('ttNotify')?.checked!==false;
+  const changes = ids.map(id=>({secId:id, before:JSON.parse(JSON.stringify(DB.getSection(id).schedule||[])), after:JSON.parse(JSON.stringify(ttdLoad().sched[id]))}));
+  changes.forEach(ch=>{ DB.getSection(ch.secId).schedule = ch.after; });
+  d.scheduleVersions = d.scheduleVersions || [];
+  d.scheduleVersions.unshift({id:'ver_'+Date.now().toString(36), at:new Date().toISOString(), by:Session.user.name, note, changes});
+  d.scheduleVersions.length = Math.min(d.scheduleVersions.length, 15);
+  let reached = 0;
+  if(notify){
+    const now = new Date().toISOString();
+    changes.forEach(ch=>{
+      const sec = DB.getSection(ch.secId), label = DB.sectionLabel(ch.secId), body = ttDiffText(ch.before, ch.after) + (note?`\nملاحظة: ${note}`:'');
+      DB.notify('📅 تعديل جدول '+label, body.replace(/\n/g,' '), sec.professorId);
+      const thId = 'bc_'+ch.secId;
+      if(!d.threads.some(t=>t.id===thId)) d.threads.push({id:thId, kind:'broadcast', sectionId:ch.secId, members:[], subject:'إعلانات '+label, createdBy:sec.professorId, createdAt:now, status:'open'});
+      d.messages.push({id:msgNewId('m'), threadId:thId, from:Session.user.id, fromName:'العمادة — تعديل الجدول', side:'user', at:now, body:`📅 تعديل في جدول ${label}:\n${body}`});
+      reached += (ttIndex().roster.get(ch.secId)||new Set()).size;
+    });
+  }
+  TTD = {sched:{}, undo:[], redo:[]}; ttdSave(); TTX = null;
+  DB.touch(); DB.save(); DB.audit('schedule.publish', `${changes.length} شعبة${note?' — '+note:''}`);
+  closeModal(); renderAcademic();
+  toast(`نُشر الجدول${notify?` وأُبلغ ${reached} طالباً وأساتذتهم`:''}`, 'success');
+}
+function ttVersions(){
+  const v = DB.data.scheduleVersions || [];
+  openModal('🕘 نسخ الجدول المنشورة', v.length ? `<div class="tts-conf">${v.map(x=>`<div><b>${fmtDT(x.at)} — ${esc(x.by)}</b><span>${x.changes.length} شعبة${x.note?' · '+esc(x.note):''}</span>
+      <small>${esc(x.changes.slice(0,4).map(c=>DB.sectionLabel(c.secId)).join('، '))}${x.changes.length>4?'…':''}</small>
+      <button class="btn btn-sm btn-outline" onclick="ttRevertVersion('${x.id}')">التراجع عن هذا النشر</button></div>`).join('')}</div>` : '<p class="text-dim">لم يُنشر أي تعديل بعد.</p>',
+    '<button class="btn btn-primary" onclick="closeModal()">إغلاق</button>');
+}
+function ttRevertVersion(id){
+  const v = (DB.data.scheduleVersions||[]).find(x=>x.id===id); if(!v) return;
+  ttCheckpoint();
+  let skipped = 0;
+  v.changes.forEach(ch=>{ const live = DB.getSection(ch.secId); if(!live) return; if(JSON.stringify(live.schedule)!==JSON.stringify(ch.after)) skipped++; ttSet(ch.secId, JSON.parse(JSON.stringify(ch.before))); });
+  closeModal(); renderAcademic();
+  toast(`أُعيدت ${v.changes.length} شعبة إلى ما قبل هذا النشر في المسودة — راجعها ثم انشر${skipped?` (تنبيه: ${skipped} شعبة عُدّلت بعده)`:''}`, 'info');
+}
+document.addEventListener('keydown', e=>{
+  if(CURRENT_PAGE!=='academic' || ACAD_TAB!=='studio' || !(e.ctrlKey||e.metaKey) || document.getElementById('modal')?.classList.contains('show')) return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+  if(e.key.toLowerCase()==='z' && !e.shiftKey){ e.preventDefault(); ttUndo(); } else if(e.key.toLowerCase()==='y' || (e.key.toLowerCase()==='z' && e.shiftKey)){ e.preventDefault(); ttRedo(); }
+});
+
+/* ---------- الصفحة ---------- */
+function renderAcademic(){
+  const main = document.getElementById('mainContent');
+  if(!acadCan()){ main.innerHTML = '<div class="card empty">هذه الصفحة للعمادة ومن تفوّض له صلاحية «إدارة الجداول والمقررات».</div>'; return; }
+  const tabs = [['studio','🗓️ استوديو الجداول'],['courses','📚 المقررات والشعب'],['people','👥 الأساتذة والتسجيل'],['rooms','🏢 القاعات'],['import','📥 استيراد من Excel']];
+  const changed = ttChanged().length;
+  const sx = window.scrollX, sy = window.scrollY;
+  main.innerHTML = `
+    <div class="page-head"><div><h1>المركز الأكاديمي</h1><p class="sub">${DB.data.courses.length} مقرراً · ${DB.data.sections.length} شعبة · ${DB.data.professors.length} أستاذاً · ${DB.data.students.length} طالباً · ${ttRooms().length} قاعة</p></div></div>
+    <div class="tabs acad-tabs">${tabs.map(([k,l])=>`<button class="tab ${ACAD_TAB===k?'active':''}" onclick="ACAD_TAB='${k}';renderAcademic()">${l}${k==='studio'&&changed?` <span class="badge badge-warn">${changed}</span>`:''}</button>`).join('')}</div>
+    <div id="acadBody">${ACAD_TAB==='studio' ? renderStudio() : ACAD_TAB==='courses' ? acadCourses() : ACAD_TAB==='people' ? acadPeople() : ACAD_TAB==='rooms' ? acadRooms() : acadImport()}</div>`;
+  if(ACAD_TAB==='studio' && TTS.focus){ const el = document.querySelector(`.tts-b[data-sec="${TTS.focus}"]`); if(el && !acadInView(el)) el.scrollIntoView({block:'center', behavior:'smooth'}); else window.scrollTo(sx, sy); }
+  else window.scrollTo(sx, sy);
+}
+const acadInView = el=>{ const r = el.getBoundingClientRect(); return r.top>=60 && r.bottom<=innerHeight; };
+const acadHours = secId=>ttEff(secId).reduce((a,x)=>a+(x.hours||1), 0);
+const acadEnrolled = secId=>DB.data.students.filter(s=>(s.enrollments||[]).some(e=>e.sectionId===secId && e.status!=='withdrawn')).length;
+
+/* ---------- المقررات والشعب ---------- */
+let ACAD_DEPT = null;
+function acadCourses(){
+  const d = DB.data; ACAD_DEPT = ACAD_DEPT || d.departments.find(x=>!x.track)?.id;
+  const courses = d.courses.filter(c=>c.departmentId===ACAD_DEPT).sort((a,b)=>a.level-b.level || a.code.localeCompare(b.code));
+  return `<div class="card" style="margin-bottom:1rem"><div class="filters">
+      <select onchange="ACAD_DEPT=this.value;renderAcademic()">${d.faculties.filter(f=>d.departments.some(x=>x.facultyId===f.id && !x.track)).map(f=>`<optgroup label="${esc(f.name)}">${d.departments.filter(x=>x.facultyId===f.id && !x.track).map(x=>`<option value="${x.id}" ${x.id===ACAD_DEPT?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select>
+      <button class="btn btn-primary" onclick="acadCourseModal()">+ مقرر جديد</button>
+      <button class="btn btn-outline" onclick="acadSectionModal()">+ شعبة جديدة</button>
+      <button class="btn btn-outline" onclick="acadDeptModal()">+ قسم</button></div></div>
+    <div class="acad-courses">${courses.map(c=>{
+      const secs = d.sections.filter(s=>s.courseId===c.id);
+      return `<div class="card acad-course" style="--hue:${ttHue(c.code)}"><div class="acad-course-h"><div><b>${esc(c.code)}</b> — ${esc(c.name)}<div class="text-dim" style="font-size:.75rem">${esc(c.nameEn||'')} · ${c.creditHours ? c.creditHours+' ساعات معتمدة' : (c.weeklyHours||'')+' ساعة أسبوعياً · غير معتمد'} · ${lvlLabel(c.level)}${c.hasLab?' · نظري وعملي':''}</div></div>
+        <span><button class="btn btn-sm btn-ghost" onclick="acadCourseModal('${c.id}')">تعديل</button><button class="btn btn-sm btn-outline" onclick="acadSectionModal('${c.id}')">+ شعبة</button></span></div>
+        ${secs.length ? `<table class="acad-secs"><tbody>${secs.map(s=>{ const n = acadEnrolled(s.id), h = acadHours(s.id); return `<tr>
+          <td><b>${esc(s.number)}</b></td><td>${esc(pickName(DB.getProfessor(s.professorId)||{}))}</td>
+          <td><div class="acad-cap"><i style="width:${Math.min(100, n/(s.capacity||40)*100)}%" class="${n>(s.capacity||40)?'over':''}"></i></div><small>${n}/${s.capacity||40}</small></td>
+          <td>${h ? `${h} س/أسبوع` : '<span class="badge badge-warn">بلا جدول</span>'}</td>
+          <td class="acad-act"><button class="btn btn-sm btn-ghost" onclick="ttFocusSection('${s.id}')">الجدول</button><button class="btn btn-sm btn-ghost" onclick="acadSectionModal('${c.id}','${s.id}')">تعديل</button><button class="btn btn-sm btn-ghost" onclick="acadBulkEnroll('${s.id}')">تسجيل جماعي</button></td></tr>`; }).join('')}</tbody></table>` : '<p class="text-dim" style="font-size:.8rem">لا شعب بعد.</p>'}</div>`;
+    }).join('') || '<div class="card empty">لا مقررات في هذا القسم — أضف أول مقرر.</div>'}</div>`;
+}
+function acadDeptModal(){
+  const d = DB.data;
+  openModal('قسم جديد', `<div class="form-row"><div class="field"><label>الكلية</label><select id="dpFac">${d.faculties.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></div>
+    <div class="field"><label>رمز القسم (إنجليزي)</label><input id="dpCode" maxlength="5" placeholder="AIE" dir="ltr"></div></div>
+    <div class="form-row"><div class="field"><label>الاسم</label><input id="dpName" placeholder="هندسة الذكاء الاصطناعي"></div><div class="field"><label>الاسم بالإنجليزية</label><input id="dpNameEn" dir="ltr"></div></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="acadSaveDept()">حفظ</button>`);
+}
+function acadSaveDept(){
+  if(!acadCan()) return;
+  const v = id=>document.getElementById(id).value.trim(), code = v('dpCode').toUpperCase();
+  if(!/^[A-Z]{2,5}$/.test(code) || !v('dpName')){ toast('أدخل رمزاً من 2-5 أحرف إنجليزية واسماً', 'warn'); return; }
+  if(DB.data.departments.some(x=>x.code===code)){ toast('الرمز مستخدم', 'warn'); return; }
+  const id = 'dep_'+code.toLowerCase();
+  DB.data.departments.push({id, facultyId:v('dpFac'), code, name:v('dpName'), nameEn:v('dpNameEn')||v('dpName')});
+  DB.save(); DB.audit('academic.dept.add', `${code} — ${v('dpName')}`); ACAD_DEPT = id; closeModal(); renderAcademic(); toast('أُضيف القسم', 'success');
+}
+function acadCourseModal(id){
+  const d = DB.data, c = id ? DB.getCourse(id) : null;
+  openModal(c ? 'تعديل مقرر' : 'مقرر جديد', `
+    <div class="form-row"><div class="field"><label>الرمز</label><input id="cCode" dir="ltr" maxlength="8" value="${esc(c?.code||'')}" ${c?'disabled':''} placeholder="${esc(DB.getDepartment(ACAD_DEPT)?.code||'CPE')}305"></div>
+      <div class="field"><label>القسم / الوحدة</label><select id="cDept">${d.departments.filter(x=>!x.track).map(x=>`<option value="${x.id}" ${(c?.departmentId||ACAD_DEPT)===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
+    <div class="form-row"><div class="field"><label>الاسم</label><input id="cName" value="${esc(c?.name||'')}"></div><div class="field"><label>الاسم بالإنجليزية</label><input id="cNameEn" dir="ltr" value="${esc(c?.nameEn||'')}"></div></div>
+    <div class="form-row" style="grid-template-columns:repeat(3,1fr)"><div class="field"><label>الساعات المعتمدة</label><select id="cCr">${[1,2,3,4].map(h=>`<option ${h===(c?.creditHours||3)?'selected':''}>${h}</option>`).join('')}</select></div>
+      <div class="field"><label>المستوى</label><select id="cLv">${[1,2,3,4].map(l=>`<option ${l===(c?.level||1)?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label>جزء عملي</label><select id="cLab"><option value="0">لا</option><option value="1" ${c?.hasLab?'selected':''}>نعم (مختبر ساعتين)</option></select></div></div>
+    ${c ? '' : `<label style="display:flex;gap:.5rem;align-items:center;font-size:.85rem"><input type="checkbox" id="cSec" checked> إنشاء الشعبة S01 وجدولتها تلقائياً في المسودة</label>
+      <div class="field" style="margin-top:.4rem"><label>أستاذ الشعبة</label>${acadProfSelect('cProf', null, ACAD_DEPT)}</div>`}`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="acadSaveCourse(${c?`'${c.id}'`:''})">حفظ</button>`);
+}
+function acadProfSelect(id, val, dept){
+  const ps = DB.data.professors.slice().sort((a,b)=>(a.departmentId===dept?0:1)-(b.departmentId===dept?0:1) || ttProfLoad(a.id)-ttProfLoad(b.id));
+  return `<select id="${id}">${ps.map(p=>`<option value="${p.id}" ${p.id===val?'selected':''}>${esc(pickName(p))} — ${ttProfLoad(p.id)} س/أسبوع${p.departmentId!==dept?' · '+esc(DB.getDepartment(p.departmentId)?.code||''):''}</option>`).join('')}</select>`;
+}
+function acadSaveCourse(id){
+  if(!acadCan()) return;
+  const v = x=>document.getElementById(x)?.value?.trim()||'', d = DB.data;
+  const fields = {name:v('cName'), nameEn:v('cNameEn')||v('cName'), departmentId:v('cDept'), creditHours:+v('cCr'), level:+v('cLv'), hasLab:v('cLab')==='1'};
+  if(!fields.name){ toast('أدخل اسم المقرر', 'warn'); return; }
+  fields.facultyId = DB.getDepartment(fields.departmentId)?.facultyId;
+  if(id){ Object.assign(DB.getCourse(id), fields); DB.audit('academic.course.edit', DB.getCourse(id).code); }
+  else {
+    const code = v('cCode').toUpperCase().replace(/\s/g,'');
+    if(!/^[A-Z]{2,5}\d{3}$/.test(code)){ toast('الرمز مثل CPE305', 'warn'); return; }
+    if(d.courses.some(c=>c.code===code)){ toast('الرمز مستخدم', 'warn'); return; }
+    const prof = v('cProf');
+    d.courses.push({id:'crs_'+code, code, ...fields, professorId:prof});
+    if(document.getElementById('cSec')?.checked){
+      const sid = `sec_${code}_S01`;
+      d.sections.push({id:sid, courseId:'crs_'+code, number:'S01', professorId:prof, schedule:[], capacity:40});
+      TTX = null; ttAutoSchedule([sid]);
+    }
+    DB.audit('academic.course.add', `${code} — ${fields.name}`);
+  }
+  DB.touch(); DB.save(); closeModal(); renderAcademic(); toast(id?'حُفظ المقرر':'أُضيف المقرر'+(document.getElementById('cSec')?.checked?' — وشعبته في مسودة الجدول':''), 'success');
+}
+function acadSectionModal(courseId, secId){
+  const d = DB.data, s = secId ? DB.getSection(secId) : null;
+  const cid = courseId || d.courses.find(c=>c.departmentId===ACAD_DEPT)?.id;
+  const nextNo = c=>'S'+String(d.sections.filter(x=>x.courseId===c).length+1).padStart(2,'0');
+  openModal(s ? `تعديل ${DB.sectionLabel(s.id)}` : 'شعبة جديدة', `
+    ${s ? '' : `<div class="field"><label>المقرر</label><select id="sCourse">${d.courses.filter(c=>c.departmentId===ACAD_DEPT).map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.code)} — ${esc(c.name)}</option>`).join('')}</select></div>`}
+    <div class="form-row"><div class="field"><label>رقم الشعبة</label><input id="sNo" dir="ltr" maxlength="4" value="${esc(s?.number || nextNo(cid))}" ${s?'disabled':''}></div>
+      <div class="field"><label>السعة</label><input id="sCap" type="number" min="5" max="300" value="${s?.capacity||40}"></div></div>
+    <div class="field"><label>الأستاذ (مرتّبون حسب العبء الأقل)</label>${acadProfSelect('sProf', s?.professorId, DB.getCourse(s?.courseId||cid)?.departmentId)}</div>
+    <div id="sProfCheck" class="text-dim" style="font-size:.8rem"></div>
+    ${s ? '' : '<label style="display:flex;gap:.5rem;align-items:center;font-size:.85rem"><input type="checkbox" id="sAuto" checked> جدولة تلقائية في المسودة (أفضل أوقات بلا تعارض)</label>'}`,
+    `${s && !d.attendance.some(a=>a.sectionId===s.id) ? `<button class="btn btn-danger" onclick="acadDeleteSection('${s.id}')">حذف الشعبة</button><span style="flex:1"></span>` : ''}<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="acadSaveSection(${s?`'${s.id}'`:''})">حفظ</button>`);
+  if(s){ const chk = ()=>{ const pid = document.getElementById('sProf').value, clash = ttEff(s.id).filter(sl=>ttIndex().slots.some(o=>o.prof===pid && o.secId!==s.id && ttOverlap(sl, o))); document.getElementById('sProfCheck').innerHTML = clash.length ? `⚠ الأستاذ لديه محاضرات في نفس أوقات ${clash.length} من محاضرات هذه الشعبة` : '✓ الأستاذ متاح في كل أوقات هذه الشعبة'; }; document.getElementById('sProf').onchange = chk; chk(); }
+}
+function acadSaveSection(id){
+  if(!acadCan()) return;
+  const v = x=>document.getElementById(x)?.value?.trim()||'', d = DB.data;
+  const cap = Math.max(5, Math.min(300, parseInt(v('sCap'))||40)), prof = v('sProf');
+  if(id){
+    const s = DB.getSection(id), before = s.professorId;
+    s.capacity = cap; s.professorId = prof;
+    if(before!==prof){ DB.notify('📚 شعبة جديدة في عبئك', `أُسندت إليك ${DB.sectionLabel(id)}`, prof); DB.audit('academic.section.prof', `${DB.sectionLabel(id)}: ${pickName(DB.getProfessor(before)||{})} ← ${pickName(DB.getProfessor(prof)||{})}`); }
+    TTX = null;
+  } else {
+    const cid = v('sCourse'), no = v('sNo').toUpperCase(), c = DB.getCourse(cid);
+    if(!/^S\d{2}$/.test(no)){ toast('رقم الشعبة مثل S02', 'warn'); return; }
+    const sid = `sec_${c.code}_${no}`;
+    if(d.sections.some(x=>x.id===sid)){ toast('الشعبة موجودة', 'warn'); return; }
+    d.sections.push({id:sid, courseId:cid, number:no, professorId:prof, schedule:[], capacity:cap});
+    TTX = null;
+    if(document.getElementById('sAuto')?.checked) ttAutoSchedule([sid]);
+    DB.notify('📚 شعبة جديدة في عبئك', `أُسندت إليك ${c.code}-${no}`, prof);
+    DB.audit('academic.section.add', `${c.code}-${no}`);
+  }
+  DB.touch(); DB.save(); closeModal(); renderAcademic(); toast('حُفظت الشعبة', 'success');
+}
+async function acadDeleteSection(id){
+  if(!acadCan()) return;
+  if(DB.data.attendance.some(a=>a.sectionId===id)){ toast('لا يمكن حذف شعبة لها سجلات حضور', 'error'); return; }
+  const n = acadEnrolled(id);
+  if(!await uiConfirm(`حذف ${DB.sectionLabel(id)}${n?` وإلغاء تسجيل ${n} طالباً منها`:''}؟`, 'حذف')) return;
+  const d = DB.data;
+  d.students.forEach(s=>{ s.enrollments = (s.enrollments||[]).filter(e=>e.sectionId!==id); });
+  d.sections = d.sections.filter(s=>s.id!==id);
+  delete ttdLoad().sched[id]; ttdSave(); TTX = null;
+  DB.touch(); DB.save(); DB.audit('academic.section.delete', id); closeModal(); renderAcademic(); toast('حُذفت الشعبة', 'success');
+}
+
+/* ---------- الأساتذة والتسجيل ---------- */
+let ACAD_STU = '';
+function acadPeople(){
+  const d = DB.data, st = d.students.find(s=>s.studentNo===ACAD_STU.trim());
+  const profs = d.professors.map(p=>({p, load:ttProfLoad(p.id), secs:d.sections.filter(s=>s.professorId===p.id).length})).sort((a,b)=>b.load-a.load);
+  const maxLoad = Math.max(12, ...profs.map(x=>x.load));
+  return `<div class="grid grid-2 acad-people">
+    <div class="card"><div class="acad-course-h"><h3>أعضاء هيئة التدريس (${d.professors.length})</h3><button class="btn btn-primary btn-sm" onclick="acadProfModal()">+ أستاذ</button></div>
+      <div class="acad-load">${profs.map(x=>`<div><span><b>${esc(pickName(x.p))}</b><small>${esc(DB.getDepartment(x.p.departmentId)?.code||'')} · ${x.secs} شعب</small></span>
+        <div class="acad-cap"><i style="width:${x.load/maxLoad*100}%" class="${x.load>15?'over':''}"></i></div><small>${x.load} س</small>
+        <button class="btn btn-sm btn-ghost" onclick="TTS.lens='prof';TTS.prof='${x.p.id}';ACAD_TAB='studio';renderAcademic()">جدوله</button><button class="btn btn-sm btn-ghost" onclick="acadProfModal('${x.p.id}')">تعديل</button></div>`).join('')}</div></div>
+    <div class="card"><h3>تسجيل الطلاب في الشعب</h3>
+      <div class="filters" style="margin:.5rem 0"><input list="acadStuList" placeholder="الرقم الجامعي" value="${esc(ACAD_STU)}" onchange="ACAD_STU=this.value;renderAcademic()"><datalist id="acadStuList">${d.students.map(s=>`<option value="${s.studentNo}">${esc(s.name)}</option>`).join('')}</datalist>
+        <button class="btn btn-outline btn-sm" onclick="newStudentModal()">+ طالب جديد</button></div>
+      ${st ? acadStudentEnroll(st) : '<p class="text-dim" style="font-size:.85rem">اختر طالباً لعرض شعبه وتسجيله أو سحبه، مع فحص تعارض الأوقات وسعة الشعبة قبل التسجيل.</p>'}
+    </div></div>`;
+}
+function acadStudentEnroll(st){
+  const d = DB.data, act = (st.enrollments||[]).filter(e=>e.status!=='withdrawn');
+  const mine = new Set(act.map(e=>e.sectionId)), myCourses = new Set(act.map(e=>DB.getSection(e.sectionId)?.courseId));
+  const cands = d.sections.filter(s=>!mine.has(s.id) && !myCourses.has(s.courseId)).map(s=>{
+    const clash = ttEff(s.id).some(sl=>act.some(e=>ttEff(e.sectionId).some(o=>ttOverlap({...sl, hours:sl.hours||1}, {...o, hours:o.hours||1}))));
+    const c = DB.getCourse(s.courseId); return {s, c, clash, full:acadEnrolled(s.id)>=(s.capacity||40), rel:(c.departmentId===st.departmentId?0:2)+Math.abs(c.level-st.level)};
+  }).sort((a,b)=>a.rel-b.rel || a.clash-b.clash).slice(0,60);
+  return `<div class="acad-stu"><b>${esc(pickName(st))}</b> <span class="chip">${esc(st.studentNo)}</span> <span class="text-dim">${esc(DB.getDepartment(st.departmentId)?.name||'')} · المستوى ${st.level}</span></div>
+    <table class="acad-secs"><tbody>${act.map(e=>{ const s = DB.getSection(e.sectionId); if(!s) return ''; const has = d.attendance.some(a=>a.sectionId===s.id && a.records.some(r=>r.studentId===st.id));
+      return `<tr><td><b>${esc(DB.sectionLabel(s.id))}</b> ${esc(DB.getCourse(s.courseId)?.name||'')}</td><td><small>${ttEff(s.id).map(x=>DAY_NAMES_AR[x.day].replace(/^ال/,'')+' '+PERIOD_TIMES[x.period]).join(' · ')}</small></td>
+      <td><button class="btn btn-sm btn-ghost" onclick="acadDrop('${st.id}','${s.id}')">${has?'سحب':'إلغاء'}</button></td></tr>`; }).join('') || '<tr><td class="text-dim">غير مسجّل في أي شعبة</td></tr>'}</tbody></table>
+    <div class="field" style="margin-top:.7rem"><label>إضافة شعبة</label><select id="enSec">${cands.map(x=>`<option value="${x.s.id}" ${x.clash||x.full?'':''}>${x.clash?'⛔ ':x.full?'🔴 ':'✓ '}${esc(DB.sectionLabel(x.s.id))} — ${esc(x.c.name)}${x.clash?' (تعارض وقت)':x.full?' (ممتلئة)':''}</option>`).join('')}</select></div>
+    <button class="btn btn-primary btn-sm" onclick="acadEnroll('${st.id}', document.getElementById('enSec').value)">تسجيل</button>
+    <p class="text-dim" style="font-size:.74rem;margin-top:.4rem">✓ بلا تعارض · ⛔ يتعارض مع جدول الطالب · 🔴 الشعبة ممتلئة. ترتيب القائمة حسب قسم الطالب ومستواه.</p>`;
+}
+async function acadEnroll(stuId, secId, silent){
+  if(!acadCan()) return false;
+  const st = DB.getStudent(stuId), s = DB.getSection(secId); if(!st || !s) return false;
+  const act = (st.enrollments||[]).filter(e=>e.status!=='withdrawn');
+  const clash = act.find(e=>ttEff(e.sectionId).some(o=>ttEff(secId).some(sl=>ttOverlap({...sl, hours:sl.hours||1}, {...o, hours:o.hours||1}))));
+  if(!silent){
+    if(clash && !await uiConfirm(`تتعارض أوقات ${DB.sectionLabel(secId)} مع ${DB.sectionLabel(clash.sectionId)} في جدول الطالب. التسجيل رغم ذلك؟`, 'تسجيل')) return false;
+    if(acadEnrolled(secId)>=(s.capacity||40) && !await uiConfirm('الشعبة ممتلئة. تجاوز السعة؟', 'تسجيل')) return false;
+  }
+  const ex = (st.enrollments||[]).find(e=>e.sectionId===secId);
+  if(ex) ex.status = 'active'; else (st.enrollments = st.enrollments||[]).push({sectionId:secId, status:'active'});
+  TTX = null; DB.touch();
+  if(!silent){ DB.save(); DB.audit('academic.enroll', `${pickName(st)} ← ${DB.sectionLabel(secId)}`); DB.notify('📚 سُجّلت في شعبة جديدة', DB.sectionLabel(secId)+' — '+ttEff(secId).map(ttSlotText).join(' | '), st.id); renderAcademic(); toast('سُجّل الطالب', 'success'); }
+  return true;
+}
+async function acadDrop(stuId, secId){
+  if(!acadCan()) return;
+  const st = DB.getStudent(stuId), has = DB.data.attendance.some(a=>a.sectionId===secId && a.records.some(r=>r.studentId===stuId));
+  if(!await uiConfirm(has ? `سحب الطالب من ${DB.sectionLabel(secId)}؟ تبقى سجلات حضوره محفوظة.` : `إلغاء تسجيل الطالب في ${DB.sectionLabel(secId)}؟`, has?'سحب':'إلغاء التسجيل')) return;
+  if(has) st.enrollments.find(e=>e.sectionId===secId).status = 'withdrawn'; else st.enrollments = st.enrollments.filter(e=>e.sectionId!==secId);
+  TTX = null; DB.touch(); DB.save(); DB.audit('academic.drop', `${pickName(st)} — ${DB.sectionLabel(secId)}`); renderAcademic(); toast('تم', 'success');
+}
+function acadBulkEnroll(secId){
+  const s = DB.getSection(secId), c = DB.getCourse(s.courseId);
+  const taken = new Set(DB.data.students.filter(st=>(st.enrollments||[]).some(e=>e.status!=='withdrawn' && DB.getSection(e.sectionId)?.courseId===c.id)).map(st=>st.id));
+  const unitMode = !!DB.getDepartment(c.departmentId)?.unit;
+  const pool = DB.data.students.filter(st=>(unitMode || st.departmentId===c.departmentId) && st.level===c.level && !taken.has(st.id) && (!unitMode || !st.group || st.group===s.number));
+  const free = Math.max(0, (s.capacity||40) - acadEnrolled(secId));
+  const clashFree = pool.filter(st=>!(st.enrollments||[]).some(e=>e.status!=='withdrawn' && ttEff(e.sectionId).some(o=>ttEff(secId).some(sl=>ttOverlap({...sl, hours:sl.hours||1}, {...o, hours:o.hours||1})))));
+  openModal(`تسجيل جماعي — ${DB.sectionLabel(secId)}`, `
+    <p style="font-size:.88rem">${unitMode ? `طلاب ${lvlLabel(c.level)}${s.number.startsWith('G')?' في المجموعة '+esc(s.number):''}` : `طلاب ${esc(DB.getDepartment(c.departmentId)?.name||'')} في ${lvlLabel(c.level)}`} غير المسجلين في ${esc(c.code)}: <b>${pool.length}</b> — منهم <b>${clashFree.length}</b> بلا تعارض مع جداولهم. المقاعد المتاحة: <b>${free}</b>.</p>
+    <p class="text-dim" style="font-size:.8rem">سيُسجَّل حتى ${Math.min(free, clashFree.length)} طالباً ممن لا تتعارض أوقاتهم، ويصل لكل منهم إشعار.</p>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" ${Math.min(free, clashFree.length)?'':'disabled'} onclick="acadDoBulk('${secId}')">تسجيل ${Math.min(free, clashFree.length)} طالباً</button>`);
+  window._bulkPool = clashFree.slice(0, free).map(s=>s.id);
+}
+async function acadDoBulk(secId){
+  const ids = window._bulkPool||[]; let n = 0;
+  for(const id of ids) if(await acadEnroll(id, secId, true)){ n++; DB.notify('📚 سُجّلت في شعبة جديدة', DB.sectionLabel(secId), id); }
+  DB.save(); DB.audit('academic.enroll.bulk', `${DB.sectionLabel(secId)}: ${n}`); closeModal(); renderAcademic(); toast(`سُجّل ${n} طالباً`, 'success');
+}
+function acadGenPass(){ const a = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; const r = crypto.getRandomValues(new Uint32Array(10)); return [...r].map(x=>a[x%a.length]).join(''); }
+function acadProfModal(id){
+  const d = DB.data, p = id ? DB.getProfessor(id) : null;
+  openModal(p ? 'تعديل بيانات أستاذ' : 'إضافة عضو هيئة تدريس', `
+    <div class="form-row"><div class="field"><label>الاسم مع اللقب</label><input id="pfName" value="${esc(p?.name||'')}" placeholder="د. سارة البلوشية"></div><div class="field"><label>الاسم بالإنجليزية</label><input id="pfNameEn" dir="ltr" value="${esc(p?.nameEn||'')}" placeholder="Dr. Sara Al-Balushi" oninput="if(!document.getElementById('pfUser').dataset.touched)document.getElementById('pfUser').value=acadSuggestUser(this.value)"></div></div>
+    <div class="form-row"><div class="field"><label>القسم / الوحدة</label><select id="pfDept">${d.departments.filter(x=>!x.track).map(x=>`<option value="${x.id}" ${(p?.departmentId||ACAD_DEPT)===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>اسم المستخدم</label><input id="pfUser" dir="ltr" value="${esc(p?.username||'')}" ${p?'disabled':''} oninput="this.dataset.touched=1" placeholder="prof.sara"></div></div>
+    <div class="form-row"><div class="field"><label>المكتب</label><input id="pfOffice" dir="ltr" value="${esc(p?.office||'')}"></div><div class="field"><label>الهاتف</label><input id="pfPhone" dir="ltr" value="${esc(p?.phone||'')}" placeholder="968XXXXXXXX"></div></div>
+    ${p ? '<label style="display:flex;gap:.5rem;align-items:center;font-size:.85rem"><input type="checkbox" id="pfReset"> إصدار كلمة مرور مؤقتة جديدة</label>' : '<p class="text-dim" style="font-size:.78rem">تُنشأ كلمة مرور مؤقتة قوية تظهر لك مرة واحدة.</p>'}`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="acadSaveProf(${p?`'${p.id}'`:''})">حفظ</button>`);
+}
+function acadSuggestUser(en){ const w = String(en||'').replace(/^(dr|prof|mr|ms|mrs)\.?\s+/i,'').trim().split(/\s+/)[0]?.toLowerCase().replace(/[^a-z]/g,''); if(!w) return ''; let u = 'prof.'+w, k = 2; while(DB.data.professors.some(p=>p.username===u)) u = 'prof.'+w+(k++); return u; }
+function acadSaveProf(id){
+  if(!acadCan()) return;
+  const v = x=>document.getElementById(x)?.value?.trim()||'', d = DB.data;
+  const phone = v('pfPhone').replace(/\D/g,'');
+  if(!v('pfName')){ toast('أدخل الاسم', 'warn'); return; }
+  if(phone && !/^968[79]\d{7}$/.test(phone)){ toast('الهاتف بصيغة 968XXXXXXXX', 'warn'); return; }
+  let pw = null;
+  if(id){
+    const p = DB.getProfessor(id); Object.assign(p, {name:v('pfName'), nameEn:v('pfNameEn')||v('pfName'), departmentId:v('pfDept'), office:v('pfOffice'), phone});
+    if(document.getElementById('pfReset')?.checked){ pw = acadGenPass(); p.passHash = passHash(p.username, pw); }
+    DB.audit('academic.prof.edit', p.name);
+  } else {
+    const u = v('pfUser').toLowerCase();
+    if(!/^[a-z][a-z0-9._-]{2,30}$/.test(u)){ toast('اسم المستخدم بأحرف إنجليزية صغيرة (مثل prof.sara)', 'warn'); return; }
+    if(d.professors.some(p=>p.username===u) || d.staff.some(s=>s.username===u)){ toast('اسم المستخدم مستخدم', 'warn'); return; }
+    pw = acadGenPass();
+    d.professors.push({id:'prof_'+u.replace(/[^a-z0-9]/g,''), name:v('pfName'), nameEn:v('pfNameEn')||v('pfName'), username:u, departmentId:v('pfDept'), office:v('pfOffice'), phone, passHash:passHash(u, pw)});
+    DB.audit('academic.prof.add', `${v('pfName')} (${u})`);
+  }
+  DB.save(); closeModal(); renderAcademic();
+  if(pw){ const u = id ? DB.getProfessor(id).username : v('pfUser').toLowerCase();
+    openModal('بيانات الدخول', `<p style="font-size:.88rem">سلّمها للأستاذ؛ لن تظهر مرة أخرى، ويمكنه تغييرها من حسابه.</p><div class="acad-cred"><div>اسم المستخدم: <code>${esc(u)}</code></div><div>كلمة المرور: <code id="credPw">${esc(pw)}</code></div></div>`,
+      `<button class="btn btn-outline" onclick="navigator.clipboard?.writeText('${esc(u)} / ${esc(pw)}').then(()=>toast('نُسخت','success')).catch(()=>{})">نسخ</button><button class="btn btn-primary" onclick="closeModal()">تم</button>`); }
+  else toast('حُفظ', 'success');
+}
+
+/* ---------- القاعات ---------- */
+let ACAD_ROOMQ = {day:null, p:null};
+function acadRooms(){
+  const rooms = ttRooms(), X = ttIndex(), cells = TT_DAYS.length*TT_P.length;
+  const use = new Map(rooms.map(r=>[r.code, 0]));
+  X.slots.forEach(s=>use.set(s.room, (use.get(s.room)||0) + s.hours));
+  const heat = {}; TT_DAYS.forEach(dy=>TT_P.forEach(p=>{ heat[dy+p] = new Set(X.slots.filter(s=>s.day===dy && p>=s.period && p<s.period+s.hours).map(s=>s.room)).size; }));
+  const maxH = Math.max(1, ...Object.values(heat));
+  const now = new Date(Date.now()+4*3600000), nd = DAY_KEYS[now.getUTCDay()], np = now.getUTCHours()-7;
+  ACAD_ROOMQ.day = ACAD_ROOMQ.day || (TT_DAYS.includes(nd) ? nd : 'sun'); ACAD_ROOMQ.p = ACAD_ROOMQ.p || (np>=1 && np<=8 ? np : 1);
+  const busy = new Set(X.slots.filter(s=>s.day===ACAD_ROOMQ.day && ACAD_ROOMQ.p>=s.period && ACAD_ROOMQ.p<s.period+s.hours).map(s=>s.room));
+  const free = rooms.filter(r=>!busy.has(r.code));
+  const peak = Object.entries(heat).sort((a,b)=>b[1]-a[1])[0];
+  const avg = Math.round([...use.values()].reduce((a,b)=>a+b,0) / (rooms.length*cells) * 100);
+  return `<div class="grid grid-2">
+    <div class="card"><h3>نبض استخدام القاعات</h3><p class="text-dim" style="font-size:.8rem">عدد القاعات المشغولة في كل ساعة من الأسبوع · متوسط الإشغال ${avg}% · الذروة ${peak?`${DAY_NAMES_AR[peak[0].replace(/\d/g,'')]} ${PERIOD_TIMES[peak[0].replace(/\D/g,'')]} (${peak[1]} قاعة)`:'—'}</p>
+      <div class="acad-heat"><span></span>${TT_DAYS.map(dy=>`<span class="h">${DAY_NAMES_AR[dy].replace(/^ال/,'')}</span>`).join('')}
+        ${TT_P.map(p=>`<span class="h">${PERIOD_TIMES[p]}</span>${TT_DAYS.map(dy=>`<button style="--a:${heat[dy+p]/maxH}" class="${ACAD_ROOMQ.day===dy&&ACAD_ROOMQ.p===p?'sel':''}" onclick="ACAD_ROOMQ={day:'${dy}',p:${p}};renderAcademic()" title="${heat[dy+p]} قاعة مشغولة">${heat[dy+p]}</button>`).join('')}`).join('')}</div>
+      <h4 style="font-size:.88rem;margin:1rem 0 .4rem">🔎 القاعات الشاغرة ${DAY_NAMES_AR[ACAD_ROOMQ.day]} ${PERIOD_TIMES[ACAD_ROOMQ.p]} (${free.length})</h4>
+      <div class="acad-free">${free.map(r=>`<span class="${r.type}">${esc(r.code)} <small>${r.cap}</small></span>`).join('') || '<span class="text-dim">كل القاعات مشغولة</span>'}</div></div>
+    <div class="card"><div class="acad-course-h"><h3>القاعات (${rooms.length})</h3><button class="btn btn-primary btn-sm" onclick="acadRoomModal()">+ قاعة</button></div>
+      <div class="acad-load">${rooms.map(r=>{ const h = use.get(r.code)||0, pct = Math.round(h/cells*100); return `<div><span><b>${esc(r.code)}</b><small>${r.type==='lab'?'مختبر':r.type==='hall'?'قاعة كبرى':'قاعة'} · ${r.cap} مقعداً</small></span>
+        <div class="acad-cap"><i style="width:${pct}%" class="${pct>75?'over':''}"></i></div><small>${pct}%</small>
+        <button class="btn btn-sm btn-ghost" onclick="TTS.lens='room';TTS.room='${esc(r.code)}';ACAD_TAB='studio';renderAcademic()">جدولها</button></div>`; }).join('')}</div></div></div>`;
+}
+function acadRoomModal(){
+  openModal('قاعة جديدة', `<div class="form-row" style="grid-template-columns:repeat(3,1fr)"><div class="field"><label>الرمز</label><input id="rmCode" dir="ltr" maxlength="10" placeholder="E151"></div>
+    <div class="field"><label>النوع</label><select id="rmType"><option value="lecture">قاعة دراسية</option><option value="lab">مختبر</option><option value="hall">قاعة كبرى</option></select></div>
+    <div class="field"><label>السعة</label><input id="rmCap" type="number" min="5" max="500" value="40"></div></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="acadSaveRoom()">حفظ</button>`);
+}
+function acadSaveRoom(){
+  if(!acadCan()) return;
+  const code = document.getElementById('rmCode').value.trim().toUpperCase(), s = DB.data.settings;
+  if(!/^[A-Z0-9-]{2,10}$/.test(code)){ toast('رمز القاعة بأحرف إنجليزية وأرقام', 'warn'); return; }
+  if(ttRooms().some(r=>r.code===code)){ toast('القاعة موجودة', 'warn'); return; }
+  s.roomCapacity = {...(s.roomCapacity||{}), [code]:Math.max(5, Math.min(500, parseInt(document.getElementById('rmCap').value)||40))};
+  s.roomMeta = {...(s.roomMeta||{}), [code]:{type:document.getElementById('rmType').value}};
+  TTX = null; DB.save(); DB.audit('academic.room.add', code); closeModal(); renderAcademic(); toast('أُضيفت القاعة', 'success');
+}
+
+/* ---------- الاستيراد من Excel ---------- */
+const IMP_TYPES = {
+  students:{label:'طلاب', cols:[['studentNo','الرقم الجامعي',1],['name','الاسم',1],['nameEn','الاسم بالإنجليزية'],['department','القسم',1],['level','المستوى',1],['guardianName','ولي الأمر'],['guardianPhone','هاتف ولي الأمر'],['phone','هاتف الطالب'],['group','المجموعة'],['sections','الشعب']]},
+  professors:{label:'أعضاء هيئة التدريس', cols:[['name','الاسم',1],['nameEn','الاسم بالإنجليزية'],['username','اسم المستخدم'],['department','القسم',1],['office','المكتب'],['phone','الهاتف']]},
+  courses:{label:'مقررات', cols:[['code','الرمز',1],['name','الاسم',1],['nameEn','الاسم بالإنجليزية'],['department','القسم',1],['creditHours','الساعات'],['level','المستوى'],['hasLab','عملي']]},
+  schedule:{label:'جدول المحاضرات (إلى المسودة)', cols:[['section','الشعبة',1],['day','اليوم',1],['start','البداية',1],['hours','المدة'],['room','القاعة',1],['type','النوع'],['professor','الأستاذ']]},
+};
+const IMP_ALIASES = {studentNo:['الرقم الجامعي','رقم الطالب','student no','studentno','id'], name:['الاسم','اسم','name','الاسم بالعربي'], nameEn:['الاسم بالإنجليزية','english name','name en','nameen'],
+  department:['القسم','dept','department'], level:['المستوى','level','السنة'], guardianName:['ولي الأمر','اسم ولي الأمر','guardian'], guardianPhone:['هاتف ولي الأمر','guardian phone','رقم ولي الأمر'],
+  phone:['الهاتف','هاتف الطالب','phone','mobile'], group:['المجموعة','group','الفصل'], sections:['الشعب','sections','الشعبة'], username:['اسم المستخدم','username','user'], office:['المكتب','office'],
+  code:['الرمز','رمز المقرر','code','course code'], creditHours:['الساعات','الساعات المعتمدة','credits','credit hours'], hasLab:['عملي','lab','has lab'],
+  section:['الشعبة','section'], day:['اليوم','day'], start:['البداية','الوقت','start','time','من'], hours:['المدة','الساعات','hours','duration'], room:['القاعة','room'], type:['النوع','type'], professor:['الأستاذ','professor','instructor']};
+let IMP = {type:'students', text:'', rows:null};
+function acadImport(){
+  const T = IMP_TYPES[IMP.type];
+  return `<div class="card"><h3>استيراد من Excel أو Google Sheets</h3>
+    <p class="text-dim" style="font-size:.82rem">حدّد الجدول في Excel وانسخه (Ctrl+C) ثم الصقه هنا مع صف العناوين. يتعرّف النظام على الأعمدة بالعربية أو الإنجليزية، ويفحص كل صف قبل الاستيراد.</p>
+    <div class="filters" style="margin:.6rem 0">${Object.entries(IMP_TYPES).map(([k,t])=>`<button class="btn btn-sm ${IMP.type===k?'btn-primary':'btn-outline'}" onclick="IMP={type:'${k}',text:'',rows:null};renderAcademic()">${t.label}</button>`).join('')}</div>
+    <div class="imp-cols">الأعمدة: ${T.cols.map(([k,l,req])=>`<span class="${req?'req':''}">${l}</span>`).join('')}
+      <button class="btn btn-sm btn-ghost" onclick="navigator.clipboard?.writeText('${T.cols.map(c=>c[1]).join('\\t')}').then(()=>toast('نُسخ صف العناوين — الصقه في Excel','success')).catch(()=>{})">نسخ صف العناوين</button>
+      <label class="btn btn-sm btn-ghost">رفع ملف CSV<input type="file" accept=".csv,.tsv,.txt" hidden onchange="acadImpFile(this.files[0])"></label></div>
+    <textarea id="impText" rows="7" dir="auto" placeholder="${T.cols.map(c=>c[1]).join('\t')}\n${IMP.type==='students'?'20260901\tمريم البلوشية\tMaryam Al-Balushi\t'+(DB.data.departments.find(x=>x.track)?.code||'CPE')+'\t1\tخالد البلوشي\t96891234567\t\tG02':IMP.type==='schedule'?(DB.sectionLabel(DB.data.sections[0]?.id)+'\tالأحد\t08:00\t2\t'+(DB.data.sections[0]?.schedule?.[0]?.room||'A101')+'\tنظري'):''}" style="width:100%;font-family:monospace;font-size:.8rem">${esc(IMP.text)}</textarea>
+    <div class="actions"><button class="btn btn-primary" onclick="IMP.text=document.getElementById('impText').value;acadImpParse()">فحص البيانات</button></div>
+    ${IMP.rows ? acadImpPreview() : ''}</div>`;
+}
+function acadImpFile(f){ if(!f) return; const r = new FileReader(); r.onload = ()=>{ IMP.text = String(r.result).replace(/^﻿/,''); acadImpParse(); }; r.readAsText(f, 'utf-8'); }
+function acadSplit(line, sep){
+  if(sep==='\t') return line.split('\t');
+  const out = []; let cur = '', q = false;
+  for(let i=0; i<line.length; i++){ const ch = line[i]; if(q){ if(ch==='"' && line[i+1]==='"'){ cur+='"'; i++; } else if(ch==='"') q = false; else cur += ch; } else if(ch==='"') q = true; else if(ch===sep){ out.push(cur); cur=''; } else cur += ch; }
+  out.push(cur); return out;
+}
+const IMP_DAYS = {'الأحد':'sun','احد':'sun','sun':'sun','sunday':'sun','الاثنين':'mon','الإثنين':'mon','اثنين':'mon','mon':'mon','monday':'mon','الثلاثاء':'tue','ثلاثاء':'tue','tue':'tue','tuesday':'tue','الأربعاء':'wed','الاربعاء':'wed','اربعاء':'wed','wed':'wed','wednesday':'wed','الخميس':'thu','خميس':'thu','thu':'thu','thursday':'thu'};
+function impDept(v){ const t = String(v||'').trim().toLowerCase(); return DB.data.departments.find(x=>x.code.toLowerCase()===t || x.name===String(v).trim() || (x.nameEn||'').toLowerCase()===t || x.id===t); }
+function impPeriod(v){ const m = String(v||'').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(ص|م|am|pm)?$/i); if(!m) return null; let h = +m[1]; const ap = (m[3]||'').toLowerCase(); if((ap==='م'||ap==='pm') && h<12) h += 12; if(h<7 && !ap) h += 12; const p = h-7; return p>=1 && p<=8 ? p : null; }
+function impSection(v){ const t = String(v||'').trim().toUpperCase().replace(/\s+/g,'').replace(/_/g,'-'); return DB.data.sections.find(s=>DB.sectionLabel(s.id).toUpperCase()===t || s.id.toUpperCase()===t) || (/^[A-Z]{2,5}\d{3}$/.test(t) ? DB.data.sections.find(s=>DB.getCourse(s.courseId)?.code===t && s.number==='S01') : null); }
+function acadImpParse(){
+  const lines = IMP.text.split(/\r?\n/).filter(l=>l.trim());
+  if(lines.length<2){ toast('الصق صف العناوين وصفاً واحداً على الأقل', 'warn'); return; }
+  const sep = lines[0].includes('\t') ? '\t' : lines[0].includes(';') ? ';' : ',';
+  const head = acadSplit(lines[0], sep).map(h=>h.trim().toLowerCase());
+  const T = IMP_TYPES[IMP.type], map = {};
+  T.cols.forEach(([k])=>{ const al = [k.toLowerCase(), ...(IMP_ALIASES[k]||[]).map(a=>a.toLowerCase())]; const i = head.findIndex(h=>al.includes(h)); if(i>=0) map[k] = i; });
+  const missing = T.cols.filter(c=>c[2] && map[c[0]]===undefined).map(c=>c[1]);
+  if(missing.length){ IMP.rows = null; toast('أعمدة ناقصة: '+missing.join('، '), 'error'); renderAcademic(); return; }
+  const seen = new Set();
+  IMP.rows = lines.slice(1).map((l, i)=>{
+    const cells = acadSplit(l, sep), r = {}; Object.entries(map).forEach(([k,j])=>r[k] = (cells[j]||'').trim());
+    const err = acadImpValidate(r, seen); return {n:i+2, r, err};
+  });
+  renderAcademic();
+}
+function acadImpValidate(r, seen){
+  const d = DB.data, E = [];
+  if(IMP.type==='students'){
+    if(!/^\d{8}$/.test(r.studentNo)) E.push('الرقم الجامعي 8 أرقام');
+    else if(d.students.some(s=>s.studentNo===r.studentNo)) E.push('موجود مسبقاً');
+    else if(seen.has(r.studentNo)) E.push('مكرر في الملف'); else seen.add(r.studentNo);
+    if(!r.name) E.push('الاسم'); if(!impDept(r.department)) E.push('القسم غير معروف'); if(!(+r.level>=1 && +r.level<=4)) E.push('المستوى 1-4');
+    const ph = (r.guardianPhone||'').replace(/\D/g,''); if(ph && !/^(968)?[79]\d{7}$/.test(ph)) E.push('هاتف ولي الأمر');
+    (r.sections||'').split(/[,،\s]+/).filter(Boolean).forEach(x=>{ if(!impSection(x)) E.push('شعبة غير موجودة: '+x); });
+    if(r.group){ r.group = r.group.trim().toUpperCase().replace(/^(\d+)$/, m=>'G'+m.padStart(2,'0')); if(!d.sections.some(s=>s.number===r.group && DB.getCourse(s.courseId)?.level===+r.level)) E.push(`لا توجد مجموعة ${r.group} في ${lvlLabel(+r.level)}`); }
+  } else if(IMP.type==='professors'){
+    if(!r.name) E.push('الاسم'); if(!impDept(r.department)) E.push('القسم غير معروف');
+    const u = (r.username || acadSuggestUser(r.nameEn||'')).toLowerCase();
+    if(!/^[a-z][a-z0-9._-]{2,30}$/.test(u)) E.push('اسم المستخدم (أو اسم إنجليزي لاقتراحه)');
+    else if(d.professors.some(p=>p.username===u) || seen.has(u)) E.push('اسم المستخدم مستخدم'); else { seen.add(u); r.username = u; }
+  } else if(IMP.type==='courses'){
+    const c = (r.code||'').toUpperCase().replace(/\s/g,''); r.code = c;
+    if(!/^[A-Z]{2,5}\d{3}$/.test(c)) E.push('الرمز مثل CPE305'); else if(d.courses.some(x=>x.code===c) || seen.has(c)) E.push('موجود مسبقاً'); else seen.add(c);
+    if(!r.name) E.push('الاسم'); if(!impDept(r.department)) E.push('القسم غير معروف');
+  } else {
+    if(!impSection(r.section)) E.push('الشعبة غير موجودة');
+    if(!IMP_DAYS[String(r.day||'').trim().toLowerCase()]) E.push('اليوم (الأحد…الخميس)');
+    const p = impPeriod(r.start), h = +(r.hours||1); if(!p) E.push('البداية بين 08:00 و15:00'); else if(p+h-1>8) E.push('تتجاوز نهاية الدوام');
+    if(!(h>=1 && h<=3)) E.push('المدة 1-3');
+    if(!/^[A-Za-z0-9-]{2,10}$/.test(r.room||'')) E.push('القاعة');
+    if(r.professor && !DB.data.professors.some(x=>x.username===r.professor.toLowerCase() || x.name===r.professor)) E.push('الأستاذ غير معروف');
+  }
+  return E;
+}
+function acadImpPreview(){
+  const T = IMP_TYPES[IMP.type], ok = IMP.rows.filter(x=>!x.err.length).length, bad = IMP.rows.length - ok;
+  return `<div class="imp-sum"><span class="badge badge-safe">${ok} صالح</span>${bad?`<span class="badge badge-banned">${bad} فيه أخطاء</span>`:''}</div>
+    <div class="table-wrap" style="max-height:340px;overflow:auto"><table><thead><tr><th>#</th>${T.cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>الفحص</th></tr></thead><tbody>
+    ${IMP.rows.slice(0,200).map(x=>`<tr class="${x.err.length?'imp-bad':''}"><td>${x.n}</td>${T.cols.map(c=>`<td>${esc(x.r[c[0]]||'')}</td>`).join('')}<td>${x.err.length?`<small style="color:var(--c-absent)">${esc(x.err.join(' · '))}</small>`:'✓'}</td></tr>`).join('')}</tbody></table></div>
+    <div class="actions"><button class="btn btn-primary" ${ok?'':'disabled'} onclick="acadImpRun()">استيراد ${ok} صفاً${bad?' وتخطي الباقي':''}</button></div>`;
+}
+function acadImpRun(){
+  if(!acadCan()) return;
+  const d = DB.data, rows = IMP.rows.filter(x=>!x.err.length).map(x=>x.r), creds = [];
+  if(IMP.type==='schedule') ttCheckpoint();
+  rows.forEach(r=>{
+    if(IMP.type==='students'){
+      const dep = impDept(r.department), ph = (r.guardianPhone||'').replace(/\D/g,''), sp = (r.phone||'').replace(/\D/g,'');
+      d.students.push({id:'stu_'+r.studentNo, name:r.name, nameEn:r.nameEn||r.name, studentNo:r.studentNo, username:r.studentNo, passHash:passHash(r.studentNo, r.studentNo),
+        departmentId:dep.id, facultyId:dep.facultyId, level:+r.level, guardianName:r.guardianName||'', guardianPhone:ph ? (ph.length===8?'968'+ph:ph) : '', phone:sp ? (sp.length===8?'968'+sp:sp) : '',
+        advisorId:d.professors.find(p=>p.departmentId===dep.id)?.id, group:r.group||undefined,
+        enrollments:[...new Set([...(r.sections||'').split(/[,،\s]+/).filter(Boolean).map(x=>impSection(x).id), ...(r.group ? d.sections.filter(s=>s.number===r.group && DB.getCourse(s.courseId)?.level===+r.level).map(s=>s.id) : [])])].map(id=>({sectionId:id, status:'active'}))});
+    } else if(IMP.type==='professors'){
+      const dep = impDept(r.department), pw = acadGenPass(), ph = (r.phone||'').replace(/\D/g,'');
+      d.professors.push({id:'prof_'+r.username.replace(/[^a-z0-9]/g,''), name:r.name, nameEn:r.nameEn||r.name, username:r.username, departmentId:dep.id, office:r.office||'', phone:ph, passHash:passHash(r.username, pw)});
+      creds.push(`${r.name}\t${r.username}\t${pw}`);
+    } else if(IMP.type==='courses'){
+      const dep = impDept(r.department);
+      d.courses.push({id:'crs_'+r.code, code:r.code, name:r.name, nameEn:r.nameEn||r.name, departmentId:dep.id, facultyId:dep.facultyId, creditHours:+r.creditHours||3, level:+r.level||1, hasLab:/^(1|نعم|yes|y|true|✓)$/i.test(r.hasLab||''), professorId:d.professors.find(p=>p.departmentId===dep.id)?.id});
+    } else {
+      const s = impSection(r.section);
+      if(r.professor){ const p = d.professors.find(x=>x.username===r.professor.toLowerCase() || x.name===r.professor); if(p) s.professorId = p.id; }
+      ttMutate(s.id, arr=>arr.push({day:IMP_DAYS[r.day.trim().toLowerCase()], period:impPeriod(r.start), hours:+(r.hours||1), room:r.room.toUpperCase(), type:/عملي|lab/i.test(r.type||'')?'lab':'lecture'}), false);
+    }
+  });
+  TTX = null; DB.touch(); DB.save(); DB.audit('academic.import', `${IMP_TYPES[IMP.type].label}: ${rows.length}`);
+  const type = IMP.type; IMP = {type, text:'', rows:null};
+  if(type==='schedule'){ ACAD_TAB = 'studio'; renderAcademic(); toast(`أُضيفت ${rows.length} محاضرة إلى المسودة — راجع التعارضات ثم انشر`, 'success'); return; }
+  renderAcademic();
+  if(creds.length) openModal('بيانات دخول الأساتذة المستوردين', `<p style="font-size:.85rem">انسخها الآن وسلّمها لهم؛ لن تظهر مرة أخرى.</p><textarea readonly rows="8" style="width:100%;font-family:monospace;font-size:.8rem" dir="ltr">${esc('الاسم\tاسم المستخدم\tكلمة المرور\n'+creds.join('\n'))}</textarea>`,
+    `<button class="btn btn-primary" onclick="closeModal()">تم</button>`);
+  toast(`استُورد ${rows.length} ${IMP_TYPES[type].label}${type==='students'?' — كلمة المرور المؤقتة لكل طالب رقمه الجامعي':''}`, 'success');
+}
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -7467,6 +8472,7 @@ const NAV_ICONS = {
   audit:'<path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/>',
   permissions:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   messages:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  academic:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12" width="4" height="3" rx=".5"/><path d="M14 13.5h3"/>',
   planner:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>',
   nudges:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
