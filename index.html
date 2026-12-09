@@ -490,6 +490,89 @@ html[data-theme="dark"] .acad-free span{background:var(--bg-2)}
 tr.imp-bad td{background:color-mix(in srgb,var(--c-absent) 7%,transparent)}
 @media (max-width:760px){.tts-b small.tts-prof{display:none}.acad-load>div{grid-template-columns:minmax(0,1fr) 60px 36px;}.acad-load>div button{grid-column:span 1}}
 
+/* ===== الإصدار 7 ===== */
+.v7-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.35rem 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.v7-row:last-child{border-bottom:none}
+.v7-list{padding-inline-start:1.2rem;font-size:.88rem;line-height:1.9}
+.v7-next{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border-radius:14px;margin-bottom:1rem;background:linear-gradient(135deg,color-mix(in srgb,var(--c-primary) 10%,var(--card)),var(--card));border:1px solid var(--border)}
+.v7-next.soon{border-color:var(--c-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-accent) 25%,transparent)}
+.v7-next small{display:block;color:var(--text-dim);font-size:.74rem}.v7-next b{display:block;font-size:1rem}.v7-next span{font-size:.85rem}.v7-next em{display:block;font-style:normal;font-size:.8rem;color:#A15C00;margin-top:.2rem}
+.v7-idcard{background:linear-gradient(140deg,#2B256D,#1A1650 60%,#3a2f8f);color:#fff;border:none;overflow:hidden;position:relative}
+.v7-idcard::after{content:'';position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,44,.35),transparent 70%)}
+.v7-id-top{display:flex;gap:.7rem;align-items:center;margin-bottom:1rem}.v7-id-top small{display:block;opacity:.75;font-size:.74rem}
+.v7-id-crest{width:44px;display:block}.v7-id-crest svg,.v7-id-crest img{width:100%;height:auto}
+.v7-id-body{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.v7-qr{background:#fff;padding:8px;border-radius:12px;width:164px;height:164px;display:grid;place-items:center}
+.v7-id-name{font-size:1.2rem;font-weight:800}.v7-id-no{font-family:monospace;font-size:1.1rem;letter-spacing:.12em;opacity:.9;direction:ltr;text-align:end}
+.v7-id-meta{font-size:.78rem;opacity:.75;margin:.2rem 0 .6rem}
+.v7-id-code{display:flex;align-items:center;gap:.6rem;font-size:1.7rem;font-weight:800;letter-spacing:.15em;color:var(--c-accent);direction:ltr}
+.v7-id-code i{--p:1;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--c-accent) calc(var(--p)*360deg),rgba(255,255,255,.15) 0)}
+.v7-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
+.v7-badge{padding:1rem;border-radius:14px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;gap:.25rem;filter:grayscale(.85);opacity:.75}
+.v7-badge.done{filter:none;opacity:1;border-color:var(--c-accent);background:linear-gradient(160deg,color-mix(in srgb,var(--c-accent) 14%,var(--card)),var(--card))}
+.v7-badge>span{font-size:2rem}.v7-badge small{color:var(--text-dim);font-size:.76rem}.v7-badge em{font-style:normal;font-size:.74rem;font-weight:700}
+.v7-pct{display:flex;align-items:baseline;gap:.6rem;margin:.5rem 0 1rem}.v7-pct b{font-size:2.6rem;color:var(--c-primary)}.v7-pct span{font-size:.88rem}
+html[data-theme="dark"] .v7-pct b{color:var(--c-accent)}
+.v7-hist{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;height:150px;align-items:end}
+.v7-hist div{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:.2rem}
+.v7-hist i{display:block;width:100%;background:color-mix(in srgb,var(--c-primary) 35%,var(--bg-2));border-radius:6px 6px 2px 2px;min-height:3px}
+.v7-hist .me i{background:var(--c-accent)}.v7-hist small{font-size:.66rem;color:var(--text-dim);direction:ltr}.v7-hist em{font-style:normal;font-size:.7rem}
+.v7-league{display:grid;gap:.3rem}
+.v7-league>div{display:grid;grid-template-columns:30px minmax(80px,1fr) minmax(60px,2fr) 52px 40px;gap:.5rem;align-items:center;font-size:.84rem;padding:.3rem .4rem;border-radius:8px}
+.v7-league>div.me{background:color-mix(in srgb,var(--c-accent) 16%,transparent);font-weight:700}
+.v7-league .rk{text-align:center}.v7-league .up{color:var(--c-present)}.v7-league .down{color:var(--c-absent)}
+.v7-cost{text-align:center;display:flex;flex-direction:column;gap:.3rem;justify-content:center}
+.v7-cost b{font-size:3rem;color:var(--c-absent)}.v7-cost b span{font-size:1.2rem}.v7-cost p{font-size:.9rem}
+.v7-trail{display:grid;gap:.1rem}.v7-trail>div{display:flex;gap:.7rem;padding:.5rem 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.v7-trail>div>span{font-size:1.1rem}.v7-trail small{display:block;color:var(--text-dim);font-size:.74rem}
+.v7-missed{display:grid;gap:.7rem}.v7-missed .unread{border-inline-start:4px solid var(--c-accent)}
+.v7-swipe-wrap{max-width:420px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:.7rem}
+.v7-swipe-prog{height:6px;background:var(--bg-2);border-radius:99px;overflow:hidden}.v7-swipe-prog i{display:block;height:100%;background:var(--c-primary);transition:width .2s}
+.v7-swipe-card{position:relative;padding:2rem 1rem;border-radius:20px;background:var(--card);border:1px solid var(--border);box-shadow:0 12px 30px rgba(0,0,0,.1);touch-action:none;user-select:none;cursor:grab;transition:transform .18s,opacity .18s;display:flex;flex-direction:column;gap:.3rem;align-items:center}
+.v7-swipe-card b{font-size:1.3rem}.v7-swipe-card span{font-family:monospace;color:var(--text-dim)}.v7-swipe-card small{font-size:.78rem;color:var(--text-dim)}
+.v7-av{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;background:var(--c-primary);color:#fff;margin-bottom:.4rem}
+.v7-swipe-card.fly-present{transform:translateX(140%) rotate(18deg);opacity:0}.v7-swipe-card.fly-absent{transform:translateX(-140%) rotate(-18deg);opacity:0}.v7-swipe-card.fly-late{transform:translateY(-120%);opacity:0}
+.v7-stamp{position:absolute;top:1rem;inset-inline-start:1rem;font-style:normal;font-weight:900;font-size:1.3rem;padding:.1rem .6rem;border:3px solid;border-radius:8px;transform:rotate(-12deg);opacity:0}
+.v7-stamp.present{opacity:1;color:var(--c-present)}.v7-stamp.absent{opacity:1;color:var(--c-absent)}.v7-stamp.late{opacity:1;color:#E0A23A}
+.v7-swipe-btns{display:flex;gap:.5rem;justify-content:center}.v7-swipe-btns .btn{flex:1;min-height:48px}
+.v7-swipe-meta{font-size:.8rem;color:var(--text-dim);display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}
+.v7-swipe-done{text-align:center}
+.v7-voice{text-align:center;display:flex;flex-direction:column;gap:.7rem;max-width:460px;margin:1rem auto 0}
+.v7-voice-now{font-size:1.8rem;font-weight:800;padding:1rem;border-radius:16px;background:color-mix(in srgb,var(--c-primary) 8%,var(--card))}
+.v7-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.v7-chips span{font-size:.76rem;padding:.2rem .55rem;border-radius:99px;background:var(--bg-2);border:1px solid var(--border);cursor:default}
+.v7-chips span.on{background:#E8F5E9;border-color:#B5DDB8;color:#1B5E20}.v7-chips span.warn{background:#FFF4E0;border-color:#F3D9A4;color:#8A5300}
+html[data-theme="dark"] .v7-chips span.on,html[data-theme="dark"] .v7-chips span.warn{background:var(--bg-2)}
+.v7-rooms .v7-chips span{cursor:pointer}
+.v7-fc{margin-bottom:.7rem}.v7-fc-n{text-align:center}.v7-fc-n b{font-size:1.6rem;display:block;line-height:1}.v7-fc-n small{font-size:.7rem;color:var(--text-dim)}
+.v7-sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
+.v7-sim>div{padding:.7rem;border-radius:12px;background:var(--bg-2);display:flex;flex-direction:column;gap:.1rem}
+.v7-sim small{font-size:.74rem;color:var(--text-dim)}.v7-sim b{font-size:1.4rem}.v7-sim em{font-style:normal;font-size:.8rem;font-weight:700}
+.v7-sim .up,.v7-sim em.up{color:var(--c-present)}.v7-sim em.down,.v7-sim .bad b{color:var(--c-absent)}
+.v7-ai{margin-top:.8rem;padding:1rem;border-radius:12px;background:var(--bg-2);line-height:1.9;font-size:.92rem;min-height:120px}
+.acad-heat button.late{background:color-mix(in srgb,#E0A23A calc(var(--a)*90%),var(--bg-2))}
+.v7-insight{padding:.5rem 0;border-bottom:1px solid var(--border)}.v7-insight small{display:block;color:var(--text-dim);font-size:.8rem;margin-top:.15rem}
+.v7-sos{border:2px solid var(--c-absent)}.v7-sos-bar{background:var(--c-absent);color:#fff;padding:.6rem 1rem;border-radius:12px;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.v7-rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.6rem;margin:.8rem 0}
+.v7-a11y-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.v7-a11y-row small{display:block;color:var(--text-dim);font-size:.76rem}.v7-a11y-row input{width:22px;height:22px}
+.v7-seg{display:flex;gap:.2rem}.v7-seg button{padding:.3rem .55rem;border-radius:8px;border:1px solid var(--border);font-size:.8rem}.v7-seg button.on{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
+html.a11y-contrast{--text:#000;--text-dim:#222;--border:#555;--border-2:#333}
+html.a11y-contrast[data-theme="dark"]{--text:#fff;--text-dim:#ddd;--border:#aaa}
+html.a11y-contrast .btn,html.a11y-contrast .card{border-width:2px}
+html.a11y-dys body{letter-spacing:.02em;word-spacing:.18em;line-height:1.9}
+html.a11y-calm *,html.a11y-calm *::before,html.a11y-calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-links a{text-decoration:underline!important}html.a11y-links .btn{outline:2px solid currentColor;outline-offset:1px}
+#v7Pitch{position:fixed;inset:auto 1rem 1rem 1rem;z-index:5000;display:flex;justify-content:center;pointer-events:none}
+.v7-pitch{pointer-events:auto;max-width:760px;width:100%;background:#1A1650;color:#fff;border-radius:18px;padding:1rem 1.2rem .9rem;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.v7-pitch-n{font-size:2rem;font-weight:900;color:var(--c-accent)}.v7-pitch-n small{font-size:.9rem;opacity:.6}
+.v7-pitch b{font-size:1.1rem;color:var(--c-accent)}.v7-pitch p{font-size:.9rem;line-height:1.7;margin:.2rem 0}.v7-pitch small{opacity:.65;font-size:.74rem}
+.v7-pitch-btns{display:flex;gap:.3rem}.v7-pitch-btns button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1rem}.v7-pitch-btns button:disabled{opacity:.3}
+.v7-pitch-bar{position:absolute;inset:auto 0 0 0;height:4px;background:rgba(255,255,255,.1)}.v7-pitch-bar i{display:block;height:100%;background:var(--c-accent);transition:width .3s}
+body.pitching .ai-fab{display:none}
+body[data-role="guardian"] .ai-fab{display:none}
+@media(max-width:700px){.v7-pitch{grid-template-columns:1fr;text-align:center}.v7-pitch-n{display:none}.v7-pitch-btns{justify-content:center}.v7-league>div{grid-template-columns:26px 1fr 52px 34px}.v7-league .acad-cap{display:none}}
+
 /* Storage indicator */
 .storage-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:.5rem}
 .storage-fill{height:100%;background:var(--c-present);transition:width .3s}
@@ -775,17 +858,18 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
     <div class="auth-card">
       <h1>تسجيل الدخول</h1>
       <p class="sub" id="uniSub">اختر نوع الحساب ثم أدخل بياناتك</p>
-      <div class="role-toggle" id="roleToggle" style="grid-template-columns:repeat(4,1fr)">
+      <div class="role-toggle" id="roleToggle" style="grid-template-columns:repeat(5,1fr)">
         <button type="button" data-role="student" class="active">طالب</button>
         <button type="button" data-role="professor">أستاذ</button>
         <button type="button" data-role="supervisor">مشرف</button>
         <button type="button" data-role="admin">العمادة</button>
+        <button type="button" data-role="guardian">ولي أمر</button>
       </div>
       <div id="accessBanner" class="access-banner" style="display:none"></div>
       <form id="loginForm">
         <div class="field"><label id="loginUserLbl">الرقم الجامعي</label>
           <input type="text" id="loginUser" required autocomplete="username"></div>
-        <div class="field"><label>كلمة المرور</label>
+        <div class="field"><label id="loginPassLbl">كلمة المرور</label>
           <input type="password" id="loginPass" required autocomplete="current-password"></div>
         <div id="loginError" style="display:none;color:var(--c-absent);font-size:.85rem;margin-bottom:.6rem"></div>
         <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:.3rem" id="loginBtn">دخول</button>
@@ -797,7 +881,9 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
       <div class="demo-box" id="demoBox"></div>
       <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap">
-        <button type="button" class="btn btn-accent btn-sm" onclick="startTour()">جولة العرض للجنة التحكيم</button>
+        <button type="button" class="btn btn-accent btn-sm" onclick="v7PitchStart()">▶ عرض تقديمي للجنة (12 مشهداً)</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="startTour()">جولة تعريفية</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="v7A11yPanel()" title="وضع الوصول الميسّر">♿</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="verifyCertificateModal()">التحقق من شهادة</button>
         <div style="display:flex;gap:.4rem"><button type="button" class="lang-btn" onclick="toggleLang()">EN / AR</button>
         <span class="cloud-chip local" id="cloudChipLogin">…</span></div>
@@ -832,6 +918,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
         </button>
         <button class="lang-btn" onclick="toggleLang()">EN</button>
         <button class="theme-btn" onclick="cycleTheme()">🎨</button>
+        <button class="theme-btn" onclick="v7A11yPanel()" title="وضع الوصول الميسّر">♿</button>
         <button class="notif-bell" onclick="toggleNotifPanel()">
           🔔<span class="dot" id="notifDot" style="display:none"></span>
         </button>
@@ -846,7 +933,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 6.0</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 7.0</span></footer>
   </div>
 </div>
 
@@ -1341,7 +1428,7 @@ const DB = {
   async load(){
     const stored = await Storage.get();
     const isOldDemo = stored && stored.schema!==DB_SCHEMA && (stored.students||[]).length<=5 && (stored.students||[]).some(s=>s.id==='stu_1');
-    if(stored && !isOldDemo && stored.settings?.profile==='foundation'){ this.data = stored; this.migrate(); return; }
+    if(stored && !isOldDemo && stored.settings?.profile==='foundation' && (stored.settings?.seedRev||0)>=7){ this.data = stored; this.migrate(); return; }
     this.seed(); this.migrate();
     await Storage.set(this.data);
   },
@@ -1418,7 +1505,7 @@ const DB = {
     const phone = ()=>'968'+(rnd()<.8?'9':'7')+String(ri(1000000,9999999));
     const d = this.data = {schema:DB_SCHEMA, settings:{
       universityName:'الجامعة الوطنية للعلوم والتكنولوجيا', universityNameEn:'National University of Science and Technology',
-      deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies', profile:'foundation', campus:'حرم مرتفعات المطار',
+      deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies', profile:'foundation', seedRev:7, campus:'حرم مرتفعات المطار', tuitionPerHour:4,
       lang:'ar', theme:'light', qrDynamicSeconds:30, lateAfterMinutes:10, semesterWeeks:16, deviceSharePolicy:'flag',
       currentSemester:sem.name, semesterStart:localISO(sem.start), finalsStart:localISO(sem.finals), letterSeq:0,
       policy:{preset:'du', ...JSON.parse(JSON.stringify(POLICY_PRESETS.du.values))},
@@ -1549,6 +1636,7 @@ const DB = {
       if(s.studentNo===`${year}0001`){ p = .95; drop = false; }
       prof[s.id] = {p, drop, late:.04 + rnd()*.1, mod:{}};
     });
+    const buddyOf = {}; [['G03',1,5,6],['G06',1,10,11],['G02',2,3,4]].forEach(([g,L,i,j])=>{ const m = d.students.filter(s=>s.group===g && s.level===L); if(m[i]&&m[j]) buddyOf[m[j].id] = m[i].id; });
     const startTime = (sl)=>PERIOD_TIMES[sl.period];
     const addMin = (hm, m)=>{ const [h,mm] = hm.split(':').map(Number); const t = h*60+mm+m; return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); };
     const excuseQueue = [];
@@ -1577,6 +1665,7 @@ const DB = {
           if(rnd() < .07) excuseQueue.push({sid, secId:sec.id, iso, dt:new Date(dt)});
           return {studentId:sid, status:'absent', time:null};
         });
+        records.forEach(r=>{ const a = buddyOf[r.studentId]; if(!a) return; const ra = records.find(x=>x.studentId===a); if(ra && ra.time && (r.status==='present'||r.status==='late') && rnd()<.85){ r.time = ra.time; r.status = ra.status; } });
         d.attendance.push({id:`att_${sec.id}_${iso}_${sl.period}`, sectionId:sec.id, date:iso, period:sl.period, hours:sl.hours,
           professorId:sec.professorId, method: wk>=3 && rnd()<.62 ? 'qr' : 'manual', records});
       }));
@@ -1863,6 +1952,9 @@ const Session = {
     } else if(role==='professor'){
       const p = d.professors.find(p=>p.username.toLowerCase()===u.toLowerCase());
       if(p && p.passHash===h) user = {id:p.id, name:p.name, nameEn:p.nameEn||p.name, role, departmentId:p.departmentId, title:'عضو هيئة التدريس'};
+    } else if(role==='guardian'){
+      const s = d.students.find(s=>s.studentNo===u), pin = String(password).replace(/\D/g,'');
+      if(s && pin.length>=8 && String(s.guardianPhone||'').replace(/\D/g,'').endsWith(pin.slice(-8))) user = {id:'g_'+s.id, name:s.guardianName||'ولي الأمر', nameEn:'Guardian', role, studentId:s.id, title:'ولي أمر '+s.name};
     } else if(role==='student'){
       const s = d.students.find(s=>s.username===u || s.studentNo===u);
       if(s && s.passHash===passHash(s.username, password)) user = {id:s.id, name:s.name, nameEn:s.nameEn||s.name, role, departmentId:s.departmentId, studentNo:s.studentNo, title:'طالب'};
@@ -1911,14 +2003,18 @@ const Session = {
   },
   can(page){
     if(page==='messages') return this.role==='admin' || this.role==='supervisor' || ((this.role==='professor'||this.role==='student') && msgPolicy().enabled);
-    if(['checkIn','studentPortal','planner'].includes(page) && this.role!=='student') return false;
+    if(['checkIn','studentPortal','planner','studentPlus'].includes(page) && this.role!=='student') return false;
+    if(page==='guardianPortal') return this.role==='guardian';
+    if(this.role==='guardian') return false;
+    if(page==='command') return this.role==='admin' || (this.role==='supervisor' && this.has('audit.view'));
+    if(page==='rollcall') return this.role==='professor' || this.role==='admin' || (this.role==='supervisor' && this.has('attendance.edit'));
     if(this.role==='admin') return true;
     if(this.role==='supervisor'){
       const req = {settings:'settings.edit', audit:'audit.view', attendance:'attendance.edit', permissions:'device.policy', academic:'academic.manage'}[page];
       return !req || this.has(req);
     }
     if(this.role==='professor') return ['dashboard','attendance','qrSession','excuses','reports','timetable','insights','warnings','leaderboard','calendar','campusMap','nudges','pulse'].includes(page);
-    if(this.role==='student') return ['studentPortal','checkIn','planner','timetable','excuses','leaderboard','calendar','campusMap'].includes(page);
+    if(this.role==='student') return ['studentPortal','studentPlus','checkIn','planner','timetable','excuses','leaderboard','calendar','campusMap'].includes(page);
     return false;
   }
 };
@@ -1990,7 +2086,7 @@ const I18N = {
     studentPortal:'لوحة الطالب', students:'الطلاب', courses:'المقررات',
     professors:'هيئة التدريس', warnings:'الإنذارات والقرارات', settings:'الإعدادات',
     leaderboard:'لوحة الشرف', calendar:'التقويم', campusMap:'خريطة الحرم',
-    permissions:'الصلاحيات', messages:'المراسلة', academic:'المركز الأكاديمي', planner:'مخطط الغياب', nudges:'التنبيه الاستباقي', pulse:'نبض المحاضرة', network:'شبكة الغياب الجماعي',
+    permissions:'الصلاحيات', messages:'المراسلة', academic:'المركز الأكاديمي', studentPlus:'مزايا أثر', rollcall:'النداء الذكي', command:'غرفة القيادة', guardianPortal:'متابعة ابني/ابنتي', planner:'مخطط الغياب', nudges:'التنبيه الاستباقي', pulse:'نبض المحاضرة', network:'شبكة الغياب الجماعي',
     checkIn:'تسجيل حضوري', insights:'التحليلات الذكية', intervention:'التدخل المبكر', integrity:'نزاهة الحضور', audit:'سجل التدقيق',
     sun:'الأحد', mon:'الاثنين', tue:'الثلاثاء', wed:'الأربعاء', thu:'الخميس',
   },
@@ -2000,7 +2096,7 @@ const I18N = {
     studentPortal:'Student Portal', students:'Students', courses:'Courses',
     professors:'Professors', warnings:'Warnings', settings:'Settings',
     leaderboard:'Leaderboard', calendar:'Calendar', campusMap:'Campus Map',
-    permissions:'Permissions', messages:'Messages', academic:'Academic Centre', planner:'Absence Planner', nudges:'Proactive Nudges', pulse:'Lecture Pulse', network:'Group Absence Network',
+    permissions:'Permissions', messages:'Messages', academic:'Academic Centre', studentPlus:'Athar Plus', rollcall:'Smart Roll Call', command:'Command Room', guardianPortal:'Guardian Portal', planner:'Absence Planner', nudges:'Proactive Nudges', pulse:'Lecture Pulse', network:'Group Absence Network',
     checkIn:'Check In', insights:'Smart Insights', intervention:'Early Intervention', integrity:'Attendance Integrity', audit:'Audit Log',
     sun:'Sun', mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu',
   }
@@ -2145,6 +2241,10 @@ const PAGES = {
   permissions:{ title:()=>t('permissions'), icon:'🛡️', render: renderPermissions },
   messages:{ title:()=>t('messages'), icon:'💬', render: renderMessages },
   academic:{ title:()=>t('academic'), icon:'🗓️', render: renderAcademic },
+  studentPlus:{ title:()=>t('studentPlus'), icon:'✨', render: renderStudentPlus },
+  rollcall:{ title:()=>t('rollcall'), icon:'👆', render: renderRollcall },
+  command:{ title:()=>t('command'), icon:'🛰️', render: renderCommand },
+  guardianPortal:{ title:()=>t('guardianPortal'), icon:'👪', render: renderGuardianPortal },
   planner:{ title:()=>t('planner'), icon:'🗓️', render: renderPlanner },
   nudges:{ title:()=>t('nudges'), icon:'🔔', render: renderNudges },
   pulse:{ title:()=>t('pulse'), icon:'💓', render: renderPulse },
@@ -2171,7 +2271,7 @@ function renderSidebar(){
   let groups = [];
   if(role==='admin' || role==='supervisor') groups = [
     {sec:'الرئيسية', links:['dashboard','messages']},
-    {sec:'الإدارة الأكاديمية', links:['academic']},
+    {sec:'الإدارة الأكاديمية', links:['academic','command']},
     {sec:'العمليات اليومية', links:['attendance','qrSession','excuses','timetable']},
     {sec:'الابتكار', links:['nudges','network','pulse']},
     {sec:'اللوائح والمتابعة', links:['warnings','intervention','integrity','insights']},
@@ -2181,14 +2281,16 @@ function renderSidebar(){
   ];
   else if(role==='professor') groups = [
     {sec:'الرئيسية', links:['dashboard','messages']},
-    {sec:'مقرراتي', links:['attendance','qrSession','timetable','warnings','excuses','reports']},
+    {sec:'مقرراتي', links:['rollcall','attendance','qrSession','timetable','warnings','excuses','reports']},
     {sec:'الابتكار', links:['pulse','nudges','insights']},
     {sec:'عام', links:['calendar','campusMap','leaderboard']},
   ];
   else if(role==='student') groups = [
-    {sec:'لوحتي', links:['studentPortal','checkIn','messages','planner','timetable','excuses']},
+    {sec:'لوحتي', links:['studentPortal','studentPlus','checkIn','messages','planner','timetable','excuses']},
     {sec:'عام', links:['calendar','campusMap','leaderboard']},
   ];
+  else if(role==='guardian') groups = [{sec:'ولي الأمر', links:['guardianPortal']}];
+  document.body.dataset.role = role||'';
   const staff = role==='admin' || role==='supervisor';
   const counts = {};
   try{ counts.messages = msgUnreadTotal(); }catch(e){}
@@ -3026,6 +3128,7 @@ function renderStudentPortal(){
           <div style="white-space:nowrap"><button class="btn btn-sm btn-outline" onclick="printLetter('${l.id}')">عرض</button>
           <button class="btn btn-sm btn-primary" onclick="ackLetter('${l.id}')">إقرار بالاطلاع</button></div></div>`).join('')}
       </div>` : ''}
+    ${v7NextLecture(stu)}${(()=>{ const m = v7Missed(stu.id).filter(x=>!x.read).length; return m ? `<div class="v7-next"><div><small>ما فاتني</small><b>📘 ${m} ملخص لمحاضرات غبت عنها</b></div><button class="btn btn-sm btn-primary" onclick="V7.plusTab='missed';nav('studentPlus')">اقرأ</button></div>` : ''; })()}
     ${aiRoleOn() ? `<div class="card portal-ai">
       <div><b>🤖 مساعد الحضور</b><div class="text-dim" style="font-size:.8rem">اسأل عن رصيدك في كل مقرر، أو «ماذا لو غبت محاضرتين؟»، ويجهّز لك رسالة لأستاذك عن غياب معيّن</div></div>
       <button class="btn btn-primary" onclick="if(!document.getElementById('aiPanel').classList.contains('show'))toggleAI();askAI('كم ساعة غياب متبقية لي في كل مقرر؟')">اسأل المساعد</button></div>` : ''}
@@ -4330,7 +4433,7 @@ async function emergencyCleanup(){
 const AI_DEFAULT = {enabled:true, student:true, professor:true, staff:true, hourly:30, tier:'quick'};
 const AI = {hist:[], busy:false, sample:null, denied:false, ctl:null};
 function aiPolicy(){ return {...AI_DEFAULT, ...(DB.data?.settings?.assistant||{})}; }
-function aiRoleOn(){ const p = aiPolicy(), r = Session.role; return p.enabled && (r==='student' ? p.student : r==='professor' ? p.professor : p.staff); }
+function aiRoleOn(){ const p = aiPolicy(), r = Session.role; if(r==='guardian') return false; return p.enabled && (r==='student' ? p.student : r==='professor' ? p.professor : p.staff); }
 function aiCloudOk(){ return !!(Cloud.enabled && Cloud.cfg && Cloud.cfg.url && aiRoleOn()); }
 /* المحرك: Claude داخل الصفحة (عند فتحها في Claude) ← دالة الخادم ← إجابات محلية */
 function aiEngine(){ if(AI.sample && !AI.denied && aiRoleOn()) return 'claude'; if(aiCloudOk()) return 'cloud'; return 'local'; }
@@ -6150,7 +6253,7 @@ const AUDIT_LABELS = {login:'دخول', logout:'خروج', 'attendance.save':'ح
   'case.open':'فتح حالة متابعة', 'case.update':'تحديث حالة', 'flag.review':'مراجعة تنبيه نزاهة', 'cert.issue':'إصدار شهادة',
   'settings.save':'حفظ الإعدادات', 'device.reset':'فك ربط جهاز', 'attendance.edit':'تعديل رصد', 'letters.issue':'إصدار خطابات',
   'letter.ack':'إقرار بالاطلاع', 'excuse.submit':'تقديم عذر', 'appeal.submit':'تقديم تظلّم', 'appeal.decide':'قرار تظلّم', 'report.print':'طباعة وثيقة',
-  'password.change':'تغيير كلمة المرور', 'student.add':'إضافة طالب', 'cloud.enable':'تفعيل السحابة', 'backup.export':'تصدير نسخة', 'system.seed':'تهيئة النظام', 'whatsapp.send':'إرسال واتساب', 'spot.start':'بدء تحقق عشوائي', 'spot.resolve':'نتيجة تحقق عشوائي', 'nudges.send':'إرسال تذكيرات', 'group.refer':'إحالة مجموعة', 'passkey.add':'تفعيل بصمة', 'passkey.remove':'إزالة بصمة', 'passkey.reset':'حذف بصمات طالب', 'login.passkey.fail':'فشل دخول بالبصمة', 'policy.device':'سياسة الهاتف', 'perm.grant':'منح صلاحية', 'perm.revoke':'سحب صلاحية', 'staff.add':'إضافة مشرف', 'staff.enable':'تفعيل مشرف', 'staff.disable':'إيقاف مشرف', 'policy.assistant':'سياسة مساعد الحضور', 'whatsapp.link':'ربط واتساب', 'policy.access':'أوقات الدخول', 'schedule.publish':'نشر تعديل الجدول', 'academic.course.add':'إضافة مقرر', 'academic.course.edit':'تعديل مقرر', 'academic.section.add':'إضافة شعبة', 'academic.section.delete':'حذف شعبة', 'academic.section.prof':'تغيير أستاذ شعبة', 'academic.prof.add':'إضافة أستاذ', 'academic.prof.edit':'تعديل أستاذ', 'academic.enroll':'تسجيل طالب', 'academic.enroll.bulk':'تسجيل جماعي', 'academic.drop':'سحب طالب', 'academic.room.add':'إضافة قاعة', 'academic.dept.add':'إضافة قسم', 'academic.import':'استيراد بيانات', 'access.lock':'إغلاق النظام', 'access.unlock':'فتح النظام', 'whatsapp.unlink':'فك ربط واتساب', 'whatsapp.test':'رسالة واتساب تجريبية', 'policy.messaging':'سياسة المراسلة', 'messages.broadcast':'إعلان لشعبة', 'messages.remind':'تذكير بإعلان', 'messages.report':'بلاغ عن رسالة', 'messages.report.resolve':'إنهاء بلاغ', 'messages.close':'إغلاق محادثة', 'messages.reopen':'إعادة فتح محادثة', 'attendance.correct':'تصحيح حضور'};
+  'password.change':'تغيير كلمة المرور', 'student.add':'إضافة طالب', 'cloud.enable':'تفعيل السحابة', 'backup.export':'تصدير نسخة', 'system.seed':'تهيئة النظام', 'whatsapp.send':'إرسال واتساب', 'spot.start':'بدء تحقق عشوائي', 'spot.resolve':'نتيجة تحقق عشوائي', 'nudges.send':'إرسال تذكيرات', 'group.refer':'إحالة مجموعة', 'passkey.add':'تفعيل بصمة', 'passkey.remove':'إزالة بصمة', 'passkey.reset':'حذف بصمات طالب', 'login.passkey.fail':'فشل دخول بالبصمة', 'policy.device':'سياسة الهاتف', 'perm.grant':'منح صلاحية', 'perm.revoke':'سحب صلاحية', 'staff.add':'إضافة مشرف', 'staff.enable':'تفعيل مشرف', 'staff.disable':'إيقاف مشرف', 'policy.assistant':'سياسة مساعد الحضور', 'whatsapp.link':'ربط واتساب', 'policy.access':'أوقات الدخول', 'catchup.send':'ملخص «ما فاتكم»', 'ledger.seal':'ختم سجل الحضور', 'emergency.start':'بدء الطوارئ', 'emergency.end':'إنهاء الطوارئ', 'schedule.publish':'نشر تعديل الجدول', 'academic.course.add':'إضافة مقرر', 'academic.course.edit':'تعديل مقرر', 'academic.section.add':'إضافة شعبة', 'academic.section.delete':'حذف شعبة', 'academic.section.prof':'تغيير أستاذ شعبة', 'academic.prof.add':'إضافة أستاذ', 'academic.prof.edit':'تعديل أستاذ', 'academic.enroll':'تسجيل طالب', 'academic.enroll.bulk':'تسجيل جماعي', 'academic.drop':'سحب طالب', 'academic.room.add':'إضافة قاعة', 'academic.dept.add':'إضافة قسم', 'academic.import':'استيراد بيانات', 'access.lock':'إغلاق النظام', 'access.unlock':'فتح النظام', 'whatsapp.unlink':'فك ربط واتساب', 'whatsapp.test':'رسالة واتساب تجريبية', 'policy.messaging':'سياسة المراسلة', 'messages.broadcast':'إعلان لشعبة', 'messages.remind':'تذكير بإعلان', 'messages.report':'بلاغ عن رسالة', 'messages.report.resolve':'إنهاء بلاغ', 'messages.close':'إغلاق محادثة', 'messages.reopen':'إعادة فتح محادثة', 'attendance.correct':'تصحيح حضور'};
 function renderAudit(){
   document.getElementById('mainContent').innerHTML = `
     <div class="page-head"><div><h1>سجل التدقيق</h1>
@@ -8426,6 +8529,722 @@ function acadImpRun(){
   toast(`استُورد ${rows.length} ${IMP_TYPES[type].label}${type==='students'?' — كلمة المرور المؤقتة لكل طالب رقمه الجامعي':''}`, 'success');
 }
 
+/* ============================================================
+   ★★ الإصدار 7 — أكثر من 20 ميزة جديدة
+   الطالب: «مزايا أثر» · الأستاذ: «النداء الذكي» · العمادة: «غرفة القيادة»
+   ولي الأمر: بوابة خاصة · للجميع: وضع الوصول الميسّر ووضع العرض للجنة
+   ============================================================ */
+const V7 = {cardTimer:null, remindTimer:null, reminded:new Set(), swipe:null, voice:null, scan:null, cmdTab:'sim', plusTab:'card', rcTab:'swipe'};
+const v7Tuition = ()=>Number(DB.data.settings.tuitionPerHour)||4;
+const v7Fmt = n=>Number(n).toLocaleString('ar-OM-u-nu-latn', {maximumFractionDigits:1});
+function v7Today(){ return todayISO(); }
+function v7D(iso){ const d = parseLocalDate(iso); return `${d.getDate()}/${d.getMonth()+1}`; }
+function v7Week(dt){ return Math.floor((new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()) - parseLocalDate(DB.data.settings.semesterStart))/(7*86400000))+1; }
+function v7Hm(){ const d = new Date(); return d.getHours()*60+d.getMinutes(); }
+function v7SlotStart(p){ return (7+p)*60; }
+function v7Tabs(cur, tabs, setter){ return `<div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${cur===k?'active':''}" onclick="${setter}='${k}';renderPage()">${l}</button>`).join('')}</div>`; }
+async function v7Hash(s){
+  try{ if(crypto?.subtle){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); } }catch(e){}
+  return sha256(s);
+}
+/* سجلات الطالب مرتبة زمنياً (للشارات والتوقع والشفافية) */
+function v7StudentLog(sid){
+  const out = [];
+  (DB.getStudent(sid)?.enrollments||[]).forEach(e=>DB.data.attendance.forEach(a=>{ if(a.sectionId!==e.sectionId) return; const r = a.records.find(x=>x.studentId===sid); if(r) out.push({a, r}); }));
+  return out.sort((x,y)=>x.a.date.localeCompare(y.a.date) || x.a.period-y.a.period);
+}
+
+/* ================= الطالب: مزايا أثر ================= */
+function renderStudentPlus(){
+  const stu = DB.getStudent(Session.user.id); if(!stu) return;
+  const tabs = [['card','🪪 بطاقتي'],['missed','📘 ما فاتني'],['badges','🏅 شاراتي'],['me','📊 أنا ومجموعتي'],['cost','💰 كلفة الغياب'],['trail','🔍 سجل الشفافية'],['cal','📅 تقويم هاتفي']];
+  const missed = v7Missed(stu.id).filter(x=>!x.read).length;
+  document.getElementById('mainContent').innerHTML = `
+    <div class="page-head"><div><h1>مزايا أثر</h1><p class="sub">أدوات شخصية لك وحدك — لا يراها زملاؤك</p></div></div>
+    ${v7NextLecture(stu)}
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${V7.plusTab===k?'active':''}" onclick="V7.plusTab='${k}';renderPage()">${l}${k==='missed'&&missed?` <span class="badge badge-warn">${missed}</span>`:''}</button>`).join('')}</div>
+    <div id="v7Body">${({card:v7CardTab, missed:v7MissedTab, badges:v7BadgesTab, me:v7MeTab, cost:v7CostTab, trail:v7TrailTab, cal:v7CalTab}[V7.plusTab]||v7CardTab)(stu)}</div>`;
+  if(V7.plusTab==='card') v7CardTick();
+}
+/* 1) البطاقة الرقمية المتجددة — رمز يتغير كل 30 ثانية، يتحقق منه جهاز الأستاذ دون إنترنت */
+function v7CardCode(stu, t){ const h = sha256(`${stu.passHash}|card|${t}`); return {sig:h.slice(0,10), code:String(parseInt(h.slice(0,8),16)%1000000).padStart(6,'0')}; }
+function v7CardTab(stu){
+  return `<div class="grid grid-2"><div class="card v7-idcard">
+      <div class="v7-id-top"><span class="v7-id-crest">${CREST_REV}</span><div><b>${esc(DB.data.settings.universityName)}</b><small>${esc(DB.data.settings.deanship)}</small></div></div>
+      <div class="v7-id-body"><div id="v7Qr" class="v7-qr"></div><div><div class="v7-id-name">${esc(pickName(stu))}</div><div class="v7-id-no">${esc(stu.studentNo)}</div>
+        <div class="v7-id-meta">${esc(DB.getDepartment(stu.departmentId)?.name||'')} · ${lvlLabel(stu.level)}${stu.group?' · '+esc(stu.group):''}</div>
+        <div class="v7-id-code"><span id="v7Code">------</span><i id="v7Ring"></i></div></div></div></div>
+    <div class="card"><h3>متى أستخدمها؟</h3><ul class="v7-list">
+      <li>إذا تعذّر عليك مسح رمز القاعة (هاتف بلا إنترنت، كاميرا معطلة) — أظهر البطاقة للأستاذ فيمسحها أو يكتب الرقم المكوّن من 6 أرقام في «النداء الذكي».</li>
+      <li>الرمز يتجدد كل 30 ثانية ومرتبط بحسابك، فلا تنفع لقطة الشاشة بعد دقيقة.</li>
+      <li>التحقق يتم على جهاز الأستاذ دون الحاجة لاتصال.</li></ul></div></div>`;
+}
+function v7CardTick(){
+  clearInterval(V7.cardTimer);
+  const draw = ()=>{
+    if(CURRENT_PAGE!=='studentPlus' || V7.plusTab!=='card'){ clearInterval(V7.cardTimer); return; }
+    const stu = DB.getStudent(Session.user?.id); if(!stu) return;
+    const t = Math.floor(Date.now()/30000), left = 30 - Math.floor(Date.now()/1000)%30, c = v7CardCode(stu, t);
+    const codeEl = document.getElementById('v7Code'); if(!codeEl) return;
+    if(codeEl.dataset.t!==String(t)){
+      codeEl.dataset.t = t; codeEl.textContent = c.code.replace(/(\d{3})/, '$1 ');
+      const box = document.getElementById('v7Qr'); box.innerHTML = '';
+      try{ new QRCode(box, {text:`ATH1|${stu.studentNo}|${t}|${c.sig}`, width:148, height:148, correctLevel:QRCode.CorrectLevel.M}); }catch(e){ box.textContent = 'QR'; }
+    }
+    document.getElementById('v7Ring').style.setProperty('--p', left/30);
+  };
+  draw(); V7.cardTimer = setInterval(draw, 1000);
+}
+function v7VerifyCard(input){
+  const s = String(input||'').trim(), now = Math.floor(Date.now()/30000);
+  if(s.startsWith('ATH1|')){
+    const [, no, t, sig] = s.split('|'); const stu = DB.data.students.find(x=>x.studentNo===no);
+    if(!stu) return {ok:false, why:'بطاقة غير معروفة'};
+    if(Math.abs(now - Number(t)) > 1) return {ok:false, why:'انتهت صلاحية الرمز — اطلب من الطالب تحديث البطاقة', stu};
+    if(v7CardCode(stu, Number(t)).sig!==sig) return {ok:false, why:'توقيع البطاقة غير صحيح', stu};
+    return {ok:true, stu};
+  }
+  const code = s.replace(/\D/g,''); if(code.length!==6) return {ok:false, why:'أدخل رمز البطاقة المكوّن من 6 أرقام'};
+  return {code};
+}
+/* 2) محاضرتي القادمة + تذكير ذكي مبني على نمط تأخري */
+function v7NextLectureOf(stu){
+  const today = new Date(), out = [];
+  for(let k=0; k<7; k++){
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+k), dk = DAY_KEYS[d.getDay()];
+    (stu.enrollments||[]).filter(e=>e.status!=='withdrawn').forEach(e=>(DB.getSection(e.sectionId)?.schedule||[]).forEach(sl=>{
+      if(sl.day!==dk) return; const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 7+sl.period, 0);
+      if(start.getTime() + 10*60000 > Date.now()) out.push({start, sl, secId:e.sectionId});
+    }));
+    if(out.length) break;
+  }
+  return out.sort((a,b)=>a.start-b.start)[0];
+}
+function v7LatePattern(stu, day, period){
+  const log = v7StudentLog(stu.id).filter(x=>DAY_KEYS[parseLocalDate(x.a.date).getDay()]===day && Math.abs(x.a.period-period)<=1);
+  if(log.length<4) return 0;
+  return log.filter(x=>x.r.status==='late' || x.r.status==='absent').length / log.length;
+}
+function v7NextLecture(stu){
+  const n = v7NextLectureOf(stu); if(!n) return '';
+  const mins = Math.round((n.start - Date.now())/60000), lp = v7LatePattern(stu, n.sl.day, n.sl.period);
+  const when = mins<=0 ? 'بدأت الآن' : mins<60 ? `بعد ${mins} دقيقة` : mins<24*60 && n.start.getDate()===new Date().getDate() ? `اليوم ${PERIOD_TIMES[n.sl.period]}` : `${DAY_NAMES_AR[n.sl.day]} ${PERIOD_TIMES[n.sl.period]}`;
+  const on = localStorage.getItem('nu_v7_remind')==='1';
+  return `<div class="v7-next ${mins<=15&&mins>-10?'soon':''}"><div><small>محاضرتك القادمة</small><b>${esc(DB.sectionLabel(n.secId))} — ${esc(DB.getCourse(DB.getSection(n.secId).courseId)?.name||'')}</b>
+      <span>${when} · القاعة ${esc(n.sl.room)}</span>${lp>=.25?`<em>⚠ غالباً تتأخر أو تغيب في محاضرات ${DAY_NAMES_AR[n.sl.day]} في هذا الوقت (${Math.round(lp*100)}%) — انطلق مبكراً</em>`:''}</div>
+    <button class="btn btn-sm ${on?'btn-primary':'btn-outline'}" onclick="v7ToggleRemind()">${on?'🔔 التذكير مفعّل':'🔕 ذكّرني قبل 15 دقيقة'}</button></div>`;
+}
+async function v7ToggleRemind(){
+  const on = localStorage.getItem('nu_v7_remind')==='1';
+  if(!on && 'Notification' in window && Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(e){} }
+  localStorage.setItem('nu_v7_remind', on?'0':'1'); toast(on?'أُوقف التذكير':'سأذكّرك قبل كل محاضرة بـ 15 دقيقة', 'success'); renderPage();
+}
+function v7RemindWatch(){
+  if(Session.role!=='student' || localStorage.getItem('nu_v7_remind')!=='1') return;
+  const stu = DB.getStudent(Session.user.id); const n = stu && v7NextLectureOf(stu); if(!n) return;
+  const mins = (n.start - Date.now())/60000, key = n.secId+n.start.toISOString();
+  if(mins>0 && mins<=15 && !V7.reminded.has(key)){
+    V7.reminded.add(key);
+    const lp = v7LatePattern(stu, n.sl.day, n.sl.period), msg = `${DB.sectionLabel(n.secId)} بعد ${Math.ceil(mins)} دقيقة في ${n.sl.room}${lp>=.25?' — عادةً تتأخر في هذا الموعد، انطلق الآن':''}`;
+    toast('⏰ '+msg, 'info');
+    try{ if('Notification' in window && Notification.permission==='granted') new Notification('محاضرتك القادمة', {body:msg, tag:key}); }catch(e){}
+  }
+}
+/* 3) ما فاتني — ملخصات الأستاذ للمحاضرات التي غبت عنها */
+function v7Missed(sid){
+  const reads = JSON.parse(localStorage.getItem('nu_v7_read_'+sid)||'[]');
+  return v7StudentLog(sid).filter(x=>x.a.catchup && (x.r.status==='absent' || x.r.status==='excused')).reverse().map(x=>({...x, read:reads.includes(x.a.id)}));
+}
+function v7MissedTab(stu){
+  const list = v7Missed(stu.id);
+  return list.length ? `<div class="v7-missed">${list.map(x=>`<div class="card ${x.read?'':'unread'}"><div class="v7-row"><b>${esc(DB.sectionLabel(x.a.sectionId))} — ${v7D(x.a.date)} ${PERIOD_TIMES[x.a.period]}</b>${x.read?'':`<button class="btn btn-sm btn-outline" onclick="v7MarkRead('${x.a.id}')">تمّت قراءته</button>`}</div>
+      <p style="white-space:pre-line;font-size:.9rem;line-height:1.8">${esc(x.a.catchup.text)}</p><small class="text-dim">${esc(x.a.catchup.by)} · ${fmtDT(x.a.catchup.at)}</small></div>`).join('')}</div>`
+    : '<div class="card empty">لا توجد ملخصات لمحاضرات غبت عنها. عندما يضيف أستاذك «ما فاتكم» لمحاضرة غبت عنها ستظهر هنا.</div>';
+}
+function v7MarkRead(id){ const k = 'nu_v7_read_'+Session.user.id, r = JSON.parse(localStorage.getItem(k)||'[]'); r.push(id); localStorage.setItem(k, JSON.stringify(r)); renderPage(); }
+/* 4) الشارات */
+function v7Badges(stu){
+  const log = v7StudentLog(stu.id), att = x=>x.r.status==='present'||x.r.status==='late';
+  let best = 0, cur = 0; log.forEach(x=>{ if(att(x)){ cur++; best = Math.max(best, cur); } else if(x.r.status==='absent') cur = 0; });
+  const weeks = {}; log.forEach(x=>{ const w = v7Week(parseLocalDate(x.a.date)); (weeks[w] = weeks[w]||[]).push(x); });
+  const fullWeeks = Object.values(weeks).filter(ws=>ws.length>=5 && ws.every(att)).length;
+  const since = Date.now()-30*86400000, recent = log.filter(x=>parseLocalDate(x.a.date).getTime()>=since);
+  const early = log.filter(x=>x.a.period===1 && x.r.status==='present').length;
+  let comeback = 0; for(let i=0;i<log.length;i++){ if(log[i].r.status==='absent'){ let k=0; for(let j=i+1;j<log.length && att(log[j]);j++) k++; comeback = Math.max(comeback, k); } }
+  const letters = DB.data.letters.filter(l=>l.studentId===stu.id).length;
+  const B = (id, icon, name, desc, val, goal)=>({id, icon, name, desc, val:Math.min(val, goal), goal, done:val>=goal});
+  return [
+    B('streak','🔥','السلسلة الذهبية','حضور 30 محاضرة متتالية دون غياب', best, 30),
+    B('week','📆','الأسبوع الكامل','أسبوع كامل بلا غياب ولا تأخير يتكرر 3 مرات', fullWeeks, 3),
+    B('ontime','⏱️','دقة الساعة','30 يوماً بلا أي تأخير', recent.length && !recent.some(x=>x.r.status==='late') ? 30 : recent.filter(x=>x.r.status!=='late').length ? Math.min(29, Math.round(recent.filter(x=>x.r.status!=='late').length/Math.max(1,recent.length)*30)) : 0, 30),
+    B('early','🌅','طائر الصباح','20 محاضرة الساعة 8:00 في الوقت', early, 20),
+    B('comeback','💪','العودة القوية','15 محاضرة متتالية بعد غياب', comeback, 15),
+    B('clean','🛡️','سجل نظيف','بلا أي خطاب إنذار حتى الآن', letters===0?1:0, 1),
+  ];
+}
+function v7BadgesTab(stu){
+  const bs = v7Badges(stu);
+  return `<div class="v7-badges">${bs.map(b=>`<div class="v7-badge ${b.done?'done':''}"><span>${b.icon}</span><b>${b.name}</b><small>${b.desc}</small>
+    <div class="acad-cap"><i style="width:${b.val/b.goal*100}%"></i></div><em>${b.done?'✓ حصلت عليها':`${b.val} / ${b.goal}`}</em></div>`).join('')}</div>
+    <p class="text-dim" style="font-size:.8rem;margin-top:.6rem">${bs.filter(b=>b.done).length} من ${bs.length} شارات. تُحسب تلقائياً من سجلك الرسمي.</p>`;
+}
+/* 5) أنا ومجموعتي — مقارنة مجهولة الهوية + دوري المجموعات */
+function v7MeTab(stu){
+  const mates = DB.data.students.filter(s=>s.level===stu.level && (stu.group ? s.group===stu.group : s.departmentId===stu.departmentId));
+  const rates = mates.map(s=>DB.studentOverallStats(s.id).rate).sort((a,b)=>a-b), mine = DB.studentOverallStats(stu.id).rate;
+  const pct = Math.round(rates.filter(r=>r<mine).length / Math.max(1, rates.length-1) * 100);
+  const bins = [0,0,0,0,0,0]; rates.forEach(r=>bins[r>=98?5:r>=95?4:r>=90?3:r>=85?2:r>=80?1:0]++); const labels = ['<80','80–85','85–90','90–95','95–98','98+'], myBin = mine>=98?5:mine>=95?4:mine>=90?3:mine>=85?2:mine>=80?1:0;
+  const lg = v7League(), myG = lg.find(g=>g.level===stu.level && g.num===stu.group);
+  return `<div class="grid grid-2"><div class="card"><h3>موقعك بين ${rates.length} من زملاء ${stu.group?'مجموعتك':'قسمك'}</h3>
+      <div class="v7-pct"><b>${pct}%</b><span>من زملائك حضورهم أقل منك</span></div>
+      <div class="v7-hist">${bins.map((n,i)=>`<div class="${i===myBin?'me':''}"><i style="height:${n/Math.max(...bins)*100}%"></i><small>${labels[i]}</small><em>${n}</em></div>`).join('')}</div>
+      <p class="text-dim" style="font-size:.78rem">الأعمدة تعرض توزيع نسب الحضور دون أي أسماء. العمود المميّز فيه أنت (${mine}%).</p></div>
+    <div class="card"><h3>🏆 دوري المجموعات هذا الأسبوع</h3>${v7LeagueTable(lg, myG)}</div></div>`;
+}
+function v7League(){
+  const wk = v7Week(new Date()), m = new Map();
+  DB.data.attendance.forEach(a=>{
+    const w = v7Week(parseLocalDate(a.date)); if(w!==wk && w!==wk-1) return;
+    const sec = DB.getSection(a.sectionId), c = DB.getCourse(sec?.courseId); if(!sec || !/^G\d/.test(sec.number)) return;
+    const k = c.level+'|'+sec.number; if(!m.has(k)) m.set(k, {level:c.level, num:sec.number, cur:[0,0], prev:[0,0]});
+    const g = m.get(k), slot = w===wk ? g.cur : g.prev;
+    a.records.forEach(r=>{ if(r.status==='excused') return; slot[1]++; if(r.status==='present'||r.status==='late') slot[0]++; });
+  });
+  return [...m.values()].map(g=>({...g, rate:g.cur[1]?Math.round(g.cur[0]/g.cur[1]*1000)/10:null, prevRate:g.prev[1]?Math.round(g.prev[0]/g.prev[1]*1000)/10:null}))
+    .map(g=>({...g, rate:g.rate??g.prevRate})).filter(g=>g.rate!=null).sort((a,b)=>b.rate-a.rate);
+}
+function v7LeagueTable(lg, mine){
+  return lg.length ? `<div class="v7-league">${lg.slice(0,12).map((g,i)=>{ const d = g.prevRate!=null && g.cur[1] ? Math.round((g.rate-g.prevRate)*10)/10 : null;
+    return `<div class="${g===mine?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><b>${lvlLabel(g.level)} · ${esc(g.num)}</b><div class="acad-cap"><i style="width:${g.rate}%"></i></div><span>${g.rate}%</span><small class="${d>0?'up':d<0?'down':''}">${d==null?'':d>0?'▲'+d:d<0?'▼'+Math.abs(d):'='}</small></div>`; }).join('')}</div>` : '<p class="text-dim">لا توجد مجموعات.</p>';
+}
+/* 6) كلفة الغياب */
+function v7CostTab(stu){
+  const rows = (stu.enrollments||[]).filter(e=>e.status!=='withdrawn').map(e=>{ const st = DB.studentSectionStats(stu.id, e.sectionId); return {e, st, h:st.used}; });
+  const hours = rows.reduce((a,x)=>a+x.h, 0), money = hours*v7Tuition();
+  const lectures = rows.reduce((a,x)=>a+x.st.absent, 0);
+  return `<div class="grid grid-2"><div class="card v7-cost"><small>ما خسرته بالغياب هذا الفصل</small><b>${v7Fmt(money)} <span>ر.ع</span></b>
+      <p>${v7Fmt(hours)} ساعة تعلّم · ${lectures} محاضرة · ≈ ${v7Fmt(hours/6)} يوم دراسي كامل</p>
+      <small class="text-dim">محسوبة بقيمة تقديرية ${v7Fmt(v7Tuition())} ر.ع لساعة الدراسة تحددها العمادة.</small></div>
+    <div class="card"><h3>حسب المقرر</h3>${rows.map(x=>`<div class="v7-row"><span>${esc(DB.sectionLabel(x.e.sectionId))}</span><b>${v7Fmt(x.h*v7Tuition())} ر.ع</b><small class="text-dim">${v7Fmt(x.h)} س</small></div>`).join('')}
+      <p style="font-size:.85rem;margin-top:.6rem">💡 كل محاضرة تحضرها من الآن توفّر لك ${v7Fmt(2*v7Tuition())} ر.ع من قيمة رسومك.</p></div></div>`;
+}
+/* 7) سجل الشفافية — كل ما حدث لسجلك ومن فعله */
+function v7Trail(sid){
+  const ev = [];
+  v7StudentLog(sid).forEach(({a, r})=>{
+    const lbl = DB.sectionLabel(a.sectionId), when = `${v7D(a.date)} ${PERIOD_TIMES[a.period]}`;
+    if(r.status!=='present' || r.via==='qr' || r.notes) ev.push({at:a.date+'T'+String(7+a.period).padStart(2,'0'), icon:{present:'✅', late:'⏰', absent:'❌', excused:'📄'}[r.status]||'•',
+      text:`${lbl} ${when}: ${STATUS_AR[r.status]||r.status}${r.time?` (${r.time})`:''}`, by:r.notes ? `${r.notes}${a.editedBy?' — '+a.editedBy:''}` : r.via==='qr' ? 'بالمسح من جهازك' : (a.method==='qr'?'جلسة QR':a.method==='rollcall'?'النداء الذكي':'رصد الأستاذ')+(a.by?` — ${a.by}`:'')});
+  });
+  DB.data.excuseRequests.filter(e=>e.studentId===sid && e.status!=='pending').forEach(e=>ev.push({at:e.decidedAt||e.createdAt, icon:e.status==='approved'?'📄':'🚫', text:`عذر ${DB.sectionLabel(e.sectionId)} ${v7D(e.date)}: ${e.status==='approved'?'قُبل وتحوّل الغياب إلى «بعذر»':'رُفض'}${e.decisionNote?' — '+e.decisionNote:''}`, by:e.decidedBy||'العمادة'}));
+  DB.data.letters.filter(l=>l.studentId===sid).forEach(l=>ev.push({at:l.issuedAt, icon:'✉️', text:`${letterTitle(l)} — ${DB.sectionLabel(l.sectionId)} (${l.absenceRate}%) · ${l.refNo}`, by:'النظام آلياً وفق اللائحة'}));
+  (DB.data.flags||[]).filter(f=>(f.studentIds||[]).includes(sid)).forEach(f=>ev.push({at:f.at, icon:'🛡️', text:`تنبيه نزاهة: ${f.detail}`, by:f.reviewedBy?`راجعه ${f.reviewedBy}`:'قيد المراجعة'}));
+  return ev.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+}
+function v7TrailTab(stu){
+  const ev = v7Trail(stu.id);
+  return `<div class="card"><p class="text-dim" style="font-size:.82rem;margin-bottom:.6rem">كل تغيير على سجلك الرسمي: الغياب والتأخير والأعذار والخطابات وتنبيهات النزاهة — مع من قام به ومتى. لا يظهر الحضور العادي في الوقت.</p>
+    <div class="v7-trail">${ev.slice(0,80).map(e=>`<div><span>${e.icon}</span><div><b>${esc(e.text)}</b><small>${esc(e.by)}</small></div></div>`).join('') || '<p>سجلك نظيف بالكامل 👌</p>'}</div></div>`;
+}
+/* 8) تقويم الهاتف (.ics) */
+function v7Ics(stu){
+  const s = DB.data.settings, end = s.finalsStart.replace(/-/g,'')+'T000000Z', lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Athar NU//AR','CALSCALE:GREGORIAN','X-WR-CALNAME:جدولي — أثر NU','X-WR-TIMEZONE:Asia/Muscat'];
+  const startD = parseLocalDate(s.semesterStart), dk = ['SU','MO','TU','WE','TH','FR','SA'];
+  (stu.enrollments||[]).filter(e=>e.status!=='withdrawn').forEach(e=>{ const sec = DB.getSection(e.sectionId), c = DB.getCourse(sec?.courseId); (sec?.schedule||[]).forEach((sl,i)=>{
+    const first = new Date(startD); while(DAY_KEYS[first.getDay()]!==sl.day) first.setDate(first.getDate()+1);
+    const ymd = `${first.getFullYear()}${String(first.getMonth()+1).padStart(2,'0')}${String(first.getDate()).padStart(2,'0')}`, h = 7+sl.period;
+    lines.push('BEGIN:VEVENT', `UID:${sec.id}-${i}@athar`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`, `DTSTART;TZID=Asia/Muscat:${ymd}T${String(h).padStart(2,'0')}0000`,
+      `DTEND;TZID=Asia/Muscat:${ymd}T${String(h+(sl.hours||1)-1).padStart(2,'0')}5000`, `RRULE:FREQ=WEEKLY;BYDAY=${dk[DAY_KEYS.indexOf(sl.day)]};UNTIL=${end}`,
+      `SUMMARY:${c.code} ${c.name}`, `LOCATION:${sl.room}`, 'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:محاضرة بعد 15 دقيقة','END:VALARM','END:VEVENT'); }); });
+  lines.push('END:VCALENDAR'); return lines.join('\r\n');
+}
+function v7CalTab(stu){
+  return `<div class="card"><h3>أضف جدولك إلى تقويم هاتفك</h3><p style="font-size:.88rem">ملف تقويم بكل محاضراتك الأسبوعية حتى بداية الامتحانات النهائية، مع تنبيه قبل كل محاضرة بـ 15 دقيقة. يعمل مع تقويم iPhone وGoogle وOutlook.</p>
+    <div class="actions"><button class="btn btn-primary" onclick="v7DownloadIcs()">⬇ تنزيل ملف التقويم (.ics)</button><button class="btn btn-outline" onclick="navigator.clipboard?.writeText(v7Ics(DB.getStudent(Session.user.id))).then(()=>toast('نُسخ محتوى التقويم','success')).catch(()=>{})">نسخ المحتوى</button></div>
+    <p class="text-dim" style="font-size:.78rem">${(DB.getStudent(Session.user.id)?.enrollments||[]).reduce((a,e)=>a+(DB.getSection(e.sectionId)?.schedule?.length||0),0)} محاضرة أسبوعية · إذا عدّلت العمادة الجدول نزّل الملف من جديد.</p></div>`;
+}
+function v7DownloadIcs(){
+  const blob = new Blob([v7Ics(DB.getStudent(Session.user.id))], {type:'text/calendar;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'athar-timetable.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast('افتح الملف على هاتفك لإضافته إلى التقويم', 'success');
+}
+
+/* ================= الأستاذ: النداء الذكي ================= */
+function v7RcContext(){
+  const secs = Session.role==='professor' ? DB.data.sections.filter(s=>s.professorId===Session.user.id) : DB.data.sections;
+  if(!V7.rc || !secs.some(s=>s.id===V7.rc.sec)){
+    const dk = DAY_KEYS[new Date().getDay()], now = v7Hm();
+    let pick = null; secs.forEach(s=>(s.schedule||[]).forEach(sl=>{ if(sl.day===dk){ const d = Math.abs(v7SlotStart(sl.period)+30-now); if(!pick || d<pick.d) pick = {s, sl, d}; } }));
+    V7.rc = {sec:(pick?.s||secs[0])?.id, period:pick?.sl.period || secs[0]?.schedule?.[0]?.period || 1, date:v7Today()};
+  }
+  return secs;
+}
+function renderRollcall(){
+  const secs = v7RcContext(), R = V7.rc;
+  const tabs = [['swipe','👆 النداء بالسحب'],['voice','🎙️ النداء الصوتي'],['card','🪪 بطاقات الطلاب'],['forecast','🔮 توقع الحضور'],['catchup','📘 ما فاتكم']];
+  document.getElementById('mainContent').innerHTML = `
+    <div class="page-head"><div><h1>النداء الذكي</h1><p class="sub">طرق أسرع لرصد الحضور، وتوقّع من سيغيب قبل المحاضرة</p></div></div>
+    <div class="card" style="margin-bottom:1rem"><div class="filters">
+      <select onchange="V7.rc.sec=this.value;renderPage()">${secs.map(s=>`<option value="${s.id}" ${s.id===R.sec?'selected':''}>${esc(DB.sectionLabel(s.id))} — ${esc(DB.getCourse(s.courseId)?.name||'')}</option>`).join('')}</select>
+      <input type="date" value="${R.date}" max="${v7Today()}" onchange="V7.rc.date=this.value;renderPage()">
+      <select onchange="V7.rc.period=+this.value;renderPage()">${TT_P.map(p=>`<option value="${p}" ${p===R.period?'selected':''}>${PERIOD_TIMES[p]}</option>`).join('')}</select></div></div>
+    ${v7Tabs(V7.rcTab, tabs, 'V7.rcTab')}
+    <div id="v7Body">${({swipe:v7SwipeTab, voice:v7VoiceTab, card:v7CardScanTab, forecast:v7ForecastTab, catchup:v7CatchupTab}[V7.rcTab]||v7SwipeTab)()}</div>`;
+  if(V7.rcTab==='swipe') v7SwipeBind();
+}
+function v7RcEntry(){ const R = V7.rc; return DB.data.attendance.find(a=>a.sectionId===R.sec && a.date===R.date && a.period===R.period); }
+function v7RcSave(marks, method){
+  const R = V7.rc, d = DB.data;
+  if(R.date > v7Today()){ toast('لا يمكن رصد تاريخ مستقبلي', 'warn'); return false; }
+  let ex = v7RcEntry();
+  const prev = {}; (ex?.records||[]).forEach(r=>prev[r.studentId] = r);
+  const startT = PERIOD_TIMES[R.period], records = sectionStudents(R.sec).map(s=>{
+    const m = marks[s.id] || prev[s.id]?.status || 'absent';
+    return {...(prev[s.id]||{}), studentId:s.id, status:m, time:m==='present'||m==='late' ? (prev[s.id]?.time || (m==='late' ? null : startT)) : null};
+  });
+  if(ex){ ex.records = records; ex.editedBy = Session.user.name; ex.editedAt = new Date().toISOString(); }
+  else d.attendance.push(ex = {id:`att_${R.sec}_${R.date}_${R.period}`, sectionId:R.sec, date:R.date, period:R.period, hours:slotFor(R.sec, R.date, R.period)?.hours||1,
+    professorId:DB.getSection(R.sec)?.professorId, method, by:Session.user.name, records});
+  DB.save(); DB.audit('attendance.save', `${DB.sectionLabel(R.sec)} ${R.date} P${R.period} — ${method==='rollcall'?'النداء الذكي':method}`);
+  const issued = DB.processWarnings({sectionId:R.sec});
+  toast(`حُفظ الرصد: ${records.filter(r=>r.status==='present'||r.status==='late').length} حاضر من ${records.length}${issued.length?` — صدر ${issued.length} إنذار`:''}`, 'success');
+  return true;
+}
+/* 9) النداء بالسحب */
+function v7SwipeTab(){
+  const sts = sectionStudents(V7.rc.sec), ex = v7RcEntry();
+  if(!V7.swipe || V7.swipe.key!==V7.rc.sec+V7.rc.date+V7.rc.period){ const pre = {}; (ex?.records||[]).forEach(r=>pre[r.studentId] = r.status); V7.swipe = {key:V7.rc.sec+V7.rc.date+V7.rc.period, i:0, marks:{}, pre}; }
+  const S = V7.swipe, done = S.i>=sts.length;
+  const counts = {present:0, late:0, absent:0}; Object.values(S.marks).forEach(m=>counts[m]++);
+  if(done) return `<div class="card v7-swipe-done"><h3>انتهى النداء ✓</h3><p>${counts.present} حاضر · ${counts.late} متأخر · ${counts.absent} غائب</p>
+    <div class="actions"><button class="btn btn-outline" onclick="V7.swipe=null;renderPage()">إعادة</button><button class="btn btn-primary" onclick="if(v7RcSave(V7.swipe.marks,'rollcall')){V7.swipe=null;renderPage()}">حفظ الرصد</button></div></div>`;
+  const s = sts[S.i], st = DB.studentSectionStats(s.id, V7.rc.sec), prevM = S.pre[s.id];
+  return `<div class="v7-swipe-wrap"><div class="v7-swipe-prog"><i style="width:${S.i/sts.length*100}%"></i></div><small class="text-dim">${S.i+1} / ${sts.length} · اسحب يميناً «حاضر» · يساراً «غائب» · لأعلى «متأخر»</small>
+    <div class="v7-swipe-card" id="v7Card"><div class="v7-av">${esc(msgInitial(pickName(s)))}</div><b>${esc(pickName(s))}</b><span>${esc(s.studentNo)}</span>
+      <small>${st.absenceRate}% غياب · ${st.standing.label}${prevM?` · مرصود سابقاً: ${STATUS_AR[prevM]}`:''}</small><i class="v7-stamp" id="v7Stamp"></i></div>
+    <div class="v7-swipe-btns"><button class="btn btn-danger" onclick="v7Mark('absent')">✗ غائب</button><button class="btn btn-outline" onclick="v7Mark('late')">⏰ متأخر</button><button class="btn btn-primary" onclick="v7Mark('present')">✓ حاضر</button></div>
+    <div class="v7-swipe-meta">${counts.present} ✓ · ${counts.late} ⏰ · ${counts.absent} ✗ ${S.i?`<button class="btn btn-sm btn-ghost" onclick="V7.swipe.i--;delete V7.swipe.marks[sectionStudents(V7.rc.sec)[V7.swipe.i].id];renderPage()">↶ السابق</button>`:''}
+      <button class="btn btn-sm btn-ghost" onclick="v7MarkRest('present')">الباقون حاضرون</button></div></div>`;
+}
+function v7Mark(m){
+  const sts = sectionStudents(V7.rc.sec), S = V7.swipe; if(!S || S.i>=sts.length) return;
+  const card = document.getElementById('v7Card');
+  S.marks[sts[S.i].id] = m; S.i++;
+  if(card){ card.classList.add('fly-'+m); setTimeout(()=>{ const b = document.getElementById('v7Body'); if(b){ b.innerHTML = v7SwipeTab(); v7SwipeBind(); } }, 180); }
+}
+function v7MarkRest(m){ const sts = sectionStudents(V7.rc.sec), S = V7.swipe; for(; S.i<sts.length; S.i++) S.marks[sts[S.i].id] = m; document.getElementById('v7Body').innerHTML = v7SwipeTab(); }
+function v7SwipeBind(){
+  const c = document.getElementById('v7Card'); if(!c) return;
+  let x0 = 0, y0 = 0, on = false;
+  c.onpointerdown = e=>{ on = true; x0 = e.clientX; y0 = e.clientY; c.setPointerCapture(e.pointerId); c.style.transition = 'none'; };
+  c.onpointermove = e=>{ if(!on) return; const dx = e.clientX-x0, dy = e.clientY-y0; c.style.transform = `translate(${dx}px,${Math.min(0,dy)}px) rotate(${dx/20}deg)`;
+    const st = document.getElementById('v7Stamp'); const m = dy<-70 && Math.abs(dx)<80 ? 'late' : dx>60 ? 'present' : dx<-60 ? 'absent' : ''; st.className = 'v7-stamp '+m; st.textContent = {present:'حاضر', absent:'غائب', late:'متأخر'}[m]||''; };
+  c.onpointerup = e=>{ if(!on) return; on = false; c.style.transition = ''; const dx = e.clientX-x0, dy = e.clientY-y0;
+    if(dy<-70 && Math.abs(dx)<80) v7Mark('late'); else if(dx>90) v7Mark('present'); else if(dx<-90) v7Mark('absent'); else { c.style.transform = ''; document.getElementById('v7Stamp').className = 'v7-stamp'; } };
+}
+document.addEventListener('keydown', e=>{ if(CURRENT_PAGE!=='rollcall' || V7.rcTab!=='swipe' || document.getElementById('modal')?.classList.contains('show') || ['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  if(e.key==='ArrowLeft') v7Mark('present'); else if(e.key==='ArrowRight') v7Mark('absent'); else if(e.key==='ArrowUp') v7Mark('late'); });
+/* 10) النداء الصوتي: يقرأ النظام الاسم، ويسمع «حاضر» */
+function v7VoiceTab(){
+  const sr = window.SpeechRecognition || window.webkitSpeechRecognition, tts = 'speechSynthesis' in window, V = V7.voice;
+  const sts = sectionStudents(V7.rc.sec);
+  return `<div class="card"><h3>النداء الصوتي</h3><p style="font-size:.88rem">ينادي النظام اسم كل طالب بصوت واضح${sr?'، ويستمع للرد: «حاضر/موجود/نعم» = حاضر، «غائب/لا» = غائب':''}. ${sr?'':'متصفحك لا يدعم التعرّف على الكلام؛ اضغط الزر المناسب بعد كل اسم.'}</p>
+    ${!tts?'<p class="msg-quiet">المتصفح لا يدعم القراءة الصوتية.</p>':''}
+    ${V && V.key===V7.rc.sec+V7.rc.date+V7.rc.period ? `<div class="v7-voice"><div class="v7-voice-now" id="v7VoiceNow">${V.i<sts.length?esc(pickName(sts[V.i])):'انتهى النداء'}</div><div id="v7VoiceHeard" class="text-dim">${V.heard||''}</div>
+      <div class="v7-swipe-btns"><button class="btn btn-danger" onclick="v7VoiceMark('absent')">غائب</button><button class="btn btn-outline" onclick="v7VoiceMark('late')">متأخر</button><button class="btn btn-primary" onclick="v7VoiceMark('present')">حاضر</button></div>
+      <div class="v7-swipe-prog"><i style="width:${V.i/sts.length*100}%"></i></div>
+      <div class="actions"><button class="btn btn-ghost" onclick="v7VoiceStop()">إيقاف</button>${V.i>=sts.length?`<button class="btn btn-primary" onclick="if(v7RcSave(V7.voice.marks,'rollcall')){V7.voice=null;renderPage()}">حفظ الرصد</button>`:''}</div></div>`
+      : `<div class="actions"><button class="btn btn-primary" ${tts?'':'disabled'} onclick="v7VoiceStart()">▶ ابدأ النداء (${sts.length} طالباً)</button></div>`}</div>`;
+}
+function v7Speak(text){ return new Promise(res=>{ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang)); if(v) u.voice = v; u.rate = .95; u.onend = res; u.onerror = res; speechSynthesis.speak(u); setTimeout(res, 4000); }catch(e){ res(); } }); }
+function v7VoiceStart(){ V7.voice = {key:V7.rc.sec+V7.rc.date+V7.rc.period, i:0, marks:{}, heard:''}; renderPage(); v7VoiceNext(); }
+async function v7VoiceNext(){
+  const V = V7.voice, sts = sectionStudents(V7.rc.sec); if(!V || V.i>=sts.length){ renderPage(); return; }
+  const name = pickName(sts[V.i]); await v7Speak(name);
+  if(V7.voice!==V) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if(!SR) return;
+  try{
+    const rec = new SR(); rec.lang = 'ar-OM'; rec.maxAlternatives = 3; V.rec = rec;
+    rec.onresult = ev=>{ const said = [...ev.results[0]].map(a=>a.transcript).join(' '); V.heard = '🎙️ «'+said+'»';
+      if(/حاضر|موجود|نعم|ايوه|أيوه|هنا|present|yes/i.test(said)) v7VoiceMark('present'); else if(/غائب|لا|مو موجود|absent/i.test(said)) v7VoiceMark('absent'); else { const h = document.getElementById('v7VoiceHeard'); if(h) h.textContent = V.heard+' — اضغط الزر المناسب'; } };
+    rec.onerror = ()=>{}; rec.start(); setTimeout(()=>{ try{ rec.stop(); }catch(e){} }, 5000);
+  }catch(e){}
+}
+function v7VoiceMark(m){ const V = V7.voice; if(!V) return; const sts = sectionStudents(V7.rc.sec); if(V.i>=sts.length) return; try{ V.rec?.abort(); }catch(e){} V.marks[sts[V.i].id] = m; V.i++; V.heard = ''; renderPage(); setTimeout(v7VoiceNext, 250); }
+function v7VoiceStop(){ try{ V7.voice?.rec?.abort(); speechSynthesis.cancel(); }catch(e){} V7.voice = null; renderPage(); }
+/* 11) المسح العكسي: الأستاذ يتحقق من بطاقة الطالب */
+function v7CardScanTab(){
+  const ex = v7RcEntry(), present = new Set((ex?.records||[]).filter(r=>r.status==='present'||r.status==='late').map(r=>r.studentId));
+  return `<div class="grid grid-2"><div class="card"><h3>تسجيل طالب ببطاقته الرقمية</h3><p style="font-size:.85rem">للطالب الذي تعذّر عليه المسح: افتح كاميرا جهازك وامسح بطاقته، أو اكتب الرقم المكوّن من 6 أرقام الظاهر عليها. التحقق يتم على جهازك دون إنترنت.</p>
+      <div class="filters"><input id="v7CardIn" inputmode="numeric" maxlength="7" placeholder="123 456" style="font-size:1.3rem;letter-spacing:.2em;max-width:170px;text-align:center" onkeydown="if(event.key==='Enter')v7CardSubmit()"><button class="btn btn-primary" onclick="v7CardSubmit()">تحقق وسجّل</button><button class="btn btn-outline" onclick="v7CardCam()">📷 مسح بالكاميرا</button></div>
+      <video id="v7Cam" playsinline muted style="display:none;width:100%;max-width:320px;border-radius:12px;margin-top:.6rem"></video><div id="v7CardOut" style="margin-top:.6rem">${V7.cardMsg||''}</div></div>
+    <div class="card"><h3>المسجّلون في هذه المحاضرة (${present.size}/${sectionStudents(V7.rc.sec).length})</h3><div class="v7-chips">${sectionStudents(V7.rc.sec).map(s=>`<span class="${present.has(s.id)?'on':''}">${esc(pickName(s).split(' ')[0])}</span>`).join('')}</div></div></div>`;
+}
+function v7CardSubmit(raw){
+  const say = html=>{ V7.cardMsg = html; const o = document.getElementById('v7CardOut'); if(o) o.innerHTML = html; };
+  const v = raw || document.getElementById('v7CardIn')?.value, r = v7VerifyCard(v), sts = sectionStudents(V7.rc.sec);
+  let stu = r.stu;
+  if(r.code){ const t = Math.floor(Date.now()/30000); stu = sts.find(s=>[t, t-1].some(tt=>v7CardCode(s, tt).code===r.code)); if(!stu){ say('<div class="tts-check lvl-hard">❌ الرمز لا يطابق أي طالب في هذه الشعبة، أو انتهت صلاحيته</div>'); return; } }
+  else if(!r.ok){ say(`<div class="tts-check lvl-hard">❌ ${esc(r.why)}</div>`); return; }
+  if(!sts.some(s=>s.id===stu.id)){ say(`<div class="tts-check lvl-hard">❌ ${esc(pickName(stu))} غير مسجّل في هذه الشعبة</div>`); return; }
+  const late = v7Hm() > v7SlotStart(V7.rc.period) + (DB.data.settings.lateAfterMinutes||10) && V7.rc.date===v7Today();
+  const ex = v7RcEntry(), marks = {}; (ex?.records||[]).forEach(x=>marks[x.studentId] = x.status); marks[stu.id] = late ? 'late' : 'present';
+  if(!v7RcSave(marks, 'rollcall')) return;
+  const rec = v7RcEntry().records.find(x=>x.studentId===stu.id); rec.via = 'card'; rec.time = new Date().toTimeString().slice(0,5); DB.save();
+  V7.cardMsg = `<div class="tts-check lvl-ok">✅ سُجّل ${esc(pickName(stu))} ${late?'متأخراً':'حاضراً'} عبر البطاقة الرقمية</div>`;
+  renderPage();
+}
+async function v7CardCam(){
+  const v = document.getElementById('v7Cam');
+  try{
+    await loadJsQR();
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    v.srcObject = stream; v.style.display = 'block'; await v.play();
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently:true}); let stop = false;
+    const tick = ()=>{ if(stop || CURRENT_PAGE!=='rollcall'){ stream.getTracks().forEach(t=>t.stop()); return; }
+      if(v.videoWidth){ cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0); const img = cx.getImageData(0,0,cv.width,cv.height), q = window.jsQR && jsQR(img.data, cv.width, cv.height);
+        if(q?.data?.startsWith('ATH1|')){ stop = true; stream.getTracks().forEach(t=>t.stop()); v.style.display = 'none'; v7CardSubmit(q.data); return; } }
+      requestAnimationFrame(tick); };
+    tick();
+  }catch(e){ toast('تعذّر فتح الكاميرا — اكتب الرقم بدلاً من ذلك', 'warn'); }
+}
+/* 12) توقع الحضور */
+function v7Predict(sid, secId, day){
+  const log = v7StudentLog(sid).filter(x=>x.a.sectionId===secId || true);
+  if(!log.length) return .9;
+  const att = x=>x.r.status==='present'||x.r.status==='late'?1:0;
+  const recent = log.slice(-8), base = log.reduce((a,x)=>a+att(x),0)/log.length, rec = recent.reduce((a,x)=>a+att(x),0)/recent.length;
+  const dayLog = log.filter(x=>DAY_KEYS[parseLocalDate(x.a.date).getDay()]===day), dayRate = dayLog.length>=3 ? dayLog.reduce((a,x)=>a+att(x),0)/dayLog.length : base;
+  return Math.max(0, Math.min(1, .35*base + .4*rec + .25*dayRate));
+}
+function v7ForecastTab(){
+  const secs = Session.role==='professor' ? DB.data.sections.filter(s=>s.professorId===Session.user.id) : DB.data.sections.filter(s=>s.id===V7.rc.sec);
+  const up = []; const today = new Date();
+  for(let k=0; k<7 && up.length<6; k++){ const d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+k), dk = DAY_KEYS[d.getDay()];
+    secs.forEach(s=>(s.schedule||[]).forEach(sl=>{ if(sl.day===dk && (k>0 || v7SlotStart(sl.period) > v7Hm())) up.push({s, sl, d}); })); }
+  up.sort((a,b)=>a.d-b.d || a.sl.period-b.sl.period);
+  return up.length ? up.slice(0,6).map(({s, sl, d})=>{
+    const sts = sectionStudents(s.id), ps = sts.map(st=>({st, p:v7Predict(st.id, s.id, sl.day)})), exp = ps.reduce((a,x)=>a+x.p,0), risky = ps.filter(x=>x.p<.75).sort((a,b)=>a.p-b.p);
+    return `<div class="card v7-fc"><div class="v7-row"><div><b>${esc(DB.sectionLabel(s.id))}</b> <span class="text-dim">${DAY_NAMES_AR[sl.day]} ${v7D(localISO(d))} · ${PERIOD_TIMES[sl.period]} · ${esc(sl.room)}</span></div>
+      <div class="v7-fc-n"><b>${Math.round(exp)}</b><small>متوقع من ${sts.length}</small></div></div>
+      <div class="acad-cap"><i style="width:${exp/sts.length*100}%"></i></div>
+      ${risky.length?`<div class="v7-chips" style="margin-top:.5rem">${risky.slice(0,8).map(x=>`<span class="warn" title="احتمال الحضور ${Math.round(x.p*100)}%">${esc(pickName(x.st).split(' ')[0])} ${Math.round(x.p*100)}%</span>`).join('')}</div>
+        <button class="btn btn-sm btn-outline" style="margin-top:.5rem" onclick="v7NudgeRisky('${s.id}','${sl.day}',${sl.period})">🔔 ذكّر المرجّح غيابهم (${risky.length})</button>`:'<small class="text-dim">لا يُتوقع غياب لافت 👍</small>'}</div>`;
+  }).join('') : '<div class="card empty">لا محاضرات قادمة خلال أسبوع.</div>';
+}
+function v7NudgeRisky(secId, day, period){
+  const sts = sectionStudents(secId).filter(st=>v7Predict(st.id, secId, day)<.75);
+  sts.forEach(st=>DB.notify('📌 نراك في المحاضرة', `${DB.sectionLabel(secId)} ${DAY_NAMES_AR[day]} ${PERIOD_TIMES[period]} — حضورك يصنع فرقاً`, st.id));
+  DB.save(); DB.audit('nudges.send', `توقع الحضور: ${DB.sectionLabel(secId)} — ${sts.length}`); toast(`أُرسل تذكير لطيف إلى ${sts.length} طالباً`, 'success');
+}
+/* 13) ما فاتكم — ملخص للغائبين */
+function v7CatchupTab(){
+  const secs = Session.role==='professor' ? DB.data.sections.filter(s=>s.professorId===Session.user.id).map(s=>s.id) : [V7.rc.sec];
+  const list = DB.data.attendance.filter(a=>secs.includes(a.sectionId)).sort((a,b)=>b.date.localeCompare(a.date)||b.period-a.period).slice(0,12);
+  return `<div class="card"><p style="font-size:.85rem">أضف ملخصاً قصيراً لما شُرح والواجبات، فيصل فقط لمن غاب عن المحاضرة ويظهر في «ما فاتني» عندهم.</p>
+    <table class="acad-secs"><tbody>${list.map(a=>{ const abs = a.records.filter(r=>r.status==='absent'||r.status==='excused').length;
+      return `<tr><td><b>${esc(DB.sectionLabel(a.sectionId))}</b></td><td>${v7D(a.date)} ${PERIOD_TIMES[a.period]}</td><td>${abs} غائب</td><td>${a.catchup?'<span class="badge badge-safe">أُرسل الملخص</span>':''}</td>
+      <td class="acad-act"><button class="btn btn-sm ${a.catchup?'btn-ghost':'btn-outline'}" ${abs?'':'disabled'} onclick="v7CatchupModal('${a.id}')">${a.catchup?'تعديل':'＋ ملخص لمن غاب'}</button></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function v7CatchupModal(id){
+  const a = DB.data.attendance.find(x=>x.id===id); if(!a) return;
+  openModal(`ما فاتكم — ${DB.sectionLabel(a.sectionId)} ${v7D(a.date)}`, `<div class="field"><label>ما الذي شُرح؟ وما المطلوب؟</label><textarea id="v7Cu" rows="6" maxlength="1200" placeholder="• شرحنا: ...\n• الواجب: ...\n• المرجع: الكتاب ص 40-45">${esc(a.catchup?.text||'')}</textarea></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">إلغاء</button><button class="btn btn-primary" onclick="v7CatchupSave('${id}')">إرسال للغائبين</button>`);
+}
+function v7CatchupSave(id){
+  const a = DB.data.attendance.find(x=>x.id===id), text = document.getElementById('v7Cu').value.trim(); if(!a || text.length<5){ toast('اكتب الملخص', 'warn'); return; }
+  const first = !a.catchup; a.catchup = {text, by:Session.user.name, at:new Date().toISOString()};
+  const abs = a.records.filter(r=>r.status==='absent'||r.status==='excused');
+  if(first) abs.forEach(r=>DB.notify('📘 ما فاتك في '+DB.sectionLabel(a.sectionId), `ملخص محاضرة ${v7D(a.date)} متاح في «مزايا أثر ← ما فاتني»`, r.studentId));
+  DB.save(); DB.audit('catchup.send', `${DB.sectionLabel(a.sectionId)} ${a.date} — ${abs.length}`); closeModal(); renderPage(); toast(`وصل الملخص إلى ${abs.length} طالباً غابوا`, 'success');
+}
+
+/* ================= العمادة: غرفة القيادة ================= */
+function renderCommand(){
+  const tabs = [['sim','⚖️ محاكي اللوائح'],['ai','🧠 التقرير التنفيذي'],['late','🌡️ خريطة التأخير'],['buddy','👯 الحضور بالنيابة'],['ledger','🔗 السجل غير القابل للعبث'],['sos','🚨 وضع الطوارئ'],['league','🏆 دوري المجموعات']];
+  document.getElementById('mainContent').innerHTML = `
+    <div class="page-head"><div><h1>غرفة القيادة</h1><p class="sub">قرارات مبنية على البيانات قبل اتخاذها، وكشف ما لا تراه التقارير العادية</p></div></div>
+    ${DB.data.settings.emergency?.active?`<div class="v7-sos-bar">🚨 وضع الطوارئ مفعّل منذ ${fmtDT(DB.data.settings.emergency.startedAt)} <button class="btn btn-sm btn-outline" onclick="V7.cmdTab='sos';renderPage()">فتح</button></div>`:''}
+    ${v7Tabs(V7.cmdTab, tabs, 'V7.cmdTab')}<div id="v7Body">${({sim:v7SimTab, ai:v7AiTab, late:v7LateTab, buddy:v7BuddyTab, ledger:v7LedgerTab, sos:v7SosTab, league:()=>`<div class="card"><h3>دوري المجموعات — هذا الأسبوع</h3>${v7LeagueTable(v7League())}<p class="text-dim" style="font-size:.8rem;margin-top:.6rem">يرى كل طالب ترتيب مجموعته في «مزايا أثر»، فيتحول الالتزام إلى منافسة إيجابية بين المجموعات.</p></div>
+      <div class="card" style="margin-top:1rem"><h3>قيمة ساعة الدراسة (لحساب «كلفة الغياب» عند الطلاب)</h3><div class="filters"><input type="number" min="0.5" max="50" step="0.5" value="${v7Tuition()}" id="v7Tui" style="max-width:120px"> ر.ع <button class="btn btn-outline btn-sm" onclick="DB.data.settings.tuitionPerHour=Math.max(.5,Math.min(50,+document.getElementById('v7Tui').value||4));DB.save();DB.audit('settings.save','قيمة ساعة الدراسة');toast('حُفظت','success')">حفظ</button></div></div>`}[V7.cmdTab]||v7SimTab)()}</div>`;
+}
+/* 14) محاكي اللوائح */
+let V7SIM = null;
+function v7SimBase(){
+  if(V7SIM && V7SIM.ver===DB._ver) return V7SIM.rows;
+  const bySec = new Map(); DB.data.attendance.forEach(a=>{ if(!bySec.has(a.sectionId)) bySec.set(a.sectionId, []); bySec.get(a.sectionId).push(a); });
+  const rows = [];
+  DB.data.students.forEach(s=>(s.enrollments||[]).forEach(e=>{
+    if(e.status==='withdrawn') return;
+    let absH = 0, excH = 0, late = 0, hrs = 0, n = 0;
+    (bySec.get(e.sectionId)||[]).forEach(a=>{ const r = a.records.find(x=>x.studentId===s.id); if(!r) return; const h = a.hours||1; hrs += h; n++;
+      if(r.status==='absent') absH += h; else if(r.status==='excused') excH += h; else if(r.status==='late') late++; });
+    rows.push({s, secId:e.sectionId, absH, excH, late, avgH:n?hrs/n:1, planned:DB.sectionPlannedHours(e.sectionId)||1, cur:DB.studentSectionStats(s.id, e.sectionId).standing});
+  }));
+  V7SIM = {ver:DB._ver, rows}; return rows;
+}
+function v7SimEval(P){
+  return v7SimBase().map(x=>{
+    const used = x.absH + (P.excusedCounts ? x.excH : 0) + (P.lateRule>0 ? Math.floor(x.late/P.lateRule)*x.avgH : 0), rate = used/x.planned*100;
+    const stage = P.warnings.filter(w=>rate>=w).length;
+    return {...x, rate, deb:rate>P.limit, stage};
+  });
+}
+function v7SimTab(){
+  const pol = DB.data.settings.policy; V7.simP = V7.simP || {limit:pol.limit, warnings:[...pol.warnings], lateRule:pol.lateRule, excusedCounts:!!pol.excusedCounts};
+  const P = V7.simP, cur = v7SimEval({limit:pol.limit, warnings:pol.warnings, lateRule:pol.lateRule, excusedCounts:!!pol.excusedCounts}), nw = v7SimEval(P);
+  const cnt = arr=>({deb:arr.filter(x=>x.deb).length, warn:arr.filter(x=>!x.deb && x.stage>0).length, stu:new Set(arr.filter(x=>x.deb).map(x=>x.s.id)).size});
+  const A = cnt(cur), B = cnt(nw);
+  const changed = nw.map((x,i)=>({x, c:cur[i]})).filter(({x,c})=>x.deb!==c.deb || x.stage!==c.stage);
+  const newly = changed.filter(({x,c})=>x.deb && !c.deb), freed = changed.filter(({x,c})=>!x.deb && c.deb);
+  const delta = (a,b)=>b===a?'=':b>a?`▲ ${b-a}`:`▼ ${a-b}`;
+  return `<div class="grid grid-2"><div class="card"><h3>جرّب لائحة مختلفة قبل اعتمادها</h3>
+      <div class="form-row"><div class="field"><label>حد الحرمان: <b id="v7SimL">${P.limit}%</b></label><input type="range" min="10" max="35" step="1" value="${P.limit}" oninput="V7.simP.limit=+this.value;renderPage()"></div>
+        <div class="field"><label>مراحل الإنذار (٪، مفصولة بفاصلة)</label><input value="${P.warnings.join('، ')}" onchange="V7.simP.warnings=this.value.split(/[,،\\s]+/).map(Number).filter(n=>n>0&&n<V7.simP.limit).sort((a,b)=>a-b);renderPage()"></div></div>
+      <div class="form-row"><div class="field"><label>التأخير</label><select onchange="V7.simP.lateRule=+this.value;renderPage()">${[0,2,3,4].map(k=>`<option value="${k}" ${P.lateRule===k?'selected':''}>${k?`كل ${k} تأخيرات = غياب`:'لا يُحتسب'}</option>`).join('')}</select></div>
+        <div class="field"><label>الغياب بعذر</label><select onchange="V7.simP.excusedCounts=this.value==='1';renderPage()"><option value="0" ${!P.excusedCounts?'selected':''}>لا يُحتسب</option><option value="1" ${P.excusedCounts?'selected':''}>يُحتسب</option></select></div></div>
+      <button class="btn btn-ghost btn-sm" onclick="V7.simP=null;renderPage()">إعادة إلى اللائحة الحالية</button></div>
+    <div class="card"><h3>الأثر المتوقع على ${DB.data.students.length} طالباً</h3>
+      <div class="v7-sim"><div><small>حالات حرمان</small><b>${A.deb} ← ${B.deb}</b><em class="${B.deb>A.deb?'down':B.deb<A.deb?'up':''}">${delta(A.deb,B.deb)}</em></div>
+        <div><small>طلاب محرومون من مقرر واحد على الأقل</small><b>${A.stu} ← ${B.stu}</b><em class="${B.stu>A.stu?'down':B.stu<A.stu?'up':''}">${delta(A.stu,B.stu)}</em></div>
+        <div><small>حالات إنذار</small><b>${A.warn} ← ${B.warn}</b><em>${delta(A.warn,B.warn)}</em></div></div>
+      ${newly.length?`<h4 style="font-size:.85rem;margin-top:.8rem">سيُحرم بالقاعدة الجديدة (${newly.length})</h4><div class="v7-chips">${newly.slice(0,14).map(({x})=>`<span class="warn">${esc(pickName(x.s).split(' ').slice(0,2).join(' '))} · ${esc(DB.sectionLabel(x.secId))} ${x.rate.toFixed(1)}%</span>`).join('')}</div>`:''}
+      ${freed.length?`<h4 style="font-size:.85rem;margin-top:.8rem">سيُرفع عنه الحرمان (${freed.length})</h4><div class="v7-chips">${freed.slice(0,14).map(({x})=>`<span class="on">${esc(pickName(x.s).split(' ').slice(0,2).join(' '))} · ${esc(DB.sectionLabel(x.secId))}</span>`).join('')}</div>`:''}
+      <p class="text-dim" style="font-size:.78rem;margin-top:.6rem">محاكاة فقط — لا يتغيّر شيء حتى تعتمد اللائحة من الإعدادات.</p></div></div>`;
+}
+/* 15) التقرير التنفيذي بالذكاء الاصطناعي */
+function v7Facts(){
+  const d = DB.data, wk = v7Week(new Date()), rate = w=>{ let p=0,n=0; d.attendance.forEach(a=>{ if(v7Week(parseLocalDate(a.date))!==w) return; a.records.forEach(r=>{ if(r.status==='excused') return; n++; if(r.status!=='absent') p++; }); }); return n?Math.round(p/n*1000)/10:null; };
+  const lg = v7League(), late = v7LateGrid(), peak = late.cells.sort((a,b)=>b.pct-a.pct)[0];
+  return {semester:d.settings.currentSemester, week:wk, students:d.students.length, rate_this_week:rate(wk), rate_last_week:rate(wk-1),
+    debarred:d.students.filter(s=>(s.enrollments||[]).some(e=>DB.studentSectionStats(s.id,e.sectionId).standing.debarred)).length,
+    high_risk:d.students.filter(s=>DB.riskProfile(s.id).level==='high').length, pending_excuses:new Set(d.excuseRequests.filter(e=>e.status==='pending').map(e=>e.groupId||e.id)).size,
+    open_flags:(d.flags||[]).filter(f=>f.status==='open').length, best_group:lg[0]?`${lvlLabel(lg[0].level)} ${lg[0].num} ${lg[0].rate}%`:null, worst_group:lg.at(-1)?`${lvlLabel(lg.at(-1).level)} ${lg.at(-1).num} ${lg.at(-1).rate}%`:null,
+    lateness_peak:peak?`${DAY_NAMES_AR[peak.day]} ${PERIOD_TIMES[peak.p]} (${peak.pct}%)`:null, buddy_pairs:v7BuddyPairs().length};
+}
+function v7AiTab(){
+  return `<div class="card"><h3>التقرير التنفيذي الأسبوعي</h3><p class="text-dim" style="font-size:.82rem">يكتب ${AI.sample&&!AI.denied?'Claude':'النظام'} تقريراً موجزاً للعميد من أرقام الأسبوع: ما الذي تغيّر، أين المشكلة، وما الإجراء المقترح.</p>
+    <div class="actions"><button class="btn btn-primary" onclick="v7AiReport()">✨ اكتب تقرير هذا الأسبوع</button><button class="btn btn-outline" onclick="navigator.clipboard?.writeText(document.getElementById('v7Ai').innerText).then(()=>toast('نُسخ','success')).catch(()=>{})">نسخ</button></div>
+    <div id="v7Ai" class="v7-ai">${V7.aiText?aiFormat(V7.aiText):'<span class="text-dim">اضغط الزر لكتابة التقرير.</span>'}</div></div>`;
+}
+function v7TemplateReport(f){
+  const ch = f.rate_last_week!=null && f.rate_this_week!=null ? Math.round((f.rate_this_week-f.rate_last_week)*10)/10 : null;
+  return `**ملخص الأسبوع ${f.week} — ${f.semester}**\n• نسبة الحضور **${f.rate_this_week??'—'}%**${ch!=null?` (${ch>=0?'+':''}${ch} نقطة عن الأسبوع الماضي)`:''}.\n• **${f.debarred}** طالباً تجاوزوا حد الغياب في مقرر واحد على الأقل، و**${f.high_risk}** في خطر مرتفع.\n• أفضل مجموعة: ${f.best_group||'—'} · الأضعف: ${f.worst_group||'—'}.\n• ذروة التأخير: ${f.lateness_peak||'—'}.\n• بانتظار القرار: **${f.pending_excuses}** عذراً و**${f.open_flags}** تنبيه نزاهة${f.buddy_pairs?`، و**${f.buddy_pairs}** ثنائيات مشتبه بالحضور بالنيابة`:''}.\n\n**الإجراءات المقترحة**\n• تواصل المرشدين مع طلاب الخطر المرتفع هذا الأسبوع.\n• مراجعة الأعذار المعلّقة قبل نهاية الأسبوع.\n• زيارة صفية للمجموعة الأضعف${f.lateness_peak?'، وتذكير آلي قبل '+f.lateness_peak.split(' (')[0]:''}.`;
+}
+async function v7AiReport(){
+  const f = v7Facts(), box = document.getElementById('v7Ai');
+  if(AI.sample && !AI.denied){
+    box.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span> يكتب Claude التقرير…';
+    try{
+      const r = await AI.sample(`أنت محلل في ${DB.data.settings.deanship} بـ${DB.data.settings.universityName}. اكتب تقريراً تنفيذياً أسبوعياً موجزاً للعميد (أقل من 170 كلمة) بالعربية من هذه الأرقام فقط، دون اختراع أي رقم آخر. البنية: سطر عنوان عريض، ثم 4-5 نقاط تبدأ بـ «•» عن ما تغيّر وأين المشكلة، ثم «الإجراءات المقترحة» بثلاث نقاط عملية. استخدم **عريض** للأرقام المهمة.\n\n${JSON.stringify(f)}`,
+        {cache:false, modelTier:aiPolicy().tier||'quick', onText:({text})=>{ box.innerHTML = aiFormat(text); }});
+      V7.aiText = r.text; box.innerHTML = aiFormat(r.text) + '<div class="text-dim" style="font-size:.72rem;margin-top:.5rem">كتبه Claude من أرقام النظام</div>'; return;
+    }catch(e){ if(['not_granted','sampling_disabled'].includes(e?.code)) AI.denied = true; }
+  }
+  V7.aiText = v7TemplateReport(f); box.innerHTML = aiFormat(V7.aiText) + '<div class="text-dim" style="font-size:.72rem;margin-top:.5rem">تقرير آلي من الأرقام — عند فتح النظام داخل Claude يكتبه Claude بأسلوب تحليلي</div>';
+}
+/* 16) خريطة التأخير */
+function v7LateGrid(){
+  const g = {}; DB.data.attendance.forEach(a=>{ const dy = DAY_KEYS[parseLocalDate(a.date).getDay()], k = dy+a.period; const c = g[k] = g[k]||{day:dy, p:a.period, late:0, n:0};
+    a.records.forEach(r=>{ if(r.status==='present'||r.status==='late'){ c.n++; if(r.status==='late') c.late++; } }); });
+  const cells = Object.values(g).map(c=>({...c, pct:c.n?Math.round(c.late/c.n*1000)/10:0}));
+  return {cells, max:Math.max(1, ...cells.map(c=>c.pct))};
+}
+function v7LateTab(){
+  const G = v7LateGrid(), at = (dy,p)=>G.cells.find(c=>c.day===dy && c.p===p), top = [...G.cells].filter(c=>c.n>40).sort((a,b)=>b.pct-a.pct).slice(0,3);
+  return `<div class="grid grid-2"><div class="card"><h3>نسبة التأخير حسب اليوم والساعة</h3>
+      <div class="acad-heat"><span></span>${TT_DAYS.map(dy=>`<span class="h">${DAY_NAMES_AR[dy].replace(/^ال/,'')}</span>`).join('')}
+      ${TT_P.map(p=>`<span class="h">${PERIOD_TIMES[p]}</span>${TT_DAYS.map(dy=>{ const c = at(dy,p); return `<button class="late" style="--a:${c?c.pct/G.max:0}" title="${c?`${c.late} تأخير من ${c.n} حضور`:'لا محاضرات'}">${c&&c.n?c.pct+'%':'·'}</button>`; }).join('')}`).join('')}</div></div>
+    <div class="card"><h3>ما الذي تقوله الخريطة؟</h3>${top.map((c,i)=>`<div class="v7-insight"><b>${i+1}. ${DAY_NAMES_AR[c.day]} ${PERIOD_TIMES[c.p]} — ${c.pct}% تأخير</b><small>${c.p===1?'أول محاضرة في اليوم: الازدحام المروري صباحاً هو المرجّح. اقتراح: تذكير آلي 07:30 أو بدء المحاضرة 08:10.':c.p>=6?'محاضرة بعد الظهر: إرهاق نهاية اليوم. اقتراح: نشاط افتتاحي قصير يُحتسب للحاضرين في الوقت.':'تأتي بعد محاضرة في مبنى آخر غالباً. اقتراح: مراجعة القاعات المتتالية في استوديو الجداول.'}</small></div>`).join('')}
+      <button class="btn btn-sm btn-outline" onclick="ACAD_TAB='studio';nav('academic')">فتح استوديو الجداول</button></div></div>`;
+}
+/* 17) كشف الحضور بالنيابة (Buddy punching) */
+function v7BuddyPairs(){
+  if(V7.buddy && V7.buddy.ver===DB._ver) return V7.buddy.pairs;
+  const stats = new Map();
+  DB.data.attendance.forEach(a=>{
+    if(a.method!=='qr') return;
+    const ps = a.records.filter(r=>(r.status==='present'||r.status==='late') && r.time);
+    for(let i=0;i<ps.length;i++) for(let j=i+1;j<ps.length;j++){
+      const k = ps[i].studentId<ps[j].studentId ? ps[i].studentId+'|'+ps[j].studentId : ps[j].studentId+'|'+ps[i].studentId;
+      const v = stats.get(k) || {n:0, same:0}; v.n++; if(ps[i].time===ps[j].time) v.same++; stats.set(k, v);
+    }
+  });
+  const pairs = [...stats.entries()].filter(([,v])=>v.n>=8 && v.same/v.n>=.6).map(([k,v])=>({a:k.split('|')[0], b:k.split('|')[1], n:v.n, same:v.same, r:v.same/v.n})).sort((x,y)=>y.r-x.r);
+  V7.buddy = {ver:DB._ver, pairs}; return pairs;
+}
+function v7BuddyTab(){
+  const ps = v7BuddyPairs();
+  return `<div class="card"><h3>ثنائيات تسجّل في الدقيقة نفسها باستمرار</h3><p class="text-dim" style="font-size:.82rem">في جلسات QR يصل الطلاب في أوقات متفرقة طبيعياً (التطابق العشوائي نحو 15%). عندما يسجّل طالبان في الدقيقة نفسها في أغلب المحاضرات، فالأرجح أن أحدهما يسجّل عن الآخر من هاتفين في يد واحدة.</p>
+    ${ps.length?`<table class="acad-secs"><tbody>${ps.slice(0,15).map(p=>`<tr><td><b>${esc(pickName(DB.getStudent(p.a)))}</b> ↔ <b>${esc(pickName(DB.getStudent(p.b)))}</b></td><td>${p.same} من ${p.n} جلسة</td><td><div class="acad-cap"><i class="over" style="width:${p.r*100}%"></i></div></td><td><b>${Math.round(p.r*100)}%</b></td>
+      <td class="acad-act"><button class="btn btn-sm btn-outline" onclick="v7BuddyFlag('${p.a}','${p.b}',${p.same},${p.n})">تحويل للنزاهة</button></td></tr>`).join('')}</tbody></table>`:'<p>✓ لا توجد أنماط مشبوهة.</p>'}</div>`;
+}
+function v7BuddyFlag(a, b, same, n){
+  const id = `flg_buddy_${a}_${b}`; if(DB.data.flags.some(f=>f.id===id)){ toast('مُحوّل مسبقاً', 'info'); return; }
+  DB.data.flags.push({id, type:'shared_device', studentIds:[a,b], detail:`تسجيل متزامن في الدقيقة نفسها في ${same} من ${n} جلسة QR`, ref:null, at:new Date().toISOString(), status:'open'});
+  DB.save(); DB.audit('flag.review', 'تحويل ثنائي للنزاهة'); renderSidebar(); toast('حُوّل إلى «نزاهة الحضور» للمراجعة', 'success');
+}
+/* 18) السجل غير القابل للعبث: بصمة لكل محاضرة وختم يومي، وكشف أي تعديل لم يمر عبر النظام */
+const v7Canon = a=>a.id+'#'+a.records.map(r=>r.studentId+':'+r.status).sort().join(',');
+async function v7LedgerSeal(silent){
+  const d = DB.data, map = {}, ents = d.attendance.slice().sort((a,b)=>a.id.localeCompare(b.id));
+  let head = '0';
+  for(const a of ents){ const h = (await v7Hash(v7Canon(a))).slice(0,12); map[a.id] = h; head = (await v7Hash(head+h)).slice(0,16); }
+  d.settings.ledger = {at:new Date().toISOString(), by:Session.user?.name||'النظام', count:ents.length, head, map};
+  DB.save(); if(!silent){ DB.audit('ledger.seal', `${ents.length} محاضرة · ${head}`); toast('خُتم السجل — أي تعديل لاحق سيُكشف', 'success'); renderPage(); }
+}
+async function v7LedgerVerify(){
+  const L = DB.data.settings.ledger, out = document.getElementById('v7Led'); if(!L){ return; }
+  out.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span> يعيد حساب البصمات…';
+  const changed = [], added = [];
+  for(const a of DB.data.attendance){ const h = (await v7Hash(v7Canon(a))).slice(0,12); if(!L.map[a.id]) added.push(a); else if(L.map[a.id]!==h) changed.push(a); }
+  const removed = Object.keys(L.map).filter(id=>!DB.data.attendance.some(a=>a.id===id));
+  const audits = (DB.data.audit||[]).filter(x=>x.at>L.at && /^(attendance|excuse|qr|checkin|catchup|appeal)/.test(x.action));
+  const tracked = a=>a.editedAt>L.at || audits.some(x=>String(x.detail||'').includes(a.date) && String(x.detail||'').includes(DB.sectionLabel(a.sectionId))) || (DB.data.excuseRequests||[]).some(e=>e.sectionId===a.sectionId && e.date===a.date && (e.decidedAt||'')>L.at) || a.catchup?.at>L.at;
+  const bad = changed.filter(a=>!tracked(a));
+  out.innerHTML = `<div class="v7-sim"><div><small>محاضرات مختومة</small><b>${L.count}</b></div><div><small>عُدّلت بإجراء موثّق</small><b>${changed.length-bad.length}</b></div><div class="${bad.length||removed.length?'bad':''}"><small>تعديل غير موثّق</small><b>${bad.length+removed.length}</b></div><div><small>جديدة بعد الختم</small><b>${added.length}</b></div></div>
+    ${bad.length||removed.length?`<div class="tts-check lvl-hard" style="margin-top:.6rem">⚠ عُثر على تعديلات لم تمر عبر أي إجراء مسجَّل في النظام (مثل تعديل مباشر في قاعدة البيانات):<br>${[...bad.slice(0,8).map(a=>`${DB.sectionLabel(a.sectionId)} ${a.date} ${PERIOD_TIMES[a.period]}`), ...removed.slice(0,4).map(id=>'حُذف: '+id)].map(esc).join('<br>')}</div>`:'<div class="tts-check lvl-ok" style="margin-top:.6rem">✓ السجل سليم: كل تغيير منذ الختم له إجراء موثّق في سجل التدقيق.</div>'}`;
+}
+function v7LedgerTab(){
+  const L = DB.data.settings.ledger;
+  return `<div class="card"><h3>🔗 سجل الحضور غير القابل للعبث</h3><p style="font-size:.86rem">يأخذ النظام «بصمة» رقمية (SHA-256) لكل محاضرة مرصودة ويربطها في سلسلة واحدة. أي تعديل على أي سجل يغيّر بصمته، فيكشفه التحقق — ويميّز التعديل المشروع (المرصود في سجل التدقيق) من التعديل الخفي.</p>
+    ${L?`<p class="text-dim" style="font-size:.8rem">آخر ختم: ${fmtDT(L.at)} بواسطة ${esc(L.by)} · ${L.count} محاضرة · رأس السلسلة <code dir="ltr">${esc(L.head)}</code></p>`:'<p class="msg-quiet">لم يُختم السجل بعد.</p>'}
+    <div class="actions"><button class="btn btn-primary" onclick="v7LedgerSeal()">${L?'ختم من جديد':'ختم السجل الآن'}</button>${L?'<button class="btn btn-outline" onclick="v7LedgerVerify()">تحقّق من سلامة السجل</button><button class="btn btn-ghost" onclick="v7LedgerDemoTamper()" title="لأغراض العرض">🧪 جرّب العبث</button>':''}</div>
+    <div id="v7Led" style="margin-top:.6rem"></div></div>`;
+}
+function v7LedgerDemoTamper(){
+  const a = DB.data.attendance.filter(x=>x.records.some(r=>r.status==='absent'))[7]; if(!a) return;
+  const r = a.records.find(x=>x.status==='absent'); r.status = 'present';
+  DB.save(); toast(`عُدّل سجل ${DB.sectionLabel(a.sectionId)} ${a.date} مباشرة دون المرور بالنظام — اضغط «تحقّق»`, 'warn');
+}
+/* 19) وضع الطوارئ والإخلاء */
+function v7CampusTime(){
+  const E = DB.data.settings.emergency;
+  if(E?.active && E.dk) return {dk:E.dk, p:E.p, sim:E.sim};
+  const d = new Date(), dk = DAY_KEYS[d.getDay()], p = d.getHours()-7;
+  const live = TT_DAYS.includes(dk) && p>=1 && p<=8 && DB.data.sections.some(s=>(s.schedule||[]).some(sl=>sl.day===dk && p>=sl.period && p<sl.period+(sl.hours||1)));
+  if(live) return {dk, p, sim:false};
+  return {dk:V7.sosDk || (TT_DAYS.includes(dk)?dk:'sun'), p:V7.sosP || 2, sim:true};
+}
+function v7OnCampus(){
+  const {dk, p, sim} = v7CampusTime(), today = v7Today(), rooms = new Map();
+  DB.data.sections.forEach(s=>(s.schedule||[]).forEach(sl=>{ if(sl.day!==dk || p<sl.period || p>=sl.period+(sl.hours||1)) return;
+    const a = !sim && DB.data.attendance.find(x=>x.sectionId===s.id && x.date===today && x.period===sl.period);
+    const ids = a ? a.records.filter(r=>r.status==='present'||r.status==='late').map(r=>r.studentId) : sectionStudents(s.id).map(x=>x.id);
+    rooms.set(sl.room, {room:sl.room, sec:s.id, ids, confirmed:!!a}); }));
+  return [...rooms.values()].sort((a,b)=>a.room.localeCompare(b.room));
+}
+function v7SosTab(){
+  const E = DB.data.settings.emergency, rooms = v7OnCampus(), all = rooms.flatMap(r=>r.ids), safe = E?.safe||{};
+  const ok = all.filter(id=>safe[id]).length;
+  return `<div class="card ${E?.active?'v7-sos':''}"><h3>🚨 وضع الطوارئ والإخلاء</h3>
+    <p style="font-size:.86rem">يعرف النظام من الحضور من يُفترض وجوده في كل قاعة الآن. عند الإخلاء يؤكد المشرفون سلامة كل طالب، ويظهر فوراً من لم يُعرف مكانه.</p>
+    ${E?.active ? `<div class="v7-sim"><div><small>يُفترض وجودهم</small><b>${all.length}</b></div><div class="up"><small>تأكدت سلامتهم</small><b>${ok}</b></div><div class="${all.length-ok?'bad':''}"><small>لم يُعرف مكانهم</small><b>${all.length-ok}</b></div></div>
+      <div class="v7-rooms">${rooms.map(r=>`<div class="card"><b>${esc(r.room)}</b> <small class="text-dim">${esc(DB.sectionLabel(r.sec))}${r.confirmed?'':' · حسب الجدول'}</small><div class="v7-chips">${r.ids.map(id=>`<span class="${safe[id]?'on':''}" onclick="v7Safe('${id}')">${safe[id]?'✓ ':''}${esc(pickName(DB.getStudent(id)).split(' ')[0])}</span>`).join('')}</div>
+        <button class="btn btn-sm btn-ghost" onclick="v7SafeRoom('${esc(r.room)}')">القاعة كاملة آمنة</button></div>`).join('') || '<p class="text-dim">لا محاضرات جارية الآن.</p>'}</div>
+      <div class="actions"><button class="btn btn-primary" onclick="v7SosEnd()">إنهاء الطوارئ وحفظ التقرير</button></div>`
+    : (()=>{ const T = v7CampusTime(); return `${T.sim?`<div class="msg-quiet" style="margin:0 0 .6rem">لا محاضرات جارية الآن — يمكنك تنفيذ <b>تمرين</b> على وقت من الجدول:
+        <select onchange="V7.sosDk=this.value;renderPage()">${TT_DAYS.map(x=>`<option value="${x}" ${x===T.dk?'selected':''}>${DAY_NAMES_AR[x]}</option>`).join('')}</select>
+        <select onchange="V7.sosP=+this.value;renderPage()">${TT_P.map(x=>`<option value="${x}" ${x===T.p?'selected':''}>${PERIOD_TIMES[x]}</option>`).join('')}</select></div>`:''}
+      <p class="text-dim" style="font-size:.82rem">${T.sim?'في هذا الوقت حسب الجدول':'الآن في الحرم'}: <b>${all.length}</b> طالباً في <b>${rooms.length}</b> قاعة.</p><div class="actions"><button class="btn btn-danger" onclick="v7SosStart()">${T.sim?'بدء تمرين إخلاء':'بدء إخلاء / تمرين طوارئ'}</button></div>`; })()}</div>`;
+}
+async function v7SosStart(){
+  if(!await uiConfirm('بدء وضع الطوارئ؟ يصل تنبيه فوري لكل المستخدمين.', 'بدء')) return;
+  const T = v7CampusTime();
+  DB.data.settings.emergency = {active:true, startedAt:new Date().toISOString(), by:Session.user.name, safe:{}, dk:T.dk, p:T.p, sim:T.sim};
+  DB.notify(T.sim?'🚨 تمرين إخلاء':'🚨 تنبيه طوارئ', 'يرجى إخلاء المبنى فوراً عبر أقرب مخرج والتوجه إلى نقطة التجمع. اتبع تعليمات المشرفين.', 'all');
+  DB.save(); DB.audit('emergency.start', ''); renderPage();
+}
+function v7Safe(id){ const E = DB.data.settings.emergency; if(!E?.active) return; if(E.safe[id]) delete E.safe[id]; else E.safe[id] = new Date().toISOString(); DB.save(); renderPage(); }
+function v7SafeRoom(room){ const E = DB.data.settings.emergency, r = v7OnCampus().find(x=>x.room===room); if(!E || !r) return; r.ids.forEach(id=>E.safe[id] = E.safe[id] || new Date().toISOString()); DB.save(); renderPage(); }
+function v7SosEnd(){
+  const E = DB.data.settings.emergency, all = v7OnCampus().flatMap(r=>r.ids), ok = all.filter(id=>E.safe[id]).length, mins = Math.round((Date.now()-Date.parse(E.startedAt))/60000);
+  DB.data.settings.emergency = {active:false, last:{startedAt:E.startedAt, endedAt:new Date().toISOString(), total:all.length, safe:ok, mins}};
+  DB.notify('✅ انتهت حالة الطوارئ', 'يمكنكم العودة إلى القاعات.', 'all');
+  DB.save(); DB.audit('emergency.end', `${ok}/${all.length} خلال ${mins} دقيقة`); toast(`انتهت الطوارئ — تأكدت سلامة ${ok} من ${all.length} خلال ${mins} دقيقة`, 'success'); renderPage();
+}
+
+/* ================= 20) بوابة ولي الأمر ================= */
+function renderGuardianPortal(){
+  const stu = DB.getStudent(Session.user.studentId); if(!stu) return;
+  const o = DB.studentOverallStats(stu.id), rows = (stu.enrollments||[]).filter(e=>e.status!=='withdrawn').map(e=>({e, st:DB.studentSectionStats(stu.id, e.sectionId)}));
+  const recent = v7StudentLog(stu.id).filter(x=>x.r.status==='absent'||x.r.status==='late').slice(-8).reverse(), letters = DB.data.letters.filter(l=>l.studentId===stu.id);
+  const adv = DB.getProfessor(stu.advisorId), n = v7NextLectureOf(stu);
+  document.getElementById('mainContent').innerHTML = `
+    <div class="page-head"><div><h1>متابعة ${esc(pickName(stu))}</h1><p class="sub">${esc(stu.studentNo)} · ${esc(DB.getDepartment(stu.departmentId)?.name||'')} · ${lvlLabel(stu.level)}${stu.group?' · '+esc(stu.group):''}</p></div></div>
+    <div class="grid grid-4" style="margin-bottom:1rem">${statCard('📊','نسبة الحضور',o.rate+'%')}${statCard('❌','غياب',o.absent)}${statCard('⏰','تأخير',o.late)}${statCard('✉️','خطابات الإنذار',letters.length)}</div>
+    <div class="grid grid-2"><div class="card"><h3>المقررات</h3>${rows.map(x=>`<div class="v7-row"><span><b>${esc(DB.sectionLabel(x.e.sectionId))}</b> ${esc(DB.getCourse(DB.getSection(x.e.sectionId).courseId)?.name||'')}</span><span class="badge badge-${x.st.standing.cls}">${x.st.standing.label}</span><small>${x.st.absenceRate}% · متبقٍ ${v7Fmt(Math.max(0,x.st.remaining))} س</small></div>`).join('')}</div>
+      <div class="card"><h3>آخر الغيابات والتأخير</h3>${recent.map(x=>`<div class="v7-row"><span>${x.r.status==='absent'?'❌ غياب':'⏰ تأخير'} — ${esc(DB.sectionLabel(x.a.sectionId))}</span><small>${v7D(x.a.date)} ${PERIOD_TIMES[x.a.period]}</small></div>`).join('') || '<p>لا غياب ولا تأخير 👏</p>'}</div></div>
+    <div class="grid grid-2" style="margin-top:1rem"><div class="card"><h3>المحاضرة القادمة</h3>${n?`<p>${esc(DB.sectionLabel(n.secId))} — ${DAY_NAMES_AR[n.sl.day]} ${PERIOD_TIMES[n.sl.period]} · القاعة ${esc(n.sl.room)}</p>`:'<p class="text-dim">—</p>'}</div>
+      <div class="card"><h3>للتواصل</h3><p>المرشد الأكاديمي: <b>${esc(pickName(adv||{})||'—')}</b>${adv?.office?` · المكتب ${esc(adv.office)}`:''}</p><p>${esc(DB.data.settings.deanship)} — مكتب الحضور والغياب</p></div></div>
+    <p class="text-dim" style="font-size:.78rem;margin-top:1rem">بوابة للاطلاع فقط. تصل خطابات الإنذار الرسمية أيضاً عبر واتساب إلى رقمكم المسجّل.</p>`;
+}
+
+/* ================= 21) وضع الوصول الميسّر ================= */
+function v7A11y(){ try{ return JSON.parse(localStorage.getItem('nu_a11y')||'{}'); }catch(e){ return {}; } }
+function v7A11yApply(){
+  const a = v7A11y(), h = document.documentElement;
+  h.style.fontSize = a.scale ? a.scale+'%' : '';
+  ['contrast','dys','calm','links'].forEach(k=>h.classList.toggle('a11y-'+k, !!a[k]));
+}
+function v7A11ySet(k, v){ const a = v7A11y(); a[k] = v; localStorage.setItem('nu_a11y', JSON.stringify(a)); v7A11yApply(); v7A11yPanel(true); }
+function v7A11yPanel(refresh){
+  const a = v7A11y(), tog = (k, l, d)=>`<label class="v7-a11y-row"><span><b>${l}</b><small>${d}</small></span><input type="checkbox" ${a[k]?'checked':''} onchange="v7A11ySet('${k}', this.checked)"></label>`;
+  const html = `<div class="v7-a11y-row"><span><b>حجم الخط</b><small>يكبّر كل النصوص في النظام</small></span><span class="v7-seg">${[100,115,130,145].map(s=>`<button class="${(a.scale||100)===s?'on':''}" onclick="v7A11ySet('scale',${s})">${s}%</button>`).join('')}</span></div>
+    ${tog('contrast','تباين عالٍ','ألوان أقوى وحدود أوضح لضعاف البصر')}${tog('dys','قراءة مريحة','تباعد أوسع بين السطور والكلمات (يفيد عسر القراءة)')}
+    ${tog('calm','تقليل الحركة','إيقاف الحركات والانتقالات')}${tog('links','إبراز الروابط والأزرار','خط تحت الروابط وإطار للأزرار')}
+    <div class="actions"><button class="btn btn-outline" onclick="v7ReadPage()">🔊 اقرأ لي الصفحة</button><button class="btn btn-ghost" onclick="speechSynthesis.cancel()">إيقاف القراءة</button><button class="btn btn-ghost" onclick="localStorage.removeItem('nu_a11y');v7A11yApply();v7A11yPanel(true)">إعادة الضبط</button></div>`;
+  if(refresh && document.getElementById('v7A11yBox')){ document.getElementById('v7A11yBox').innerHTML = html; return; }
+  openModal('♿ وضع الوصول الميسّر', `<div id="v7A11yBox">${html}</div>`, '<button class="btn btn-primary" onclick="closeModal()">تم</button>');
+}
+function v7ReadPage(){
+  if(!('speechSynthesis' in window)){ toast('المتصفح لا يدعم القراءة الصوتية', 'warn'); return; }
+  const main = document.getElementById('mainContent') || document.getElementById('authScreen'), text = (main?.innerText||'').replace(/\s+/g,' ').slice(0, 1800);
+  speechSynthesis.cancel(); const parts = text.match(/[^.!؟\n]{1,220}[.!؟]?/g) || [text];
+  parts.forEach(p=>{ const u = new SpeechSynthesisUtterance(p); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang)); if(v) u.voice = v; speechSynthesis.speak(u); });
+}
+
+/* ================= 22) وضع العرض للجنة التحكيم ================= */
+const PITCH = [
+  {as:'admin', page:'dashboard', t:'«أثر NU» — لكل ساعة أثر', d:'نظام حضور متكامل لكلية الدراسات التأسيسية: يرصد، ويُنذر وفق اللائحة، ويتنبأ، ويتواصل — في ملف واحد يعمل على أي جهاز.'},
+  {as:'admin', page:'academic', run:()=>{ACAD_TAB='studio';}, t:'استوديو الجداول', d:'اسحب أي محاضرة فتتلوّن خانات الأسبوع بحسب الإمكان: الأستاذ مشغول، القاعة محجوزة، طلاب مشتركون. التعديل مسودة حتى النشر، ثم يُبلَّغ المتأثرون تلقائياً.'},
+  {as:'admin', page:'command', run:()=>{V7.cmdTab='sim';}, t:'محاكي اللوائح', d:'قبل تغيير اللائحة: كم طالباً سيُحرم لو أصبح الحد 20%؟ ومن بالاسم؟ قرار مبني على البيانات قبل اتخاذه.'},
+  {as:'admin', page:'command', run:()=>{V7.cmdTab='buddy';}, t:'كشف الحضور بالنيابة', d:'طالبان يسجّلان في الدقيقة نفسها في أغلب المحاضرات؟ النمط الزمني يكشف «الهاتفين في يد واحدة».'},
+  {as:'admin', page:'command', run:()=>{V7.cmdTab='ledger';}, t:'سجل غير قابل للعبث', d:'بصمة SHA-256 لكل محاضرة في سلسلة واحدة. أي تعديل خفي على قاعدة البيانات يُكشف، ويُميَّز عن التعديل المشروع.'},
+  {as:'admin', page:'command', run:()=>{V7.cmdTab='sos';}, t:'وضع الطوارئ', d:'من الحضور يعرف النظام من في كل قاعة الآن. عند الإخلاء يظهر فوراً من لم يُعرف مكانه.'},
+  {as:'student', page:'studentPlus', run:()=>{V7.plusTab='card';}, t:'البطاقة الرقمية المتجددة', d:'رمز يتغير كل 30 ثانية ويتحقق منه جهاز الأستاذ دون إنترنت — حل لمن تعطل هاتفه.'},
+  {as:'student', page:'studentPlus', run:()=>{V7.plusTab='cost';}, t:'كلفة الغياب', d:'يرى الطالب ما خسره بالريال العُماني وساعات التعلم — رسالة تحفيزية لا تُنسى.'},
+  {as:'student', page:'studentPlus', run:()=>{V7.plusTab='trail';}, t:'سجل الشفافية', d:'كل تغيير على سجل الطالب: من قام به ومتى ولماذا — ثقة كاملة في النظام.'},
+  {as:'professor', page:'rollcall', run:()=>{V7.rcTab='swipe';}, t:'النداء بالسحب', d:'رصد مجموعة من 25 طالباً في أقل من دقيقة: يمين حاضر، يسار غائب، أعلى متأخر.'},
+  {as:'professor', page:'rollcall', run:()=>{V7.rcTab='forecast';}, t:'توقّع الحضور', d:'قبل المحاضرة: كم طالباً سيحضر، ومن المرجّح غيابه — مع تذكير لطيف بضغطة.'},
+  {as:'admin', page:'messages', t:'تواصل ومساعد ذكي', d:'مراسلة مرتبطة بالمحاضرة نفسها، ومساعد Claude يجيب كل مستخدم من بياناته فقط.'},
+];
+function v7PitchStart(){
+  V7.pitch = {i:0, back:Session.user ? {user:Session.user, role:Session.role} : null};
+  document.body.classList.add('pitching'); v7PitchGo();
+}
+function v7PitchAs(role){
+  if(Session.role===role && document.getElementById('app').classList.contains('show')) return;
+  const d = DB.data, acc = role==='admin' ? d.staff.find(s=>s.role==='admin') : role==='professor' ? d.professors[0] : d.students[0];
+  Session.user = role==='admin' ? {id:acc.id, name:acc.name, nameEn:acc.nameEn, role, title:acc.title} : role==='professor' ? {id:acc.id, name:acc.name, nameEn:acc.nameEn, role, departmentId:acc.departmentId, title:'عضو هيئة التدريس'} : {id:acc.id, name:acc.name, nameEn:acc.nameEn, role, departmentId:acc.departmentId, studentNo:acc.studentNo, title:'طالب'};
+  Session.role = role; bootApp();
+}
+function v7PitchGo(){
+  const P = V7.pitch; if(!P) return; const s = PITCH[P.i];
+  v7PitchAs(s.as); s.run?.(); CURRENT_PAGE = s.page; renderSidebar(); renderPage();
+  let ov = document.getElementById('v7Pitch'); if(!ov){ ov = document.createElement('div'); ov.id = 'v7Pitch'; document.body.appendChild(ov); }
+  ov.innerHTML = `<div class="v7-pitch"><div class="v7-pitch-n">${P.i+1}<small>/${PITCH.length}</small></div><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p><small>${{admin:'بعين العميد',student:'بعين الطالب',professor:'بعين الأستاذ'}[s.as]}</small></div>
+    <div class="v7-pitch-btns"><button onclick="v7PitchStep(-1)" ${P.i?'':'disabled'}>→</button><button onclick="v7PitchAuto()">${P.auto?'⏸':'▶'}</button><button onclick="v7PitchStep(1)">${P.i===PITCH.length-1?'✓':'←'}</button><button onclick="v7PitchEnd()">✕</button></div>
+    <div class="v7-pitch-bar"><i style="width:${(P.i+1)/PITCH.length*100}%"></i></div></div>`;
+}
+function v7PitchStep(k){ const P = V7.pitch; if(!P) return; if(P.i+k>=PITCH.length){ v7PitchEnd(); return; } P.i = Math.max(0, P.i+k); v7PitchGo(); }
+function v7PitchAuto(){ const P = V7.pitch; P.auto = !P.auto; clearInterval(P.timer); if(P.auto) P.timer = setInterval(()=>v7PitchStep(1), 9000); v7PitchGo(); }
+function v7PitchEnd(){
+  const P = V7.pitch; clearInterval(P?.timer); V7.pitch = null; document.getElementById('v7Pitch')?.remove(); document.body.classList.remove('pitching');
+  if(P?.back){ Session.user = P.back.user; Session.role = P.back.role; bootApp(); }
+  else { Session.user = null; Session.role = null; document.getElementById('app').classList.remove('show'); document.getElementById('authScreen').style.display = 'grid'; fillAuthScreen(); }
+}
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -8473,6 +9292,10 @@ const NAV_ICONS = {
   permissions:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   messages:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
   academic:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12" width="4" height="3" rx=".5"/><path d="M14 13.5h3"/>',
+  studentPlus:'<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
+  rollcall:'<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V14a6 6 0 0 1-6 6h-.5A5.5 5.5 0 0 1 5 14.5V12a2 2 0 0 1 4 0"/>',
+  command:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  guardianPortal:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a3.8 3.8 0 0 1 7.5 0"/>',
   planner:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>',
   nudges:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
@@ -8516,7 +9339,7 @@ function bootApp(){
   document.getElementById('userAvatar').textContent = (pickName(Session.user)||'A').replace(/^(أ\.د\.|د\.|أ\.)\s*/,'').charAt(0);
   document.getElementById('authScreen').style.display = 'none';
   document.getElementById('app').classList.add('show');
-  CURRENT_PAGE = Session.role==='student' ? 'studentPortal' : 'dashboard';
+  CURRENT_PAGE = Session.role==='student' ? 'studentPortal' : Session.role==='guardian' ? 'guardianPortal' : 'dashboard';
   MSG_SEEN = null; MSG_SEL = null; MSG_FILTER = 'all'; msgWatch();
   aiReset(false); document.getElementById('aiPanel').classList.remove('show');
   updateNotifDot(); updateCloudChip();
@@ -8568,7 +9391,9 @@ document.querySelectorAll('#roleToggle button').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('#roleToggle button').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('loginUserLbl').textContent = btn.dataset.role==='student' ? 'الرقم الجامعي' : 'اسم المستخدم';
+    document.getElementById('loginUserLbl').textContent = btn.dataset.role==='student' ? 'الرقم الجامعي' : btn.dataset.role==='guardian' ? 'الرقم الجامعي للابن / الابنة' : 'اسم المستخدم';
+    document.getElementById('loginPassLbl').textContent = btn.dataset.role==='guardian' ? 'رقم هاتف ولي الأمر المسجّل في الجامعة' : 'كلمة المرور';
+    document.getElementById('loginPass').type = btn.dataset.role==='guardian' ? 'tel' : 'password';
     document.getElementById('loginError').style.display = 'none'; refreshAccessBanner();
   });
 });
@@ -8607,6 +9432,8 @@ document.addEventListener('click', e=>{
     setInterval(spotWatch, 2000);
     setInterval(msgWatch, 15000);
     setInterval(accessWatch, 20000);
+    setInterval(v7RemindWatch, 30000);
+    v7A11yApply();
     aiInit();
     fillAuthScreen();
     if(Session.restore()){ if(Session.account()) bootApp(); else { Session.user = null; Session.role = null; } }
