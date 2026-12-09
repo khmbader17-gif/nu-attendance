@@ -1428,7 +1428,7 @@ const DB = {
   async load(){
     const stored = await Storage.get();
     const isOldDemo = stored && stored.schema!==DB_SCHEMA && (stored.students||[]).length<=5 && (stored.students||[]).some(s=>s.id==='stu_1');
-    if(stored && !isOldDemo && stored.settings?.profile==='foundation' && (stored.settings?.seedRev||0)>=7){ this.data = stored; this.migrate(); return; }
+    if(stored && !isOldDemo && stored.settings?.profile==='foundation' && (stored.settings?.seedRev||0)>=8){ this.data = stored; this.migrate(); return; }
     this.seed(); this.migrate();
     await Storage.set(this.data);
   },
@@ -1505,7 +1505,7 @@ const DB = {
     const phone = ()=>'968'+(rnd()<.8?'9':'7')+String(ri(1000000,9999999));
     const d = this.data = {schema:DB_SCHEMA, settings:{
       universityName:'الجامعة الوطنية للعلوم والتكنولوجيا', universityNameEn:'National University of Science and Technology',
-      deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies', profile:'foundation', seedRev:7, campus:'حرم مرتفعات المطار', tuitionPerHour:4,
+      deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies', profile:'foundation', seedRev:8, campus:'حرم مرتفعات المطار', tuitionPerHour:4,
       lang:'ar', theme:'light', qrDynamicSeconds:30, lateAfterMinutes:10, semesterWeeks:16, deviceSharePolicy:'flag',
       currentSemester:sem.name, semesterStart:localISO(sem.start), finalsStart:localISO(sem.finals), letterSeq:0,
       policy:{preset:'du', ...JSON.parse(JSON.stringify(POLICY_PRESETS.du.values))},
@@ -1605,7 +1605,7 @@ const DB = {
       /* 25 طالباً في كل مجموعة */
       for(let k=0;k<25;k++){
         seq++;
-        const no = `${year}${String(seq).padStart(4,'0')}`;
+        const no = `260${String(seq).padStart(5,'0')}`;
         const g = rnd()<.6 ? 'F' : 'M';
         let pp = person(g);
         if(seq===1) pp = {name:'سالم الحارثي', nameEn:'Salem Al-Harthy', fam:'الحارثي', famEn:'Al-Harthy'};
@@ -1622,7 +1622,7 @@ const DB = {
     const groupOf = {};
     for(let gi=0; gi<9; gi++){
       const trk = d.departments.filter(x=>x.track); const dep = trk[gi % trk.length], L = 1 + (gi % 2);
-      const pool = d.students.filter(s=>s.departmentId===dep.id && s.level===L && !groupOf[s.id] && s.studentNo!==`${year}0001`);
+      const pool = d.students.filter(s=>s.departmentId===dep.id && s.level===L && !groupOf[s.id] && s.studentNo!=='26000001');
       for(let k=0; k<3+(gi%2) && pool.length; k++){ const i = ri(0, pool.length-1); groupOf[pool[i].id] = 'g'+gi; pool.splice(i,1); }
     }
     // أنماط الحضور لكل طالب
@@ -1633,7 +1633,7 @@ const DB = {
       else if(r < .89) p = .87 + rnd()*.07;
       else if(r < .965) p = .77 + rnd()*.10;
       else { p = .94; drop = true; }
-      if(s.studentNo===`${year}0001`){ p = .95; drop = false; }
+      if(s.studentNo==='26000001'){ p = .95; drop = false; }
       prof[s.id] = {p, drop, late:.04 + rnd()*.1, mod:{}};
     });
     const buddyOf = {}; [['G03',1,5,6],['G06',1,10,11],['G02',2,3,4]].forEach(([g,L,i,j])=>{ const m = d.students.filter(s=>s.group===g && s.level===L); if(m[i]&&m[j]) buddyOf[m[j].id] = m[i].id; });
@@ -3238,7 +3238,7 @@ function newStudentModal(){
       <div class="field"><label>الاسم (إنجليزي)</label><input type="text" id="nsNameEn"></div>
     </div>
     <div class="form-row">
-      <div class="field"><label>الرقم الجامعي</label><input type="text" id="nsNo" inputmode="numeric" maxlength="8" placeholder="مثال: ${new Date().getFullYear()}0123"></div>
+      <div class="field"><label>الرقم الجامعي</label><input type="text" id="nsNo" inputmode="numeric" maxlength="8" placeholder="مثال: 26000123"></div>
       <div class="field"><label>كلمة المرور المؤقتة</label><input type="text" id="nsPass" value="student123"></div>
     </div>
     <div class="form-row">
@@ -3257,7 +3257,7 @@ function saveNewStudent(){
   const name = document.getElementById('nsName').value.trim();
   const no = document.getElementById('nsNo').value.trim();
   const phone = document.getElementById('nsPhone').value.replace(/\D/g,'');
-  if(!name || !/^\d{8}$/.test(no)){ toast('أدخل الاسم ورقماً جامعياً من 8 أرقام', 'warn'); return; }
+  if(!name || !/^260\d{5}$/.test(no)){ toast('أدخل الاسم ورقماً جامعياً من 8 أرقام يبدأ بـ 260', 'warn'); return; }
   if(DB.data.students.some(s=>s.studentNo===no)){ toast('الرقم الجامعي مستخدم', 'warn'); return; }
   if(phone && !/^968[79]\d{7}$/.test(phone)){ toast('رقم الهاتف يجب أن يكون عُمانياً بصيغة 968XXXXXXXX', 'warn'); return; }
   const dep = document.getElementById('nsDept').value;
@@ -8429,7 +8429,7 @@ function acadImport(){
     <div class="imp-cols">الأعمدة: ${T.cols.map(([k,l,req])=>`<span class="${req?'req':''}">${l}</span>`).join('')}
       <button class="btn btn-sm btn-ghost" onclick="navigator.clipboard?.writeText('${T.cols.map(c=>c[1]).join('\\t')}').then(()=>toast('نُسخ صف العناوين — الصقه في Excel','success')).catch(()=>{})">نسخ صف العناوين</button>
       <label class="btn btn-sm btn-ghost">رفع ملف CSV<input type="file" accept=".csv,.tsv,.txt" hidden onchange="acadImpFile(this.files[0])"></label></div>
-    <textarea id="impText" rows="7" dir="auto" placeholder="${T.cols.map(c=>c[1]).join('\t')}\n${IMP.type==='students'?'20260901\tمريم البلوشية\tMaryam Al-Balushi\t'+(DB.data.departments.find(x=>x.track)?.code||'CPE')+'\t1\tخالد البلوشي\t96891234567\t\tG02':IMP.type==='schedule'?(DB.sectionLabel(DB.data.sections[0]?.id)+'\tالأحد\t08:00\t2\t'+(DB.data.sections[0]?.schedule?.[0]?.room||'A101')+'\tنظري'):''}" style="width:100%;font-family:monospace;font-size:.8rem">${esc(IMP.text)}</textarea>
+    <textarea id="impText" rows="7" dir="auto" placeholder="${T.cols.map(c=>c[1]).join('\t')}\n${IMP.type==='students'?'26000901\tمريم البلوشية\tMaryam Al-Balushi\t'+(DB.data.departments.find(x=>x.track)?.code||'CPE')+'\t1\tخالد البلوشي\t96891234567\t\tG02':IMP.type==='schedule'?(DB.sectionLabel(DB.data.sections[0]?.id)+'\tالأحد\t08:00\t2\t'+(DB.data.sections[0]?.schedule?.[0]?.room||'A101')+'\tنظري'):''}" style="width:100%;font-family:monospace;font-size:.8rem">${esc(IMP.text)}</textarea>
     <div class="actions"><button class="btn btn-primary" onclick="IMP.text=document.getElementById('impText').value;acadImpParse()">فحص البيانات</button></div>
     ${IMP.rows ? acadImpPreview() : ''}</div>`;
 }
@@ -8463,7 +8463,7 @@ function acadImpParse(){
 function acadImpValidate(r, seen){
   const d = DB.data, E = [];
   if(IMP.type==='students'){
-    if(!/^\d{8}$/.test(r.studentNo)) E.push('الرقم الجامعي 8 أرقام');
+    if(!/^260\d{5}$/.test(r.studentNo)) E.push('الرقم الجامعي 8 أرقام يبدأ بـ 260');
     else if(d.students.some(s=>s.studentNo===r.studentNo)) E.push('موجود مسبقاً');
     else if(seen.has(r.studentNo)) E.push('مكرر في الملف'); else seen.add(r.studentNo);
     if(!r.name) E.push('الاسم'); if(!impDept(r.department)) E.push('القسم غير معروف'); if(!(+r.level>=1 && +r.level<=4)) E.push('المستوى 1-4');
