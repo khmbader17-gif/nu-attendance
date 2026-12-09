@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2B256D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="أثر NU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <title>أثر NU | الجامعة الوطنية للعلوم والتكنولوجيا</title>
@@ -830,6 +836,32 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
   .card{box-shadow:none!important;border:1px solid #ccc!important}
   body{background:#fff!important;color:#000!important}
 }
+/* ===== تثبيت التطبيق ===== */
+.pwa-hero{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}
+.pwa-hero img{width:56px;height:56px;border-radius:14px;box-shadow:0 4px 14px rgba(43,37,109,.25)}
+.pwa-hero b{display:block;font-size:1rem}.pwa-hero small{color:var(--text-dim);font-size:.8rem}
+.pwa-steps{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;counter-reset:s}
+.pwa-steps li{display:flex;gap:.7rem;align-items:center;padding:.7rem .8rem;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.pwa-steps li b{display:block;font-size:.9rem}.pwa-steps li small{color:var(--text-dim);font-size:.76rem}
+.pwa-ico{font-size:1.3rem;width:2rem;text-align:center;flex-shrink:0}
+.pwa-opts{display:grid;gap:.55rem;margin-top:.8rem}
+.pwa-opt{display:flex;gap:.75rem;align-items:center;text-align:start;padding:.8rem;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);text-decoration:none;cursor:pointer;font:inherit;width:100%}
+.pwa-opt:hover{border-color:var(--c-primary)}
+.pwa-opt>span{font-size:1.5rem;width:2.2rem;text-align:center;flex-shrink:0}
+.pwa-opt b{display:block;font-size:.92rem}.pwa-opt small{color:var(--text-dim);font-size:.76rem}
+.pwa-opt-dim{cursor:default;border-style:dashed}
+.pwa-warn{background:rgba(201,154,44,.12);border:1px solid var(--c-accent);border-radius:10px;padding:.6rem .8rem;font-size:.84rem;margin-bottom:.6rem}
+.pwa-link{display:flex;gap:.5rem;align-items:center;margin:.5rem 0 .8rem}
+.pwa-link code{flex:1;direction:ltr;text-align:left;font-size:.72rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.45rem .55rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pwa-qr{display:flex;justify-content:center;padding:.6rem;margin:.4rem auto;background:#fff;border-radius:12px;width:max-content}
+.pwa-install-btn.btn-accent{animation:pwaPulse 2.4s ease-in-out 3}
+@keyframes pwaPulse{50%{box-shadow:0 0 0 6px rgba(201,154,44,.25)}}
+@supports (padding:env(safe-area-inset-top)){
+  .topbar{padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+  .sidebar{padding-top:env(safe-area-inset-top)}
+  .content{padding-bottom:calc(env(safe-area-inset-bottom) + 1rem)}
+}
+
 </style>
 </head>
 <body>
@@ -882,6 +914,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       <div class="demo-box" id="demoBox"></div>
       <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap">
         <button type="button" class="btn btn-accent btn-sm" onclick="v7PitchStart()">▶ عرض تقديمي للجنة (12 مشهداً)</button>
+        <button type="button" class="btn btn-primary btn-sm pwa-install-btn" onclick="pwaInstallModal()">📲 تثبيت التطبيق</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="startTour()">جولة تعريفية</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="v7A11yPanel()" title="وضع الوصول الميسّر">♿</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="verifyCertificateModal()">التحقق من شهادة</button>
@@ -919,6 +952,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
         <button class="lang-btn" onclick="toggleLang()">EN</button>
         <button class="theme-btn" onclick="cycleTheme()">🎨</button>
         <button class="theme-btn" onclick="v7A11yPanel()" title="وضع الوصول الميسّر">♿</button>
+        <button class="theme-btn pwa-install-btn" onclick="pwaInstallModal()" title="تثبيت التطبيق على الهاتف">📲</button>
         <button class="notif-bell" onclick="toggleNotifPanel()">
           🔔<span class="dot" id="notifDot" style="display:none"></span>
         </button>
@@ -9451,6 +9485,88 @@ document.addEventListener('click', e=>{
   }
 })();
 window.addEventListener('beforeunload', ()=>{ try{ if(DB.data) Storage.set(DB.data, {quiet:true}); }catch(e){} });
+
+// ===== تطبيق أثر: التثبيت على الهاتف (PWA للآيفون وأندرويد + ملف APK) =====
+const APP_LINKS = {
+  site: 'https://khmbader17-gif.github.io/nu-attendance/',
+  install: 'https://khmbader17-gif.github.io/nu-attendance/install.html',
+  apk: 'https://github.com/khmbader17-gif/nu-attendance/releases/latest/download/athar-nu.apk'
+};
+const PWA = { prompt:null };
+function pwaPlatform(){
+  const ua = navigator.userAgent||'';
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  return { ios, android:/Android/i.test(ua), native:!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()),
+    standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone===true,
+    iosSafari: ios && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV|Line|Snapchat|WhatsApp/i.test(ua) };
+}
+function pwaInstalled(){ const p = pwaPlatform(); return p.native || p.standalone; }
+function pwaRefreshButtons(){
+  const hide = pwaInstalled();
+  document.querySelectorAll('.pwa-install-btn').forEach(b=> b.style.display = hide ? 'none' : '');
+}
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); PWA.prompt = e; pwaRefreshButtons(); });
+window.addEventListener('appinstalled', ()=>{ PWA.prompt = null; pwaRefreshButtons(); try{ toast('ثُبّت تطبيق أثر على جهازك ✓','success'); }catch(e){} });
+async function pwaNativePrompt(){
+  if(!PWA.prompt) return false;
+  PWA.prompt.prompt();
+  const r = await PWA.prompt.userChoice.catch(()=>null);
+  PWA.prompt = null; closeModal();
+  if(r && r.outcome==='accepted') toast('جارٍ التثبيت…','success');
+  return true;
+}
+function pwaIosSteps(){
+  return `<ol class="pwa-steps">
+    <li><span class="pwa-ico">⬆️</span><div><b>اضغط زر «مشاركة»</b><small>المربّع بسهم للأعلى، أسفل الشاشة في Safari</small></div></li>
+    <li><span class="pwa-ico">➕</span><div><b>اختر «إضافة إلى الشاشة الرئيسية»</b><small>مرّر القائمة للأسفل إن لم تظهر مباشرة</small></div></li>
+    <li><span class="pwa-ico">✅</span><div><b>اضغط «إضافة»</b><small>تظهر أيقونة «أثر NU» وتفتح كتطبيق بشاشة كاملة</small></div></li>
+  </ol>`;
+}
+function pwaInstallModal(){
+  const p = pwaPlatform();
+  if(p.native || p.standalone){ openModal('تطبيق أثر', `<p>أنت تستخدم تطبيق أثر المثبّت بالفعل ✓</p>`, `<button class="btn btn-primary" onclick="closeModal()">حسناً</button>`); return; }
+  let body = `<div class="pwa-hero"><img src="icons/icon-192.png" alt="" onerror="this.style.display='none'"><div><b>أثر NU على هاتفك</b><small>دخول أسرع، أيقونة على الشاشة الرئيسية، ويعمل دون إنترنت بعد أول فتح.</small></div></div>`;
+  if(p.ios){
+    body += p.iosSafari ? pwaIosSteps()
+      : `<div class="pwa-warn">على الآيفون يتم التثبيت من متصفح <b>Safari</b> فقط. انسخ الرابط وافتحه في Safari:</div>
+         <div class="pwa-link"><code>${APP_LINKS.site}</code><button class="btn btn-outline btn-sm" onclick="pwaCopy()">نسخ</button></div>${pwaIosSteps()}`;
+  } else if(p.android){
+    body += `<div class="pwa-opts">
+      <a class="pwa-opt" href="${APP_LINKS.apk}" download><span>🤖</span><div><b>تحميل ملف APK</b><small>تطبيق أندرويد كامل. بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر.</small></div></a>
+      ${PWA.prompt ? `<button class="pwa-opt" onclick="pwaNativePrompt()"><span>⚡</span><div><b>تثبيت سريع من المتصفح</b><small>دون ملفات ولا أذونات، ويتحدّث تلقائياً.</small></div></button>` :
+        `<div class="pwa-opt pwa-opt-dim"><span>⚡</span><div><b>أو التثبيت من Chrome</b><small>القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</small></div></div>`}
+    </div>`;
+  } else {
+    body += `<p style="font-size:.88rem">افتح هذا الرابط من هاتفك، أو امسح الرمز بكاميرا الهاتف:</p>
+      <div class="pwa-qr" id="pwaQr"></div>
+      <div class="pwa-link"><code>${APP_LINKS.install}</code><button class="btn btn-outline btn-sm" onclick="pwaCopy('${APP_LINKS.install}')">نسخ</button></div>
+      <div class="pwa-opts">
+        <a class="pwa-opt" href="${APP_LINKS.apk}"><span>🤖</span><div><b>ملف APK لأندرويد</b><small>للتوزيع المباشر على أجهزة أندرويد</small></div></a>
+        ${PWA.prompt ? `<button class="pwa-opt" onclick="pwaNativePrompt()"><span>💻</span><div><b>تثبيت على هذا الجهاز</b><small>نافذة مستقلة مثل البرامج</small></div></button>` : ''}
+      </div>`;
+  }
+  openModal('📲 تثبيت تطبيق أثر', body, `<a class="btn btn-ghost" href="install.html" target="_blank" rel="noopener">صفحة التحميل</a><button class="btn btn-primary" onclick="closeModal()">إغلاق</button>`);
+  if(!p.ios && !p.android) pwaDrawQr(APP_LINKS.install);
+}
+function pwaCopy(t){ t = t||APP_LINKS.site; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast('نُسخ الرابط','success')).catch(()=>prompt('انسخ الرابط:', t)); }
+function pwaDrawQr(text){
+  const el = document.getElementById('pwaQr'); if(!el) return;
+  const go = ()=>{ try{ el.innerHTML=''; new QRCode(el,{text, width:168, height:168, colorDark:'#2B256D', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M}); }catch(e){ el.textContent=''; } };
+  if(window.QRCode) return go();
+  const s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload=go; document.head.appendChild(s);
+}
+(function pwaInit(){
+  const p = pwaPlatform();
+  if(p.native || p.standalone) document.documentElement.classList.add('is-app');
+  if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      reg.addEventListener('updatefound', ()=>{ const w = reg.installing; w && w.addEventListener('statechange', ()=>{
+        if(w.state==='installed' && navigator.serviceWorker.controller){ try{ toast('يتوفر تحديث لأثر — يُطبَّق عند إعادة الفتح','info'); }catch(e){} } }); });
+    }).catch(()=>{});
+  }
+  document.addEventListener('DOMContentLoaded', pwaRefreshButtons);
+  setTimeout(pwaRefreshButtons, 0);
+})();
 
 </script>
 </body>

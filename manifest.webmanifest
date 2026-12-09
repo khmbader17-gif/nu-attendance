@@ -1,0 +1,57 @@
+{
+  "name": "أثر NU — نظام الحضور الذكي",
+  "short_name": "أثر NU",
+  "description": "نظام الحضور والغياب — كلية الدراسات التأسيسية، الجامعة الوطنية للعلوم والتكنولوجيا. لكل ساعة أثر.",
+  "id": "/nu-attendance/",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#2B256D",
+  "theme_color": "#2B256D",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "صفحة تحميل التطبيق",
+      "short_name": "تحميل",
+      "url": "./install.html",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2B256D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أثر NU">
+<meta property="og:title" content="حمّل تطبيق أثر NU">
+<meta property="og:description" content="نظام الحضور الذكي — كلية الدراسات التأسيسية. لأندرويد والآيفون.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<title>تحميل تطبيق أثر NU</title>
+<style>
+:root{--p:#2B256D;--p2:#3A3487;--a:#C99A2C;--bg:#F5F7FA;--card:#fff;--t:#1A2233;--d:#5A6577;--b:#E1E5EC}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(120% 90% at 80% 0%,var(--p2),var(--p));color:#fff;padding:calc(env(safe-area-inset-top) + 2.4rem) 1.2rem 4.5rem;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -40px;height:80px;background:var(--bg);border-radius:50% 50% 0 0}
+.icon{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:block;margin:0 auto 1rem}
+h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em}
+h1 .nu{background:var(--a);color:var(--p);border-radius:8px;padding:0 .35rem;font-size:1.1rem;vertical-align:middle;margin-inline-start:.3rem}
+.tag{opacity:.85;font-size:.95rem;margin-top:.2rem}
+.uni{opacity:.7;font-size:.8rem;margin-top:.6rem}
+main{max-width:560px;margin:-2.4rem auto 0;padding:0 1rem 3rem;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--b);border-radius:18px;padding:1.2rem;box-shadow:0 6px 24px rgba(43,37,109,.08);margin-bottom:1rem}
+.card h2{font-size:1.05rem;display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
+.badge{font-size:.7rem;background:rgba(201,154,44,.15);color:#8a6510;border-radius:99px;padding:.1rem .55rem;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.95rem 1rem;border-radius:14px;font:inherit;font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer}
+.btn-p{background:var(--p);color:#fff}.btn-p:active{transform:scale(.98)}
+.btn-a{background:var(--a);color:var(--p)}
+.btn-o{background:transparent;border:1.5px solid var(--b);color:var(--t);font-weight:600}
+.btn+.btn{margin-top:.6rem}
+.note{font-size:.8rem;color:var(--d);margin-top:.7rem}
+ol.steps{list-style:none;padding:0;display:grid;gap:.6rem}
+ol.steps li{display:flex;gap:.8rem;align-items:center;background:var(--bg);border-radius:12px;padding:.75rem .85rem}
+ol.steps .n{flex-shrink:0;width:2rem;height:2rem;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ol.steps b{display:block;font-size:.92rem}ol.steps small{color:var(--d);font-size:.78rem}
+.share{display:inline-block;width:1.05em;height:1.2em;vertical-align:-.2em}
+.warn{background:rgba(201,154,44,.12);border:1px solid var(--a);border-radius:12px;padding:.7rem .85rem;font-size:.86rem;margin-bottom:.8rem}
+.link{display:flex;gap:.5rem;margin:.6rem 0}
+.link code{flex:1;direction:ltr;text-align:left;font-size:.75rem;background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:.55rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link button{flex-shrink:0;width:auto;padding:.5rem .9rem;font-size:.85rem}
+.qr{display:flex;justify-content:center;padding:.8rem;background:#fff;border:1px solid var(--b);border-radius:14px;width:max-content;margin:.4rem auto .6rem}
+.tabs{display:flex;gap:.4rem;background:#fff;border:1px solid var(--b);border-radius:14px;padding:.3rem;margin-bottom:1rem}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-weight:600;padding:.6rem;border-radius:10px;cursor:pointer;color:var(--d)}
+.tabs button.on{background:var(--p);color:#fff}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.82rem}
+.feat div{background:var(--bg);border-radius:10px;padding:.55rem .65rem}
+.done{text-align:center;padding:1.2rem}
+.done b{font-size:1.1rem}
+footer{text-align:center;color:var(--d);font-size:.75rem;margin-top:1.4rem}
+footer a{color:var(--p)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="icon" src="icons/icon-512.png" alt="أثر NU">
+  <h1>أثر<span class="nu">NU</span></h1>
+  <div class="tag">لكل ساعة أثر — نظام الحضور الذكي</div>
+  <div class="uni">الجامعة الوطنية للعلوم والتكنولوجيا · كلية الدراسات التأسيسية</div>
+</header>
+
+<main>
+  <div class="card done" id="already" hidden>
+    <div style="font-size:2.4rem">✅</div>
+    <b>التطبيق مثبّت على جهازك</b>
+    <p class="note">افتحه من أيقونة «أثر NU» على الشاشة الرئيسية.</p>
+    <a class="btn btn-p" href="./" style="margin-top:.8rem">فتح أثر</a>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-t="android">🤖 أندرويد</button>
+    <button data-t="ios">📱 آيفون / آيباد</button>
+    <button data-t="pc">💻 كمبيوتر</button>
+  </div>
+
+  <!-- أندرويد -->
+  <section data-p="android" hidden>
+    <div class="card">
+      <h2>تطبيق أندرويد <span class="badge">APK</span></h2>
+      <a class="btn btn-p" id="apkBtn" href="https://github.com/khmbader17-gif/nu-attendance/releases/latest/download/athar-nu.apk">⬇️ تحميل التطبيق (APK)</a>
+      <ol class="steps" style="margin-top:1rem">
+        <li><span class="n">1</span><div><b>اضغط «تحميل التطبيق»</b><small>إن ظهر تنبيه «قد يكون الملف ضاراً» اختر «تنزيل على أي حال» — الملف من مستودع أثر نفسه على GitHub.</small></div></li>
+        <li><span class="n">2</span><div><b>افتح الملف athar-nu.apk</b><small>من الإشعارات أو من مجلد «التنزيلات».</small></div></li>
+        <li><span class="n">3</span><div><b>اسمح بالتثبيت من هذا المصدر</b><small>الإعدادات ← «السماح من هذا المصدر»، ثم ارجع واضغط «تثبيت».</small></div></li>
+      </ol>
+      <p class="note">يحتاج أندرويد 7 أو أحدث. يتحدّث محتوى التطبيق تلقائياً مع كل تحديث للنظام، دون إعادة التحميل.</p>
+    </div>
+    <div class="card">
+      <h2>أو التثبيت السريع من Chrome</h2>
+      <button class="btn btn-o" id="pwaBtnA" hidden>⚡ تثبيت مباشر من المتصفح</button>
+      <p class="note" id="pwaHintA">افتح هذه الصفحة في Chrome، ثم القائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لا يحتاج ملفات ولا أذونات.</p>
+    </div>
+  </section>
+
+  <!-- آيفون -->
+  <section data-p="ios" hidden>
+    <div class="card">
+      <h2>التثبيت على الآيفون <span class="badge">من الرابط مباشرة</span></h2>
+      <div class="warn" id="notSafari" hidden>أنت تفتح الصفحة من متصفح آخر أو من داخل تطبيق (واتساب/إنستغرام). <b>انسخ الرابط وافتحه في Safari</b> ليظهر خيار التثبيت.
+        <div class="link"><code id="pageUrl"></code><button class="btn btn-a" onclick="copyUrl()">نسخ</button></div></div>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>اضغط زر المشاركة
+          <svg class="share" viewBox="0 0 24 28" fill="none" stroke="#2B256D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V2M7 7l5-5 5 5"/><path d="M8 11H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2h-3"/></svg></b>
+          <small>أسفل الشاشة في Safari (أو أعلاها في الآيباد).</small></div></li>
+        <li><span class="n">2</span><div><b>اختر «إضافة إلى الشاشة الرئيسية» ➕</b><small>مرّر قائمة المشاركة للأسفل إن لم يظهر الخيار.</small></div></li>
+        <li><span class="n">3</span><div><b>اضغط «إضافة»</b><small>تظهر أيقونة «أثر NU» ويفتح كتطبيق بشاشة كاملة.</small></div></li>
+      </ol>
+      <p class="note">يعمل على أي آيفون أو آيباد بنظام iOS حديث. الكاميرا والموقع وFace ID تعمل داخل التطبيق بعد السماح لها أول مرة.</p>
+    </div>
+  </section>
+
+  <!-- كمبيوتر -->
+  <section data-p="pc" hidden>
+    <div class="card" style="text-align:center">
+      <h2 style="justify-content:center">امسح الرمز بكاميرا هاتفك</h2>
+      <div class="qr" id="qr"></div>
+      <p class="note" style="margin-top:0">يفتح هذه الصفحة على الهاتف ويختار الطريقة المناسبة تلقائياً.</p>
+      <div class="link"><code id="pageUrl2"></code><button class="btn btn-a" onclick="copyUrl()">نسخ</button></div>
+      <button class="btn btn-p" id="pwaBtnPc" hidden>💻 تثبيت على هذا الكمبيوتر</button>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>ما الذي تحصل عليه؟</h2>
+    <div class="feat">
+      <div>📷 تسجيل الحضور برمز QR</div><div>🔔 إشعارات وإنذارات فورية</div>
+      <div>📅 جدولك ومحاضرتك القادمة</div><div>💬 مراسلة الأستاذ والإدارة</div>
+      <div>🤖 مساعد Claude الذكي</div><div>📶 يفتح دون إنترنت</div>
+    </div>
+    <a class="btn btn-o" href="./" style="margin-top:1rem">فتح النظام في المتصفح بدلاً من ذلك</a>
+  </div>
+
+  <footer>أثر NU · <a href="./">الصفحة الرئيسية</a></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(ua);
+const inApp = /CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV|Line|Snapchat|WhatsApp|Twitter/i.test(ua);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pageUrl = location.href.split('#')[0].split('?')[0];
+let deferred = null;
+
+document.getElementById('pageUrl').textContent = pageUrl;
+document.getElementById('pageUrl2').textContent = pageUrl;
+
+function show(t){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('section[data-p]').forEach(s => s.hidden = s.dataset.p !== t);
+  if (t === 'pc') drawQr();
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.t));
+show(isIOS ? 'ios' : isAndroid ? 'android' : 'pc');
+if (isIOS && inApp) document.getElementById('notSafari').hidden = false;
+if (standalone) document.getElementById('already').hidden = false;
+
+function copyUrl(){
+  (navigator.clipboard ? navigator.clipboard.writeText(pageUrl) : Promise.reject())
+    .then(() => alertShort('نُسخ الرابط ✓')).catch(() => prompt('انسخ الرابط:', pageUrl));
+}
+function alertShort(m){ const d = document.createElement('div'); d.textContent = m;
+  d.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2B256D;color:#fff;padding:.6rem 1.1rem;border-radius:99px;font-size:.9rem;z-index:9';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function drawQr(){
+  const el = document.getElementById('qr'); if (el.childElementCount) return;
+  const go = () => new QRCode(el, { text: pageUrl, width: 180, height: 180, colorDark: '#2B256D', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  window.QRCode ? go() : addEventListener('load', () => window.QRCode && go());
+}
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferred = e;
+  ['pwaBtnA', 'pwaBtnPc'].forEach(id => document.getElementById(id).hidden = false);
+  document.getElementById('pwaHintA').hidden = true;
+});
+async function pwaInstall(){ if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null;
+  if (r.outcome === 'accepted') document.getElementById('already').hidden = false; }
+document.getElementById('pwaBtnA').onclick = pwaInstall;
+document.getElementById('pwaBtnPc').onclick = pwaInstall;
+addEventListener('appinstalled', () => { document.getElementById('already').hidden = false; });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

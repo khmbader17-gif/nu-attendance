@@ -1,0 +1,94 @@
+name: بناء تطبيق أندرويد (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/android-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: تثبيت Capacitor ومزامنة المشروع
+        working-directory: app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap sync android
+
+      # مفتاح التوقيع: من أسرار المستودع إن وُجدت، وإلا مفتاح خاص يُنشأ مرة واحدة ويُحفظ في ذاكرة GitHub Actions الخاصة بالمستودع
+      - name: استرجاع مفتاح التوقيع المحفوظ
+        uses: actions/cache@v4
+        with:
+          path: ~/.athar-signing
+          key: athar-signing-key-v1
+
+      - name: تجهيز مفتاح التوقيع
+        env:
+          KEYSTORE_B64: ${{ secrets.ATHAR_KEYSTORE_BASE64 }}
+          SECRET_STORE_PW: ${{ secrets.ATHAR_KEYSTORE_PASSWORD }}
+          SECRET_KEY_PW: ${{ secrets.ATHAR_KEY_PASSWORD }}
+          SECRET_ALIAS: ${{ secrets.ATHAR_KEY_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "ATHAR_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "::add-mask::$SECRET_STORE_PW"
+            echo "ATHAR_KEYSTORE_PASSWORD=$SECRET_STORE_PW" >> "$GITHUB_ENV"
+            echo "ATHAR_KEY_PASSWORD=${SECRET_KEY_PW:-$SECRET_STORE_PW}" >> "$GITHUB_ENV"
+            echo "ATHAR_KEY_ALIAS=${SECRET_ALIAS:-athar}" >> "$GITHUB_ENV"
+          else
+            D=~/.athar-signing; mkdir -p $D
+            if [ ! -f $D/release.jks ]; then
+              openssl rand -hex 24 > $D/pw
+              keytool -genkeypair -keystore $D/release.jks -alias athar -keyalg RSA -keysize 2048 -validity 10000 \
+                -storepass "$(cat $D/pw)" -keypass "$(cat $D/pw)" \
+                -dname "CN=Athar NU, OU=School of Foundation Studies, L=Muscat, C=OM"
+              echo "أُنشئ مفتاح توقيع جديد"
+            fi
+            PW=$(cat $D/pw); echo "::add-mask::$PW"
+            echo "ATHAR_KEYSTORE=$D/release.jks" >> "$GITHUB_ENV"
+            echo "ATHAR_KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "ATHAR_KEY_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "ATHAR_KEY_ALIAS=athar" >> "$GITHUB_ENV"
+          fi
+
+      - name: بناء ملف APK الموقّع
+        working-directory: app/android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/athar-nu.apk"
+          ls -la "$GITHUB_WORKSPACE/athar-nu.apk"
+          keytool -printcert -jarfile "$GITHUB_WORKSPACE/athar-nu.apk" | grep -m1 SHA256 || true
+
+      - name: نشر الإصدار (رابط ثابت للتحميل)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-v7.1.${{ github.run_number }}"
+          gh release create "$TAG" athar-nu.apk \
+            --title "أثر NU لأندرويد — 7.1.${{ github.run_number }}" \
+            --notes "ثبّت التطبيق من صفحة التحميل: https://khmbader17-gif.github.io/nu-attendance/install.html" \
+            --latest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: athar-nu-apk
+          path: athar-nu.apk
