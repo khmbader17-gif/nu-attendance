@@ -1125,7 +1125,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.2</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.3</span></footer>
   </div>
 </div>
 
@@ -10419,7 +10419,7 @@ function maintApply(){
   maintBanner(st.soon && Session.user ? st : null);
   if(st.soon && Session.user && !MAINT.warned && st.startsAt - Date.now() < 10*60000){ MAINT.warned = true; try{ toast('🛠️ تبدأ الصيانة خلال دقائق — احفظ عملك','warn'); }catch(e){} }
 }
-async function maintCheck(){ await maintFetch(); try{ maintApply(); }catch(e){} }
+async function maintCheck(){ await maintFetch(); try{ maintApply(); }catch(e){} updCheck(); }
 function maintStart(){
   maintCheck();
   clearInterval(MAINT.timer);
@@ -10485,6 +10485,27 @@ function maintPreview(){
 }
 function maintCopy(){ const t = maintJson(maintForm()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نُسخ — الصقه في ملف maintenance.json','success')).catch(()=>prompt('انسخ:', t)); DB.audit('maintenance', 'تجهيز ملف الصيانة'); }
 function maintCloud(){ const f = maintForm(); DB.data.settings.maintenance = (f.active||f.scheduled) ? f : null; DB.save(); DB.audit('maintenance', f.active?'تفعيل فوري (سحابي)':f.scheduled?'جدولة (سحابي)':'إيقاف (سحابي)'); toast('طُبّق عبر المزامنة السحابية','success'); maintApply(); renderPage(); }
+
+/* ---------- التحديث التلقائي: كل جهاز يتحقق من رقم الإصدار المنشور ويحدّث نفسه ---------- */
+const APP_BUILD = '8.3';
+const UPD = {busy:false};
+async function updCheck(){
+  if(UPD.busy || !/^https?:/.test(location.protocol)) return;
+  try{
+    const r = await fetch('version.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) return;
+    const v = String((await r.json()).version||'');
+    if(v && v!==APP_BUILD){
+      let tried = ''; try{ tried = sessionStorage.getItem('nu_upd_try')||''; }catch(e){}
+      if(tried===v) return;                     // جرّبنا مرة لهذا الإصدار — لا ندخل في حلقة
+      try{ sessionStorage.setItem('nu_upd_try', v); }catch(e){}
+      UPD.busy = true;
+      try{ toast('⬇️ يتوفر تحديث جديد لأثر ('+v+') — جارٍ التحديث…','info'); }catch(e){}
+      try{ const reg = await navigator.serviceWorker?.getRegistration(); await reg?.update(); }catch(e){}
+      try{ if(DB.data) await Storage.set(DB.data, {quiet:true}); }catch(e){}
+      setTimeout(()=>location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash), 1200);
+    }
+  }catch(e){}
+}
 
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
@@ -10774,9 +10795,12 @@ function pwaDrawQr(text){
   const p = pwaPlatform();
   if(p.native || p.standalone) document.documentElement.classList.add('is-app');
   if('serviceWorker' in navigator && location.protocol==='https:' && !/claude|claudeusercontent/.test(location.hostname)){
-    navigator.serviceWorker.register('sw.js').then(reg=>{
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if(reloaded) return; reloaded = true; location.reload(); });
+    navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg=>{
+      setInterval(()=>reg.update().catch(()=>{}), 60000);
       reg.addEventListener('updatefound', ()=>{ const w = reg.installing; w && w.addEventListener('statechange', ()=>{
-        if(w.state==='installed' && navigator.serviceWorker.controller){ try{ toast('يتوفر تحديث لأثر — يُطبَّق عند إعادة الفتح','info'); }catch(e){} } }); });
+        if(w.state==='installed' && navigator.serviceWorker.controller){ try{ toast('⬇️ جارٍ تطبيق تحديث أثر…','info'); }catch(e){} } }); });
     }).catch(()=>{});
   }
   document.addEventListener('DOMContentLoaded', pwaRefreshButtons);
