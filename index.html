@@ -706,6 +706,36 @@ html.qrg-hidden .qrg-wrap>:not(.qrg-cover){filter:blur(18px)}
 @media print{.qrg-wrap,#qrDisplayCard,.v7-idcard{visibility:hidden!important}}
 html.qrg-hidden #qrCodeTxt,html.qrg-hidden #v7Code{filter:blur(7px)}
 
+/* ===== وضع الصيانة ===== */
+html.maint-on body{overflow:hidden}
+#maintOverlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:1.2rem;background:radial-gradient(120% 90% at 80% 0%,#3A3487,#1E1A52);color:#fff;overflow:auto}
+.mt-card{max-width:520px;width:100%;text-align:center;position:relative}
+.mt-crest{width:64px;height:64px;margin:0 auto}.mt-crest>*,.mt-crest img{width:64px!important;height:64px!important;display:block}
+.mt-gear{font-size:3.4rem;margin:.6rem 0 .2rem;display:inline-block;animation:mtSpin 6s linear infinite}
+@keyframes mtSpin{to{transform:rotate(360deg)}}
+.mt-card h1{font-size:1.7rem;margin:.2rem 0 .6rem;color:inherit}
+.mt-card p{opacity:.88;line-height:1.8;font-size:1rem}
+.mt-eta{margin:1.1rem auto;padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);max-width:360px}
+.mt-eta small{display:block;opacity:.75;font-size:.78rem}.mt-eta b{display:block;font-size:1.05rem;color:#E9C46A}.mt-eta span{font-size:.82rem;opacity:.85}
+.mt-live{font-size:.82rem;opacity:.8;display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.8rem}
+.mt-live i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:mtPulse 1.6s infinite}
+@keyframes mtPulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.mt-link{margin-top:1.6rem;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:.45rem 1.1rem;font:inherit;font-size:.82rem;cursor:pointer;opacity:.8}
+.mt-link:hover{opacity:1}
+.mt-foot{display:block;margin-top:1.4rem;opacity:.55;font-size:.75rem}
+.mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:9000;background:#C99A2C;color:#2B256D;text-align:center;font-size:.84rem;font-weight:600;padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom))}
+.mt-banner.staff{background:#C62828;color:#fff}.mt-banner a{text-decoration:underline;cursor:pointer;margin-inline-start:.5rem}
+.mt-status{padding:1rem 1.2rem;border-radius:14px;border:1px solid var(--border);background:var(--card)}
+.mt-status b{display:block;font-size:1.05rem}.mt-status small{color:var(--text-dim)}
+.mt-status.on{border-color:var(--c-absent);background:rgba(198,40,40,.06)}.mt-status.soon{border-color:var(--c-accent);background:rgba(201,154,44,.08)}.mt-status.off{border-color:var(--c-present)}
+.mt-steps{font-size:.84rem;padding-inline-start:1.2rem;margin:.6rem 0}
+.mt-or{text-align:center;color:var(--text-dim);font-size:.78rem;margin:.7rem 0 .5rem}
+.btn-block+.btn-block{margin-top:.45rem}
+.mt-pre{direction:ltr;text-align:left;font-size:.72rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.6rem;overflow:auto;max-height:240px}
+.mt-preview{background:radial-gradient(120% 90% at 80% 0%,#3A3487,#1E1A52);color:#fff;border-radius:16px;padding:1.6rem 1rem}
+.mt-card.mini h1{font-size:1.3rem}.mt-card.mini .mt-gear{font-size:2.4rem}
+.mt-allow label{display:inline-flex!important;align-items:center;gap:.35rem;margin:0 0 0 1rem;font-weight:500}
+
 /* Storage indicator */
 .storage-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:.5rem}
 .storage-fill{height:100%;background:var(--c-present);transition:width .3s}
@@ -1095,7 +1125,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.1</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.2</span></footer>
   </div>
 </div>
 
@@ -2171,6 +2201,7 @@ const Session = {
     if(this.role==='guardian') return false;
     if(page==='command') return this.role==='admin' || (this.role==='supervisor' && this.has('audit.view'));
     if(page==='rollcall') return this.role==='professor' || this.role==='admin' || (this.role==='supervisor' && this.has('attendance.edit'));
+    if(page==='maintenance') return this.role==='admin';
     if(page==='v8Hub' || page==='v8News') return true;
     if(this.role==='admin') return true;
     if(this.role==='supervisor'){
@@ -2408,6 +2439,7 @@ const PAGES = {
   studentPlus:{ title:()=>t('studentPlus'), icon:'✨', render: renderStudentPlus },
   v8Hub:{ title:()=>v8HubTitle(), icon:'🧰', render: renderV8Hub },
   v8News:{ title:()=>'ما الجديد', icon:'🆕', render: renderV8News },
+  maintenance:{ title:()=>'وضع الصيانة', icon:'🛠️', render: renderMaintenance },
   rollcall:{ title:()=>t('rollcall'), icon:'👆', render: renderRollcall },
   command:{ title:()=>t('command'), icon:'🛰️', render: renderCommand },
   guardianPortal:{ title:()=>t('guardianPortal'), icon:'👪', render: renderGuardianPortal },
@@ -2444,7 +2476,7 @@ function renderSidebar(){
     {sec:'اللوائح والمتابعة', links:['warnings','intervention','integrity','insights']},
     {sec:'التقارير والعامة', links:['reports','calendar','campusMap','leaderboard']},
     {sec:'البيانات الأكاديمية', links:['students','courses','professors']},
-    {sec:'النظام', links:['permissions','settings','audit']},
+    {sec:'النظام', links:['maintenance','permissions','settings','audit']},
   ];
   else if(role==='professor') groups = [
     {sec:'الرئيسية', links:['dashboard','messages']},
@@ -6423,7 +6455,7 @@ const AUDIT_LABELS = {login:'دخول', logout:'خروج', 'attendance.save':'ح
   'case.open':'فتح حالة متابعة', 'case.update':'تحديث حالة', 'flag.review':'مراجعة تنبيه نزاهة', 'cert.issue':'إصدار شهادة',
   'settings.save':'حفظ الإعدادات', 'device.reset':'فك ربط جهاز', 'attendance.edit':'تعديل رصد', 'letters.issue':'إصدار خطابات',
   'letter.ack':'إقرار بالاطلاع', 'excuse.submit':'تقديم عذر', 'appeal.submit':'تقديم تظلّم', 'appeal.decide':'قرار تظلّم', 'report.print':'طباعة وثيقة',
-  'password.change':'تغيير كلمة المرور', 'student.add':'إضافة طالب', 'cloud.enable':'تفعيل السحابة', 'backup.export':'تصدير نسخة', 'system.seed':'تهيئة النظام', 'whatsapp.send':'إرسال واتساب', 'spot.start':'بدء تحقق عشوائي', 'spot.resolve':'نتيجة تحقق عشوائي', 'nudges.send':'إرسال تذكيرات', 'group.refer':'إحالة مجموعة', 'passkey.add':'تفعيل بصمة', 'passkey.remove':'إزالة بصمة', 'passkey.reset':'حذف بصمات طالب', 'login.passkey.fail':'فشل دخول بالبصمة', 'policy.device':'سياسة الهاتف', 'perm.grant':'منح صلاحية', 'perm.revoke':'سحب صلاحية', 'staff.add':'إضافة مشرف', 'staff.enable':'تفعيل مشرف', 'staff.disable':'إيقاف مشرف', 'policy.assistant':'سياسة مساعد الحضور', 'whatsapp.link':'ربط واتساب', 'policy.access':'أوقات الدخول', 'catchup.send':'ملخص «ما فاتكم»', 'ledger.seal':'ختم سجل الحضور', 'emergency.start':'بدء الطوارئ', 'emergency.end':'إنهاء الطوارئ', 'schedule.publish':'نشر تعديل الجدول', 'academic.course.add':'إضافة مقرر', 'academic.course.edit':'تعديل مقرر', 'academic.section.add':'إضافة شعبة', 'academic.section.delete':'حذف شعبة', 'academic.section.prof':'تغيير أستاذ شعبة', 'academic.prof.add':'إضافة أستاذ', 'academic.prof.edit':'تعديل أستاذ', 'academic.enroll':'تسجيل طالب', 'academic.enroll.bulk':'تسجيل جماعي', 'academic.drop':'سحب طالب', 'academic.room.add':'إضافة قاعة', 'academic.dept.add':'إضافة قسم', 'academic.import':'استيراد بيانات', 'access.lock':'إغلاق النظام', 'access.unlock':'فتح النظام', 'whatsapp.unlink':'فك ربط واتساب', 'whatsapp.test':'رسالة واتساب تجريبية', 'policy.messaging':'سياسة المراسلة', 'messages.broadcast':'إعلان لشعبة', 'messages.remind':'تذكير بإعلان', 'messages.report':'بلاغ عن رسالة', 'messages.report.resolve':'إنهاء بلاغ', 'messages.close':'إغلاق محادثة', 'messages.reopen':'إعادة فتح محادثة', 'attendance.correct':'تصحيح حضور'};
+  'password.change':'تغيير كلمة المرور', 'student.add':'إضافة طالب', 'cloud.enable':'تفعيل السحابة', 'backup.export':'تصدير نسخة', 'system.seed':'تهيئة النظام', 'whatsapp.send':'إرسال واتساب', 'spot.start':'بدء تحقق عشوائي', 'spot.resolve':'نتيجة تحقق عشوائي', 'nudges.send':'إرسال تذكيرات', 'group.refer':'إحالة مجموعة', 'passkey.add':'تفعيل بصمة', 'passkey.remove':'إزالة بصمة', 'passkey.reset':'حذف بصمات طالب', 'login.passkey.fail':'فشل دخول بالبصمة', 'policy.device':'سياسة الهاتف', 'perm.grant':'منح صلاحية', 'perm.revoke':'سحب صلاحية', 'staff.add':'إضافة مشرف', 'staff.enable':'تفعيل مشرف', 'staff.disable':'إيقاف مشرف', 'policy.assistant':'سياسة مساعد الحضور', 'whatsapp.link':'ربط واتساب', 'policy.access':'أوقات الدخول', 'maintenance':'وضع الصيانة', 'catchup.send':'ملخص «ما فاتكم»', 'ledger.seal':'ختم سجل الحضور', 'emergency.start':'بدء الطوارئ', 'emergency.end':'إنهاء الطوارئ', 'schedule.publish':'نشر تعديل الجدول', 'academic.course.add':'إضافة مقرر', 'academic.course.edit':'تعديل مقرر', 'academic.section.add':'إضافة شعبة', 'academic.section.delete':'حذف شعبة', 'academic.section.prof':'تغيير أستاذ شعبة', 'academic.prof.add':'إضافة أستاذ', 'academic.prof.edit':'تعديل أستاذ', 'academic.enroll':'تسجيل طالب', 'academic.enroll.bulk':'تسجيل جماعي', 'academic.drop':'سحب طالب', 'academic.room.add':'إضافة قاعة', 'academic.dept.add':'إضافة قسم', 'academic.import':'استيراد بيانات', 'access.lock':'إغلاق النظام', 'access.unlock':'فتح النظام', 'whatsapp.unlink':'فك ربط واتساب', 'whatsapp.test':'رسالة واتساب تجريبية', 'policy.messaging':'سياسة المراسلة', 'messages.broadcast':'إعلان لشعبة', 'messages.remind':'تذكير بإعلان', 'messages.report':'بلاغ عن رسالة', 'messages.report.resolve':'إنهاء بلاغ', 'messages.close':'إغلاق محادثة', 'messages.reopen':'إعادة فتح محادثة', 'attendance.correct':'تصحيح حضور'};
 function renderAudit(){
   document.getElementById('mainContent').innerHTML = `
     <div class="page-head"><div><h1>سجل التدقيق</h1>
@@ -10214,6 +10246,7 @@ function v8Boot(){
   setTimeout(v8WhatsNew, 1200);
 }
 addEventListener('keydown', v8KeyHandler);
+setTimeout(maintStart, 0);
 addEventListener('online', v8ConnBanner); addEventListener('offline', v8ConnBanner);
 setInterval(()=>{ try{ v8ClockTick(); v8NightApply(); v8AnnWatch(); }catch(e){} }, 30000);
 
@@ -10303,6 +10336,156 @@ function qrgMigrate(){
   s.qrGuardRev = 1; DB.save();
 }
 
+
+/* ============================================================
+   🛠️ وضع الصيانة (الإصدار 8.2)
+   مصدر الحالة: ملف maintenance.json على الموقع نفسه (يصل لكل الأجهزة والتطبيقات فوراً)
+   + إعداد سحابي اختياري settings.maintenance عند تفعيل المزامنة
+   أثناء الصيانة: يُغلق النظام لكل المستخدمين ويظهر إشعار «قيد الصيانة»، ويُسمح فقط للعمادة/المطورين بالدخول
+   ============================================================ */
+const MAINT = {file:null, fetchedAt:0, timer:null, shown:false, warned:false, repo:'khmbader17-gif/nu-attendance'};
+function maintBypass(){ try{ return sessionStorage.getItem('nu_maint_bypass')==='1'; }catch(e){ return false; } }
+function maintSetBypass(on){ try{ on ? sessionStorage.setItem('nu_maint_bypass','1') : sessionStorage.removeItem('nu_maint_bypass'); }catch(e){} }
+async function maintFetch(){
+  if(!/^https?:/.test(location.protocol)) return MAINT.file;
+  try{
+    const r = await fetch('maintenance.json?t='+Date.now(), {cache:'no-store'});
+    if(r.ok){ MAINT.file = await r.json(); MAINT.fetchedAt = Date.now(); }
+  }catch(e){}
+  return MAINT.file;
+}
+/* الحالة الفعّالة: الملف أو الإعداد السحابي، مع دعم الجدولة */
+function maintState(){
+  const now = Date.now(), srcs = [MAINT.file, DB.data?.settings?.maintenance].filter(Boolean);
+  let best = null;
+  for(const m of srcs){
+    const st = m.startsAt ? Date.parse(m.startsAt) : null, en = m.endsAt ? Date.parse(m.endsAt) : null;
+    const on = m.active===true || (m.scheduled===true && st!=null && now>=st && (en==null || now<en));
+    const soon = !on && m.scheduled===true && st!=null && st>now && st-now < 24*3600000;
+    if(on) return {on:true, m, endsAt:en};
+    if(soon && !best) best = {on:false, soon:true, m, startsAt:st, endsAt:en};
+  }
+  return best || {on:false};
+}
+function maintAllowed(m){
+  const allow = (m && Array.isArray(m.allow) && m.allow.length) ? m.allow : ['admin'];
+  return !!(Session.user && allow.includes(Session.role));
+}
+function maintFmt(ts){ return new Date(ts).toLocaleString('ar-OM-u-nu-latn', {timeZone:'Asia/Muscat', weekday:'long', hour:'2-digit', minute:'2-digit', day:'numeric', month:'long'}); }
+function maintOverlay(st){
+  let o = document.getElementById('maintOverlay');
+  if(!o){ o = document.createElement('div'); o.id = 'maintOverlay'; o.setAttribute('role','alertdialog'); o.setAttribute('aria-live','assertive'); document.body.appendChild(o); }
+  const m = st.m || {}, left = st.endsAt ? Math.max(0, Math.round((st.endsAt - Date.now())/60000)) : null;
+  o.innerHTML = `<div class="mt-card">
+    <div class="mt-crest">${typeof CREST_REV!=='undefined'?CREST_REV:''}</div>
+    <div class="mt-gear">🛠️</div>
+    <h1>${esc(m.title || 'النظام قيد الصيانة')}</h1>
+    <p>${esc(m.message || 'نعمل على تحديث «أثر» وتحسينه. سيعود النظام للعمل قريباً — شكراً لصبركم.')}</p>
+    ${st.endsAt ? `<div class="mt-eta"><small>العودة المتوقعة</small><b>${maintFmt(st.endsAt)}</b>${left!=null?`<span>${left>0?`بعد نحو ${left>=60?Math.round(left/6)/10+' ساعة':left+' دقيقة'}`:'خلال لحظات'}</span>`:''}</div>` : ''}
+    <div class="mt-live"><i></i> تُفتح الصفحة تلقائياً فور انتهاء الصيانة</div>
+    ${Session.user && !maintAllowed(m) ? `<button class="mt-link" onclick="Session.logout();maintSetBypass(false);location.reload()">تسجيل الخروج</button>`
+      : `<button class="mt-link" onclick="maintStaffLogin()">دخول العمادة والمطورين</button>`}
+    <small class="mt-foot">أثر NU · ${esc(DB.data?.settings?.deanship||'كلية الدراسات التأسيسية')}</small></div>`;
+  document.documentElement.classList.add('maint-on');
+  MAINT.shown = true;
+}
+function maintStaffLogin(){
+  maintSetBypass(true);
+  document.getElementById('maintOverlay')?.remove(); document.documentElement.classList.remove('maint-on'); MAINT.shown = false;
+  try{ toast('النظام في وضع الصيانة — الدخول متاح للعمادة فقط','warn'); }catch(e){}
+  const b = document.querySelector('#roleToggle button[data-role="admin"]'); b && b.click();
+}
+function maintBanner(st){
+  let b = document.getElementById('maintBanner');
+  if(!st){ b && b.remove(); return; }
+  if(!b){ b = document.createElement('div'); b.id = 'maintBanner'; document.body.appendChild(b); }
+  b.className = st.on ? 'mt-banner staff' : 'mt-banner';
+  b.innerHTML = st.on ? `🛠️ وضع الصيانة مفعّل — المستخدمون لا يرون النظام الآن. <a onclick="nav('maintenance')">إدارة الصيانة</a>`
+    : `🛠️ صيانة مجدولة ${maintFmt(st.startsAt)}${st.endsAt?` حتى ${new Date(st.endsAt).toLocaleTimeString('ar-OM-u-nu-latn',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'})}`:''} — احفظ عملك قبلها. <a onclick="this.parentElement.remove()">✕</a>`;
+}
+function maintApply(){
+  const st = maintState();
+  if(st.on){
+    const staffIn = maintAllowed(st.m);
+    if(staffIn || (!Session.user && maintBypass())){
+      document.getElementById('maintOverlay')?.remove(); document.documentElement.classList.remove('maint-on'); MAINT.shown = false;
+      maintBanner(staffIn ? st : null); return;
+    }
+    if(Session.user && maintBypass()) maintSetBypass(false);
+    maintBanner(null); maintOverlay(st); return;
+  }
+  if(MAINT.shown){ document.getElementById('maintOverlay')?.remove(); document.documentElement.classList.remove('maint-on'); MAINT.shown = false; maintSetBypass(false);
+    try{ toast('✅ انتهت الصيانة — مرحباً بعودتك','success'); }catch(e){} setTimeout(()=>location.reload(), 900); return; }
+  maintBanner(st.soon && Session.user ? st : null);
+  if(st.soon && Session.user && !MAINT.warned && st.startsAt - Date.now() < 10*60000){ MAINT.warned = true; try{ toast('🛠️ تبدأ الصيانة خلال دقائق — احفظ عملك','warn'); }catch(e){} }
+}
+async function maintCheck(){ await maintFetch(); try{ maintApply(); }catch(e){} }
+function maintStart(){
+  maintCheck();
+  clearInterval(MAINT.timer);
+  MAINT.timer = setInterval(()=>{ maintCheck(); }, 30000);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) maintCheck(); });
+  addEventListener('online', maintCheck);
+}
+
+/* ---------- صفحة إدارة الصيانة (للعمادة) ---------- */
+function maintJson(f){ return JSON.stringify(f, null, 2); }
+function maintForm(){
+  const v = id=>document.getElementById(id)?.value || '';
+  const mode = v('mtMode'), mins = Math.max(5, Math.min(1440, +v('mtMins')||60));
+  const start = mode==='later' && v('mtStart') ? new Date(v('mtStart')+':00+04:00') : new Date();
+  const f = {active: mode==='now', scheduled: mode==='later', title: v('mtTitle').trim() || 'النظام قيد الصيانة',
+    message: v('mtMsg').trim(), startsAt: mode==='off' ? null : start.toISOString(), endsAt: mode==='off' ? null : new Date(start.getTime()+mins*60000).toISOString(),
+    allow: [...document.querySelectorAll('.mtAllow:checked')].map(x=>x.value)};
+  if(mode==='off'){ f.active = false; f.scheduled = false; }
+  return f;
+}
+function renderMaintenance(){
+  const st = maintState(), f = MAINT.file || {}, cloud = typeof Cloud!=='undefined' && Cloud.enabled;
+  const nowL = new Date(Date.now()+3600000+4*3600000).toISOString().slice(0,16);
+  const ghAct = `https://github.com/${MAINT.repo}/actions/workflows/maintenance.yml`, ghEdit = `https://github.com/${MAINT.repo}/edit/main/maintenance.json`;
+  document.getElementById('mainContent').innerHTML = `
+  <div class="page-head"><div><h1>🛠️ وضع الصيانة</h1><p class="sub">أغلق النظام مؤقتاً أثناء التحديث أو الصيانة، ويظهر للمستخدمين إشعار «قيد الصيانة» حتى الانتهاء</p></div>
+    <div><button class="btn btn-outline btn-sm" onclick="maintCheck().then(renderPage)">↻ تحديث الحالة</button></div></div>
+  <div class="mt-status ${st.on?'on':st.soon?'soon':'off'}"><b>${st.on?'🔴 الصيانة مفعّلة الآن':st.soon?'🟠 صيانة مجدولة':'🟢 النظام يعمل طبيعياً'}</b>
+    <small>${st.on ? (st.endsAt?'العودة المتوقعة: '+maintFmt(st.endsAt):'دون وقت انتهاء محدد') : st.soon ? 'تبدأ '+maintFmt(st.startsAt) : 'آخر فحص للملف: '+(MAINT.fetchedAt?new Date(MAINT.fetchedAt).toLocaleTimeString('ar-OM-u-nu-latn'):'—')}</small></div>
+  <div class="grid grid-2" style="margin-top:1rem">
+    <div class="card"><h3>1) إعداد الإشعار</h3>
+      <div class="field"><label>الإجراء</label><select id="mtMode" onchange="maintPreview()"><option value="now">تفعيل الصيانة الآن</option><option value="later">جدولة صيانة</option><option value="off">إيقاف الصيانة</option></select></div>
+      <div class="field" id="mtStartF"><label>وقت البدء (بتوقيت مسقط)</label><input type="datetime-local" id="mtStart" value="${nowL}" oninput="maintPreview()"></div>
+      <div class="field"><label>المدة المتوقعة (دقيقة)</label><input type="number" id="mtMins" min="5" max="1440" value="60" oninput="maintPreview()"></div>
+      <div class="field"><label>العنوان</label><input id="mtTitle" maxlength="60" value="${esc(f.title||'النظام قيد الصيانة')}" oninput="maintPreview()"></div>
+      <div class="field"><label>الرسالة للمستخدمين</label><textarea id="mtMsg" rows="3" maxlength="300" oninput="maintPreview()">${esc(f.message||'نعمل على تحديث «أثر» بميزات جديدة. سيعود النظام للعمل قريباً — شكراً لصبركم.')}</textarea></div>
+      <div class="field"><label>يُسمح لهم بالدخول أثناء الصيانة</label><div class="filters mt-allow">
+        <label><input type="checkbox" class="mtAllow" value="admin" checked disabled> العمادة</label>
+        <label><input type="checkbox" class="mtAllow" value="supervisor" ${f.allow?.includes('supervisor')?'checked':''} onchange="maintPreview()"> المشرفون</label>
+        <label><input type="checkbox" class="mtAllow" value="professor" ${f.allow?.includes('professor')?'checked':''} onchange="maintPreview()"> الأساتذة</label></div></div>
+    </div>
+    <div class="card"><h3>2) النشر لكل الأجهزة</h3>
+      <p class="text-dim" style="font-size:.84rem">بيانات كل مستخدم محفوظة على جهازه، لذلك تُدار الصيانة من ملف <code>maintenance.json</code> على الموقع، فيصل التغيير إلى كل هاتف وحاسوب وتطبيق خلال دقيقة تقريباً.</p>
+      <a class="btn btn-primary btn-block" href="${ghAct}" target="_blank" rel="noopener">▶ الطريقة الأسهل: زر الصيانة في GitHub</a>
+      <ol class="mt-steps"><li>افتح الرابط ← اضغط <b>Run workflow</b>.</li><li>اختر الإجراء واكتب الرسالة والمدة كما في النموذج.</li><li>اضغط <b>Run workflow</b> الأخضر — يُغلق النظام خلال دقيقة تقريباً.</li></ol>
+      <div class="mt-or">أو</div>
+      <button class="btn btn-outline btn-block" onclick="maintCopy()">📋 نسخ محتوى الملف الجاهز</button>
+      <a class="btn btn-ghost btn-block" href="${ghEdit}" target="_blank" rel="noopener">✏️ فتح الملف للتعديل على GitHub ثم الصق وانشر</a>
+      ${cloud ? `<div class="mt-or">مزامنة سحابية</div><button class="btn btn-accent btn-block" onclick="maintCloud()">⚡ تطبيق فوري عبر المزامنة السحابية</button>` : ''}
+      <details style="margin-top:.8rem"><summary class="text-dim" style="font-size:.8rem">معاينة الملف</summary><pre class="mt-pre" id="mtPre"></pre></details>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>معاينة ما يراه المستخدم</h3><div class="mt-preview" id="mtPrev"></div></div>`;
+  maintPreview();
+}
+function maintPreview(){
+  const f = maintForm(), pre = document.getElementById('mtPre'), sf = document.getElementById('mtStartF');
+  if(sf) sf.style.display = document.getElementById('mtMode').value==='later' ? '' : 'none';
+  if(pre) pre.textContent = maintJson(f);
+  const p = document.getElementById('mtPrev'); if(!p) return;
+  p.innerHTML = f.active || f.scheduled ? `<div class="mt-card mini"><div class="mt-gear">🛠️</div><h1>${esc(f.title)}</h1><p>${esc(f.message)}</p>${f.endsAt?`<div class="mt-eta"><small>العودة المتوقعة</small><b>${maintFmt(Date.parse(f.endsAt))}</b></div>`:''}<div class="mt-live"><i></i> تُفتح الصفحة تلقائياً فور انتهاء الصيانة</div></div>`
+    : '<p class="text-dim">لا إشعار — النظام سيعمل طبيعياً لكل المستخدمين.</p>';
+}
+function maintCopy(){ const t = maintJson(maintForm()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نُسخ — الصقه في ملف maintenance.json','success')).catch(()=>prompt('انسخ:', t)); DB.audit('maintenance', 'تجهيز ملف الصيانة'); }
+function maintCloud(){ const f = maintForm(); DB.data.settings.maintenance = (f.active||f.scheduled) ? f : null; DB.save(); DB.audit('maintenance', f.active?'تفعيل فوري (سحابي)':f.scheduled?'جدولة (سحابي)':'إيقاف (سحابي)'); toast('طُبّق عبر المزامنة السحابية','success'); maintApply(); renderPage(); }
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -10352,6 +10535,7 @@ const NAV_ICONS = {
   academic:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12" width="4" height="3" rx=".5"/><path d="M14 13.5h3"/>',
   studentPlus:'<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
   v8Hub:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
+  maintenance:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
   v8News:'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/>',
   rollcall:'<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V14a6 6 0 0 1-6 6h-.5A5.5 5.5 0 0 1 5 14.5V12a2 2 0 0 1 4 0"/>',
   command:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
@@ -10405,6 +10589,8 @@ function bootApp(){
   updateNotifDot(); updateCloudChip();
   renderSidebar();
   renderPage();
+  try{ maintApply(); }catch(e){}
+  setTimeout(()=>{ try{ v8WhatsNew(); }catch(e){} }, 900);
 }
 function logout(){
   try{ waLock(); }catch(e){}
@@ -10496,6 +10682,7 @@ document.addEventListener('click', e=>{
     v7A11yApply();
     qrgMigrate();
     v8Boot();
+    maintApply();
     aiInit();
     fillAuthScreen();
     if(Session.restore()){ if(Session.account()) bootApp(); else { Session.user = null; Session.role = null; } }

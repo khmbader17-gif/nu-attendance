@@ -1,0 +1,9 @@
+{
+  "active": false,
+  "scheduled": false,
+  "title": "النظام قيد الصيانة",
+  "message": "",
+  "startsAt": null,
+  "endsAt": null,
+  "allow": ["admin"]
+}
