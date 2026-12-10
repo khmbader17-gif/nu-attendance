@@ -579,6 +579,121 @@ body.pitching .ai-fab{display:none}
 body[data-role="guardian"] .ai-fab{display:none}
 @media(max-width:700px){.v7-pitch{grid-template-columns:1fr;text-align:center}.v7-pitch-n{display:none}.v7-pitch-btns{justify-content:center}.v7-league>div{grid-template-columns:26px 1fr 52px 34px}.v7-league .acad-cap{display:none}}
 
+/* ===== الإصدار 8 ===== */
+.v8-new{font-size:.7rem;background:var(--c-accent);color:#2B256D;border-radius:99px;padding:.15rem .55rem;vertical-align:middle;font-weight:700}
+.v8-num{font-size:.75rem;color:var(--text-dim);font-weight:500}
+.v8-gh{margin:1.4rem 0 .6rem;font-size:1rem;color:var(--text-dim)}
+.v8-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem}
+.v8-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;text-align:start;padding:1rem;border:1px solid var(--border);border-radius:16px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.v8-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(43,37,109,.12);border-color:var(--c-primary)}
+.v8-card b{font-size:.95rem}.v8-card small{color:var(--text-dim);font-size:.78rem;line-height:1.5}
+.v8-card i{position:absolute;top:.6rem;left:.75rem;font-style:normal;font-size:.7rem;color:var(--text-dim)}
+.v8-ico{font-size:1.7rem;line-height:1}
+.v8-tool{min-height:200px}
+.v8-tool h4{margin:.6rem 0 .4rem;font-size:.92rem}
+.v8-rows{display:grid;gap:.5rem}
+.v8-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem .85rem;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.v8-row b{display:block;font-size:.9rem}.v8-row small{color:var(--text-dim);font-size:.78rem}
+.v8-big{text-align:center;font-size:1.7rem;font-weight:700;line-height:1.1;min-width:4.5rem}
+.v8-big small{display:block;font-size:.7rem;font-weight:500;color:var(--text-dim)}
+.v8-big.ok{color:var(--c-present)}.v8-big.mid{color:var(--c-late)}.v8-big.bad{color:var(--c-absent)}
+.v8-tip{font-size:.8rem;color:var(--text-dim);margin-top:.8rem}
+.v8-empty{padding:2rem 1rem;text-align:center;color:var(--text-dim)}
+.v8-bar{flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;min-width:60px}
+.v8-bar i{display:block;height:100%;background:var(--c-primary);border-radius:99px}
+.v8-bar.ok i{background:var(--c-present)}.v8-bar.mid i{background:var(--c-late)}.v8-bar.bad i{background:var(--c-absent)}
+.v8-hrow{display:flex;align-items:center;gap:.6rem;margin:.35rem 0;font-size:.85rem}
+.v8-hrow>span{min-width:7rem}.v8-hrow>b{min-width:3rem;text-align:end}
+.v8-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:.8rem}
+.v8-tile{padding:.9rem;border:1px solid var(--border);border-radius:14px;background:var(--bg);text-align:center}
+.v8-tile span{font-size:1.4rem}.v8-tile b{display:block;font-size:1.5rem}.v8-tile small{color:var(--text-dim);font-size:.75rem}
+.v8-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.v8-table th,.v8-table td{padding:.5rem;border-bottom:1px solid var(--border);text-align:start}
+.v8-table td .v8-bar{display:inline-block;width:70px;vertical-align:middle;margin-inline-end:.4rem}
+.v8-heat{display:grid;gap:3px;align-items:center;direction:rtl}
+.v8-hl{font-size:.72rem;color:var(--text-dim)}
+.v8-hc{display:block;aspect-ratio:1;border-radius:3px;background:var(--border);min-width:10px}
+.v8-hc.present{background:#2E7D32}.v8-hc.late{background:#EF9A3A}.v8-hc.excused{background:#5C9BD8}.v8-hc.absent{background:#C62828}
+.v8-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;margin-top:.7rem}
+.v8-legend span{display:flex;align-items:center;gap:.3rem}.v8-legend .v8-hc{width:12px}
+.v8-goal{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+.v8-goal>div:last-child{flex:1;min-width:220px}
+.v8-ring{--p:0;width:130px;height:130px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 79%,transparent 80% 100%),conic-gradient(var(--c-primary) calc(var(--p)*100%),var(--border) 0)}
+.v8-ring b{font-size:1.8rem}.v8-ring small{font-size:.72rem;color:var(--text-dim)}
+.v8-ring.big{width:190px;height:190px;margin:0 auto}.v8-ring.big b{font-size:2.6rem}
+.v8-leave{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;border-radius:14px;background:var(--bg);border:1px solid var(--border)}
+.v8-leave b{display:block}.v8-leave small{display:block;color:var(--text-dim);font-size:.78rem}
+.v8-checks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.5rem 0;font-size:.85rem}
+.v8-checks a{cursor:pointer;color:var(--text-dim);margin-inline-start:.2rem}
+.v8-insight{padding:.7rem .9rem;border-radius:12px;background:rgba(201,154,44,.12);border:1px solid var(--c-accent);margin-bottom:.8rem;font-size:.88rem}
+.v8-canvas{width:100%;max-width:380px;border-radius:16px;display:block;margin:.6rem auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.v8-move{font-size:.78rem;color:var(--text-dim);padding:.1rem 1rem}.v8-move.bad{color:var(--c-absent);font-weight:600}
+.v8-focus{text-align:center;padding:1rem}.v8-focus h3{margin-top:1rem}
+html.v8-dnd #toastBox{display:none}
+.v8-chal{display:flex;gap:1rem;align-items:center;margin-bottom:.8rem}.v8-chal>span{font-size:2.6rem}.v8-chal h3{margin:.1rem 0}
+.v8-reply{margin-top:.4rem;padding:.45rem .65rem;border-inline-start:3px solid var(--c-primary);background:var(--card);border-radius:6px;font-size:.83rem}
+.v8-emo{display:flex;gap:.4rem;margin-top:.4rem}.v8-emo button{font-size:1.6rem;background:none;border:1px solid var(--border);border-radius:12px;padding:.2rem .45rem;cursor:pointer}
+.v8-emo button:hover{transform:scale(1.15);border-color:var(--c-primary)}
+.v8-slots{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.v8-opt{display:block;width:100%;margin:.3rem 0;text-align:start}
+.v8-pulse{display:flex;align-items:center;gap:.5rem}.v8-pulse small{font-size:.72rem}
+.v8-pulse.ok{color:var(--c-present)}.v8-pulse.mid{color:var(--c-late)}.v8-pulse.bad{color:var(--c-absent)}
+.v8-wheel{margin:1.2rem auto;max-width:420px;min-height:90px;display:grid;place-items:center;font-size:1.5rem;font-weight:700;border:2px dashed var(--border);border-radius:18px;text-align:center;padding:1rem}
+.v8-wheel.win{border-color:var(--c-accent);background:rgba(201,154,44,.1);animation:v8pop .4s}
+@keyframes v8pop{50%{transform:scale(1.06)}}
+.v8-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem;margin:.8rem 0}
+.v8-grp{border:1px solid var(--border);border-radius:12px;padding:.7rem;background:var(--bg);display:grid;gap:.2rem;font-size:.84rem}
+.v8-board{text-align:center;background:var(--c-primary);color:#fff;border-radius:8px;padding:.35rem;margin:.6rem 0;font-size:.8rem}
+.v8-seats{display:grid;gap:.4rem}
+.v8-seat{border:1px solid var(--border);border-radius:8px;padding:.4rem;font-size:.74rem;text-align:center;background:var(--card);min-height:3rem}
+.v8-seat small{display:block;color:var(--text-dim);font-size:.65rem}.v8-seat.risk{border-color:var(--c-absent);background:rgba(198,40,40,.06)}
+.v8-inline{width:100%;margin-top:.3rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:inherit;font-size:.82rem}
+.v8-hist{display:flex;gap:.5rem;align-items:flex-end;height:150px;margin:.6rem 0 1rem}
+.v8-hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.75rem}
+.v8-hist i{display:block;width:100%;background:var(--c-late);border-radius:6px 6px 0 0;min-height:2px}
+.v8-hist small{color:var(--text-dim)}
+.v8-timer{font-size:clamp(3rem,14vw,8rem);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;padding:1rem;border-radius:20px;background:var(--bg)}
+.v8-timer.warn{color:var(--c-absent)}.v8-timer.done{color:#fff;background:var(--c-absent);font-size:clamp(2rem,8vw,4rem);animation:v8pop .5s 3}
+.v8-timer:fullscreen{display:grid;place-items:center;font-size:25vw}
+.v8-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}.v8-chips span{background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:.2rem .65rem;font-size:.8rem}
+.v8-kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.v8-kcol{background:var(--bg);border-radius:12px;padding:.6rem;min-height:120px}.v8-kcol h4{margin:0 0 .5rem}
+.v8-kcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.55rem;margin-bottom:.45rem;font-size:.83rem}
+.v8-kcard b{display:block}.v8-kcard small{display:block;color:var(--text-dim);margin:.2rem 0 .35rem}
+.v8-peak{display:grid;gap:3px;font-size:.72rem;text-align:center}
+.v8-peak i{font-style:normal;padding:.55rem 0;border-radius:4px;background:rgba(198,40,40,calc(.08 + var(--a)*.8));color:var(--text)}
+.v8-mono{width:100%;font:inherit;font-size:.9rem;line-height:1.8;padding:.8rem;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)}
+.v8-360h b{font-size:1.2rem;display:block}.v8-360h small{color:var(--text-dim)}.v8-360h{margin:.6rem 0}
+.v8-list{padding-inline-start:1.2rem;font-size:.85rem}
+.v8-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.v8-stats div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:.8rem;text-align:center}.v8-stats b{font-size:1.6rem;display:block}.v8-stats small{color:var(--text-dim)}
+.v8-news{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.5rem}
+.v8-ni{display:flex;align-items:center;gap:.6rem;padding:.6rem .7rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.v8-ni>i{font-style:normal;font-size:.7rem;color:var(--text-dim);min-width:1.4rem}.v8-ni>span{font-size:1.3rem}
+.v8-ni>div{flex:1}.v8-ni b{display:block;font-size:.86rem}.v8-ni small{color:var(--text-dim);font-size:.75rem}.v8-ni.dim{opacity:.6}
+.v8-switch{display:flex;gap:.5rem;align-items:center;font-size:.9rem}
+.v8-qrbox{display:flex;justify-content:center;padding:.8rem;background:#fff;border-radius:14px;width:max-content;margin:.4rem auto}
+.v8-clock{font-size:.75rem;color:var(--text-dim);white-space:nowrap;margin-inline:.4rem}
+@media (max-width:720px){.v8-clock{display:none}.v8-kanban{grid-template-columns:1fr}.v8-stats{grid-template-columns:repeat(2,1fr)}}
+.v8-conn{position:fixed;top:0;left:0;right:0;z-index:9999;background:#C62828;color:#fff;text-align:center;font-size:.82rem;padding:calc(env(safe-area-inset-top) + .35rem) .5rem .35rem}
+.v8-conn.ok{background:#2E7D32}
+.v8-kiosk{position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 90% at 80% 0%,#3A3487,#1E1A52);color:#fff;display:grid;place-items:center;text-align:center;cursor:pointer}
+.v8-kin{animation:v8fade .6s}.v8-kin small{font-size:2vw;opacity:.8;display:block}.v8-kin p{font-size:2.2vw;margin:.4rem 0}
+.v8-kb{display:block;font-size:13vw;line-height:1.1;color:#C99A2C}.v8-kl{font-size:3vw!important}
+.v8-kbrand{position:absolute;bottom:3vh;inset-inline-start:3vw;display:flex;align-items:center;gap:.6rem;font-size:1.6vw}.v8-kbrand img{width:3vw;height:3vw}
+@keyframes v8fade{from{opacity:0;transform:translateY(10px)}}
+kbd{background:var(--bg);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:.1rem .45rem;font-family:inherit;font-size:.8rem}
+.v8-print-area{display:none}
+@media print{
+  html.v8-printing body>*:not(.v8-print-area){display:none!important}
+  html.v8-printing .v8-print-area{display:block!important;color:#000;font-size:11pt}
+  .v8-print-area table{width:100%;border-collapse:collapse;margin-top:.6rem}
+  .v8-print-area th,.v8-print-area td{border:1px solid #999;padding:4px 6px;text-align:start}
+  .v8-print-head{display:flex;align-items:center;gap:10px;border-bottom:2px solid #2B256D;padding-bottom:8px;margin-bottom:10px}
+  .v8-print-head img{width:48px;height:48px}.v8-print-head div{flex:1}.v8-print-head small{display:block}
+  .v8-print-area .v8-seats{display:grid;gap:4px}.v8-print-area .v8-seat{border:1px solid #999;padding:4px;font-size:9pt;text-align:center}
+}
+
 /* Storage indicator */
 .storage-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:.5rem}
 .storage-fill{height:100%;background:var(--c-present);transition:width .3s}
@@ -951,6 +1066,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
         </button>
         <button class="lang-btn" onclick="toggleLang()">EN</button>
         <button class="theme-btn" onclick="cycleTheme()">🎨</button>
+        <span class="v8-clock" id="v8Clock" title="توقيت مسقط · التاريخ الهجري"></span>
         <button class="theme-btn" onclick="v7A11yPanel()" title="وضع الوصول الميسّر">♿</button>
         <button class="theme-btn pwa-install-btn" onclick="pwaInstallModal()" title="تثبيت التطبيق على الهاتف">📲</button>
         <button class="notif-bell" onclick="toggleNotifPanel()">
@@ -967,7 +1083,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 7.0</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.0</span></footer>
   </div>
 </div>
 
@@ -2042,6 +2158,7 @@ const Session = {
     if(this.role==='guardian') return false;
     if(page==='command') return this.role==='admin' || (this.role==='supervisor' && this.has('audit.view'));
     if(page==='rollcall') return this.role==='professor' || this.role==='admin' || (this.role==='supervisor' && this.has('attendance.edit'));
+    if(page==='v8Hub' || page==='v8News') return true;
     if(this.role==='admin') return true;
     if(this.role==='supervisor'){
       const req = {settings:'settings.edit', audit:'audit.view', attendance:'attendance.edit', permissions:'device.policy', academic:'academic.manage'}[page];
@@ -2276,6 +2393,8 @@ const PAGES = {
   messages:{ title:()=>t('messages'), icon:'💬', render: renderMessages },
   academic:{ title:()=>t('academic'), icon:'🗓️', render: renderAcademic },
   studentPlus:{ title:()=>t('studentPlus'), icon:'✨', render: renderStudentPlus },
+  v8Hub:{ title:()=>v8HubTitle(), icon:'🧰', render: renderV8Hub },
+  v8News:{ title:()=>'ما الجديد', icon:'🆕', render: renderV8News },
   rollcall:{ title:()=>t('rollcall'), icon:'👆', render: renderRollcall },
   command:{ title:()=>t('command'), icon:'🛰️', render: renderCommand },
   guardianPortal:{ title:()=>t('guardianPortal'), icon:'👪', render: renderGuardianPortal },
@@ -2305,6 +2424,7 @@ function renderSidebar(){
   let groups = [];
   if(role==='admin' || role==='supervisor') groups = [
     {sec:'الرئيسية', links:['dashboard','messages']},
+    {sec:'جديد 8.0 ✨', links:['v8Hub','v8News']},
     {sec:'الإدارة الأكاديمية', links:['academic','command']},
     {sec:'العمليات اليومية', links:['attendance','qrSession','excuses','timetable']},
     {sec:'الابتكار', links:['nudges','network','pulse']},
@@ -2315,13 +2435,14 @@ function renderSidebar(){
   ];
   else if(role==='professor') groups = [
     {sec:'الرئيسية', links:['dashboard','messages']},
+    {sec:'جديد 8.0 ✨', links:['v8Hub','v8News']},
     {sec:'مقرراتي', links:['rollcall','attendance','qrSession','timetable','warnings','excuses','reports']},
     {sec:'الابتكار', links:['pulse','nudges','insights']},
     {sec:'عام', links:['calendar','campusMap','leaderboard']},
   ];
   else if(role==='student') groups = [
-    {sec:'لوحتي', links:['studentPortal','studentPlus','checkIn','messages','planner','timetable','excuses']},
-    {sec:'عام', links:['calendar','campusMap','leaderboard']},
+    {sec:'لوحتي', links:['studentPortal','v8Hub','studentPlus','checkIn','messages','planner','timetable','excuses']},
+    {sec:'عام', links:['v8News','calendar','campusMap','leaderboard']},
   ];
   else if(role==='guardian') groups = [{sec:'ولي الأمر', links:['guardianPortal']}];
   document.body.dataset.role = role||'';
@@ -9279,6 +9400,808 @@ function v7PitchEnd(){
   else { Session.user = null; Session.role = null; document.getElementById('app').classList.remove('show'); document.getElementById('authScreen').style.display = 'grid'; fillAuthScreen(); }
 }
 
+/* ============================================================
+   ★★★ الإصدار 8 — 60 ميزة جديدة
+   الطالب: «أدواتي» (22) · الأستاذ: «مختبر الأستاذ» (14) · العمادة: «مرصد العمادة» (18) · للجميع (6)
+   ============================================================ */
+const V8_VERSION = '8.0';
+const V8 = {open:null, timers:{}, pick:{hist:[]}, ctimer:null, kiosk:null, gseq:''};
+function V8S(){
+  const s = DB.data.settings;
+  s.v8 = s.v8 || {};
+  const d = s.v8;
+  ['suggestions','issues','ratings','polls','bookings','announcements'].forEach(k=>{ if(!Array.isArray(d[k])) d[k] = []; });
+  ['office','notes','interventions'].forEach(k=>{ if(!d[k] || typeof d[k]!=='object') d[k] = {}; });
+  return d;
+}
+function v8Save(audit){ DB.save(); if(audit) DB.audit('v8', audit); }
+function v8LKey(k){ return 'nu8_'+(Session.user?.id||'x')+'_'+k; }
+function v8L(k, def){ try{ const v = localStorage.getItem(v8LKey(k)); return v==null ? def : JSON.parse(v); }catch(e){ return def; } }
+function v8LSet(k, v){ try{ localStorage.setItem(v8LKey(k), JSON.stringify(v)); }catch(e){} }
+const v8Id = p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const v8Pct = (a,b)=>b ? Math.round(a/b*100) : 0;
+const v8Min = t=>{ if(!t) return null; const [h,m] = String(t).split(':').map(Number); return h*60+(m||0); };
+const v8HM = m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function v8Bar(p, cls=''){ p = Math.max(0, Math.min(100, p)); return `<div class="v8-bar ${cls}"><i style="width:${p}%"></i></div>`; }
+function v8Rate2Cls(r){ return r>=90 ? 'ok' : r>=75 ? 'mid' : 'bad'; }
+function v8Empty(t){ return `<div class="v8-empty">${t}</div>`; }
+function v8Sel(id, opts, cur, onch=''){ return `<select id="${id}" ${onch?`onchange="${onch}"`:''}>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(l)}</option>`).join('')}</select>`; }
+function v8Val(id){ return document.getElementById(id)?.value ?? ''; }
+function v8Re(){ renderPage(); }
+function v8MyStu(){ return Session.role==='student' ? DB.getStudent(Session.user.id) : null; }
+function v8ActiveEnr(stu){ return (stu?.enrollments||[]).filter(e=>e.status!=='withdrawn'); }
+function v8SecHours(sec){ const sc = sec?.schedule||[]; return sc.length ? sc.reduce((a,x)=>a+(x.hours||1),0)/sc.length : 1; }
+function v8SecName(sid){ const sec = DB.getSection(sid), c = sec && DB.getCourse(sec.courseId); return c ? `${c.code} — ${pickName(c)}` : DB.sectionLabel(sid); }
+function v8SecShort(sid){ const sec = DB.getSection(sid), c = sec && DB.getCourse(sec.courseId); return c ? c.code+(sec.number?'/'+sec.number:'') : sid; }
+function v8MySections(){
+  if(Session.role==='professor') return DB.data.sections.filter(s=>s.professorId===Session.user.id);
+  return DB.data.sections;
+}
+function v8SecStudents(sid){ return DB.data.students.filter(s=>(s.enrollments||[]).some(e=>e.sectionId===sid && e.status!=='withdrawn')); }
+function v8SecEntries(sid){ return DB.data.attendance.filter(a=>a.sectionId===sid).sort((a,b)=>a.date.localeCompare(b.date)||a.period-b.period); }
+function v8SecPicker(id, onch){ const secs = v8MySections(); const cur = V8['sec_'+id] && secs.some(s=>s.id===V8['sec_'+id]) ? V8['sec_'+id] : secs[0]?.id; V8['sec_'+id] = cur;
+  return v8Sel(id, secs.map(s=>[s.id, v8SecName(s.id)]), cur, `V8['sec_${id}']=this.value;${onch||'v8Re()'}`); }
+function v8Lectures(stu, dt){
+  const dk = DAY_KEYS[dt.getDay()], out = [];
+  v8ActiveEnr(stu).forEach(e=>(DB.getSection(e.sectionId)?.schedule||[]).forEach(sl=>{ if(sl.day===dk) out.push({secId:e.sectionId, sl, start:(7+sl.period)*60, end:(7+sl.period+(sl.hours||1))*60}); }));
+  return out.sort((a,b)=>a.start-b.start);
+}
+function v8Print(title, html){
+  document.querySelectorAll('.v8-print-area').forEach(x=>x.remove());
+  const d = document.createElement('div'); d.className = 'v8-print-area';
+  d.innerHTML = `<div class="v8-print-head"><span>${CREST_SVG}</span><div><b>${esc(DB.data.settings.universityName)}</b><small>${esc(DB.data.settings.deanship)} — ${esc(title)}</small></div><small>${new Date().toLocaleString('ar-OM-u-nu-latn')}</small></div>${html}`;
+  document.body.appendChild(d); document.documentElement.classList.add('v8-printing');
+  const done = ()=>{ document.documentElement.classList.remove('v8-printing'); d.remove(); removeEventListener('afterprint', done); };
+  addEventListener('afterprint', done); setTimeout(()=>{ try{ window.print(); }catch(e){} setTimeout(done, 1500); }, 60);
+}
+function v8Copy(text){ (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>toast('نُسخ ✓','success')).catch(()=>prompt('انسخ:', text)); }
+function v8Spark(vals, w=120, h=30){
+  if(!vals.length) return '';
+  const mx = 100, step = vals.length>1 ? w/(vals.length-1) : w;
+  const pts = vals.map((v,i)=>`${(i*step).toFixed(1)},${(h - v/mx*h).toFixed(1)}`).join(' ');
+  return `<svg class="v8-spark" viewBox="0 -2 ${w} ${h+4}" width="${w}" height="${h}"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+
+/* ===================== الطالب ===================== */
+// 1) كم محاضرة يمكنني أن أغيب؟
+function f8CanSkip(){
+  const stu = v8MyStu();
+  const rows = v8ActiveEnr(stu).map(e=>{ const st = DB.studentSectionStats(stu.id, e.sectionId), h = v8SecHours(DB.getSection(e.sectionId));
+    const n = Math.max(0, Math.floor(st.remaining/h)); return {e, st, n}; }).sort((a,b)=>a.n-b.n);
+  return `<p class="sub">المحسوب من لائحة الغياب الحالية (${DB.policy().limit}%) وساعات كل مقرر.</p>
+  <div class="v8-rows">${rows.map(({e,st,n})=>`<div class="v8-row"><div><b>${esc(v8SecName(e.sectionId))}</b><small>استُخدم ${st.used} من ${st.allowed} ساعة · ${esc(st.standing.label)}</small></div>
+    <div class="v8-big ${n<=1?'bad':n<=3?'mid':'ok'}">${st.standing.debarred?'—':n}<small>${st.standing.debarred?'تجاوزت الحد':'محاضرة'}</small></div></div>`).join('')}</div>
+  <p class="v8-tip">💡 الرقم هو الحد الأقصى قبل الحرمان — لا تعتبره رصيداً للصرف. الإنذارات تبدأ قبله.</p>`;
+}
+// 2) محاكي الفصل
+function f8Sim(){
+  const stu = v8MyStu(), pol = DB.policy();
+  return `<p class="sub">حرّك المؤشر لترى أثر غيابات إضافية على وضعك في كل مقرر.</p><div class="v8-rows">${v8ActiveEnr(stu).map(e=>{ const st = DB.studentSectionStats(stu.id, e.sectionId), h = v8SecHours(DB.getSection(e.sectionId));
+    return `<div class="v8-row v8-sim" data-used="${st.used}" data-planned="${st.plannedH}" data-h="${h}"><div style="flex:1"><b>${esc(v8SecName(e.sectionId))}</b>
+      <input type="range" min="0" max="10" value="0" oninput="f8SimUpd(this)"><small class="v8-sim-out">الآن: ${st.absenceRate}% — ${esc(st.standing.label)}</small></div></div>`; }).join('')}</div>
+    <p class="v8-tip">حدود الإنذارات: ${pol.warnings.join('% · ')}% — الحرمان فوق ${pol.limit}%.</p>`;
+}
+function f8SimUpd(inp){
+  const row = inp.closest('.v8-sim'), pol = DB.policy(), n = +inp.value;
+  const rate = Math.round((+row.dataset.used + n*(+row.dataset.h))/(+row.dataset.planned)*1000)/10;
+  const stage = pol.warnings.filter(w=>rate>=w).length;
+  const lbl = rate>pol.limit ? '⛔ حرمان' : stage===0 ? '✅ منتظم' : stage===pol.warnings.length ? '🟠 إنذار نهائي' : `🟡 إنذار ${['','أول','ثانٍ','ثالث'][stage]}`;
+  row.querySelector('.v8-sim-out').textContent = `+${n} غياب ← ${rate}% — ${lbl}`;
+}
+// 3) خريطة حرارية لحضوري
+function f8Heat(){
+  const stu = v8MyStu(), by = {};
+  const rank = {absent:3, late:2, excused:1, present:0};
+  v7StudentLog(stu.id).forEach(({a,r})=>{ if(by[a.date]==null || rank[r.status]>rank[by[a.date]]) by[a.date] = r.status; });
+  const start = parseLocalDate(DB.data.settings.semesterStart), weeks = Math.max(1, v7Week(new Date()));
+  const days = ['sun','mon','tue','wed','thu'];
+  let cells = '';
+  days.forEach((dk,di)=>{ cells += `<span class="v8-hl">${DAY_NAMES_AR[dk].replace(/^ال/,'')}</span>`;
+    for(let w=0; w<weeks; w++){ const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate()+w*7+((di - start.getDay()+7)%7)); const iso = localISO(dt); const s = by[iso];
+      cells += `<i class="v8-hc ${s||'none'}" title="${iso} ${s?STATUS_AR[s]:'لا محاضرات'}"></i>`; } });
+  return `<div class="v8-heat" style="grid-template-columns:3.2rem repeat(${weeks}, 1fr)">${cells}</div>
+    <div class="v8-legend"><span><i class="v8-hc present"></i>حاضر</span><span><i class="v8-hc late"></i>متأخر</span><span><i class="v8-hc excused"></i>بعذر</span><span><i class="v8-hc absent"></i>غائب</span></div>`;
+}
+// 4) سلسلة الحضور
+function f8Streaks(stu){
+  const log = v7StudentLog(stu.id); let cur = 0, best = 0, run = 0, onCur = 0, onRun = 0, onBest = 0;
+  log.forEach(({r})=>{ if(r.status==='absent'){ run = 0; } else { run++; } best = Math.max(best, run);
+    if(r.status==='present'){ onRun++; } else onRun = 0; onBest = Math.max(onBest, onRun); });
+  cur = run; onCur = onRun; return {cur, best, onCur, onBest};
+}
+function f8Streak(){
+  const s = f8Streaks(v8MyStu());
+  return `<div class="v8-tiles"><div class="v8-tile"><span>🔥</span><b>${s.cur}</b><small>محاضرة حضور متتالية الآن</small></div>
+  <div class="v8-tile"><span>🏆</span><b>${s.best}</b><small>أطول سلسلة هذا الفصل</small></div>
+  <div class="v8-tile"><span>⏱️</span><b>${s.onCur}</b><small>في الموعد تماماً على التوالي</small></div>
+  <div class="v8-tile"><span>🥇</span><b>${s.onBest}</b><small>أفضل سلسلة دون تأخير</small></div></div>
+  <p class="v8-tip">${s.cur>=s.best && s.cur>0 ? '🎉 أنت الآن في أفضل سلسلة لك هذا الفصل!' : s.cur>0 ? `باقي ${s.best-s.cur+1} محاضرة لتحطيم رقمك القياسي.` : 'ابدأ سلسلة جديدة من المحاضرة القادمة.'}</p>`;
+}
+// 5) هدفي الشخصي
+function f8Goal(){
+  const stu = v8MyStu(), st = DB.studentOverallStats(stu.id), T = v8L('goal', 95), c = st.total - st.excused, p = st.present;
+  const need = st.rate>=T ? 0 : Math.ceil((T/100*c - p)/(1 - T/100));
+  return `<div class="filters"><label>هدفي لنسبة الحضور</label><input type="number" id="f8G" min="50" max="100" value="${T}" style="max-width:90px"> %
+    <button class="btn btn-primary btn-sm" onclick="v8LSet('goal', Math.max(50,Math.min(100,+v8Val('f8G')||95)));v8Re()">حفظ</button></div>
+  <div class="v8-goal"><div class="v8-ring" style="--p:${Math.min(1, st.rate/T)}"><b>${st.rate}%</b><small>من ${T}%</small></div>
+  <div>${st.rate>=T ? `<h3>✅ أنت فوق هدفك</h3><p>حافظ عليه: كل غياب ينقص النسبة نحو ${c?Math.round(100/(c+1)*10)/10:0} نقطة.</p>`
+    : `<h3>تحتاج ${need} محاضرة حضور متتالية</h3><p>لتصل إلى ${T}% دون أي غياب إضافي.</p>`}</div></div>`;
+}
+// 6) متى أخرج من البيت؟
+function f8LeaveBy(){
+  const stu = v8MyStu(), mins = v8L('travel', 25), n = v7NextLectureOf(stu);
+  let body = v8Empty('لا توجد محاضرات خلال الأسبوع القادم');
+  if(n){ const leave = new Date(n.start.getTime() - (mins+5)*60000), diff = Math.round((leave - Date.now())/60000);
+    body = `<div class="v8-leave"><div><small>المحاضرة القادمة</small><b>${esc(v8SecName(n.secId))}</b><small>${DAY_NAMES_AR[n.sl.day]} ${PERIOD_TIMES[n.sl.period]} · قاعة ${esc(n.sl.room||'')}</small></div>
+      <div class="v8-big ${diff<10?'bad':diff<30?'mid':'ok'}">${leave.toTimeString().slice(0,5)}<small>${diff<=0?'اخرج الآن!':diff<60?`بعد ${diff} دقيقة`:'وقت الخروج'}</small></div></div>`; }
+  return `<div class="filters"><label>مدة الطريق إلى الحرم (دقيقة)</label><input type="number" id="f8T" min="0" max="180" value="${mins}" style="max-width:90px">
+    <button class="btn btn-primary btn-sm" onclick="v8LSet('travel', Math.max(0,Math.min(180,+v8Val('f8T')||0)));v8Re()">حفظ</button></div>${body}
+    <p class="v8-tip">نضيف 5 دقائق للوصول إلى القاعة. يُحسب بتوقيت مسقط.</p>`;
+}
+// 7) حقيبة اليوم
+function f8Bag(){
+  const stu = v8MyStu(), lec = v8Lectures(stu, new Date()), items = v8L('bag', {}), done = v8L('bagDone_'+todayISO(), {});
+  if(!lec.length) return v8Empty('لا محاضرات اليوم — استمتع بيومك 🌿');
+  return `<div class="v8-rows">${lec.map(l=>{ const code = v8SecShort(l.secId).split('/')[0], list = items[code] || [];
+    return `<div class="v8-row" style="display:block"><b>${PERIOD_TIMES[l.sl.period]} — ${esc(v8SecName(l.secId))}</b> <small>قاعة ${esc(l.sl.room||'')}</small>
+      <div class="v8-checks">${list.map((it,i)=>`<label><input type="checkbox" ${done[code+i]?'checked':''} onchange="f8BagTick('${code}',${i},this.checked)"> ${esc(it)} <a onclick="f8BagDel('${code}',${i})">✕</a></label>`).join('') || '<small>لا عناصر بعد</small>'}</div>
+      <div class="filters"><input id="f8B_${code}" placeholder="أضف: آلة حاسبة، معطف المختبر…"><button class="btn btn-outline btn-sm" onclick="f8BagAdd('${code}')">إضافة</button></div></div>`; }).join('')}</div>
+    <p class="v8-tip">العناصر تُحفظ لكل مقرر وتتكرر تلقائياً في أيامه.</p>`;
+}
+function f8BagAdd(code){ const v = v8Val('f8B_'+code).trim(); if(!v) return; const it = v8L('bag', {}); (it[code] = it[code]||[]).push(v.slice(0,60)); v8LSet('bag', it); v8Re(); }
+function f8BagDel(code, i){ const it = v8L('bag', {}); (it[code]||[]).splice(i,1); v8LSet('bag', it); v8Re(); }
+function f8BagTick(code, i, on){ const k = 'bagDone_'+todayISO(), d = v8L(k, {}); d[code+i] = on; v8LSet(k, d); }
+// 8) نافذة الأعذار
+function f8ExcWin(){
+  const stu = v8MyStu(), pol = DB.policy(), today = parseLocalDate(todayISO());
+  const has = new Set(DB.data.excuseRequests.filter(x=>x.studentId===stu.id).map(x=>x.sectionId+'|'+x.date));
+  const list = v7StudentLog(stu.id).filter(({r})=>r.status==='absent').map(({a})=>({a, left: pol.excuseWindowDays - Math.floor((today - parseLocalDate(a.date))/86400000)}))
+    .filter(x=>x.left>=0 && !has.has(x.a.sectionId+'|'+x.a.date));
+  return list.length ? `<p class="sub">غيابات ما زال بإمكانك تقديم عذر لها (المهلة ${pol.excuseWindowDays} أيام):</p><div class="v8-rows">${list.map(x=>`<div class="v8-row"><div><b>${esc(v8SecName(x.a.sectionId))}</b><small>${x.a.date} · ${PERIOD_TIMES[x.a.period]}</small></div>
+    <span class="badge ${x.left<=1?'badge-absent':'badge-warn'}">${x.left===0?'آخر يوم!':`باقي ${x.left} أيام`}</span></div>`).join('')}</div>
+    <button class="btn btn-primary" style="margin-top:.8rem" onclick="nav('excuses')">تقديم عذر الآن</button>` : v8Empty('✅ لا توجد غيابات معلّقة داخل مهلة الأعذار');
+}
+// 9) ملخص أسبوعي
+function f8Week(){
+  const stu = v8MyStu(), w = v7Week(new Date()), agg = wk=>{ const L = v7StudentLog(stu.id).filter(({a})=>v7Week(parseLocalDate(a.date))===wk);
+    const c = s=>L.filter(x=>x.r.status===s).length; return {n:L.length, p:c('present'), l:c('late'), a:c('absent'), e:c('excused'), rate: v8Pct(c('present')+c('late'), L.length - c('excused'))}; };
+  const A = agg(w), B = agg(w-1), delta = A.rate - B.rate;
+  const row = (l, a, b)=>`<tr><td>${l}</td><td><b>${a}</b></td><td>${b}</td></tr>`;
+  return `<div class="v8-tiles"><div class="v8-tile"><span>📅</span><b>${A.rate}%</b><small>حضور الأسبوع ${w}</small></div>
+    <div class="v8-tile"><span>${delta>=0?'📈':'📉'}</span><b>${delta>=0?'+':''}${delta}</b><small>نقطة عن الأسبوع الماضي</small></div></div>
+    <table class="v8-table"><thead><tr><th></th><th>هذا الأسبوع</th><th>الماضي</th></tr></thead><tbody>
+    ${row('محاضرات', A.n, B.n)}${row('حضور في الموعد', A.p, B.p)}${row('تأخير', A.l, B.l)}${row('غياب', A.a, B.a)}${row('بعذر', A.e, B.e)}</tbody></table>`;
+}
+// 10) أنماطي
+function f8Pattern(){
+  const stu = v8MyStu(), L = v7StudentLog(stu.id), byD = {}, byP = {};
+  L.forEach(({a,r})=>{ const dk = DAY_KEYS[parseLocalDate(a.date).getDay()]; [[byD,dk],[byP,a.period]].forEach(([o,k])=>{ o[k] = o[k]||{n:0,bad:0}; o[k].n++; if(r.status!=='present' && r.status!=='excused') o[k].bad++; }); });
+  const rows = (o, lab)=>Object.entries(o).map(([k,v])=>({k, lab:lab(k), p:v8Pct(v.bad, v.n), n:v.n}));
+  const D = rows(byD, k=>DAY_NAMES_AR[k]), P = rows(byP, k=>PERIOD_TIMES[k]).sort((a,b)=>a.k-b.k);
+  const worst = [...D, ...P].filter(x=>x.n>=3).sort((a,b)=>b.p-a.p)[0];
+  const bars = arr=>arr.map(x=>`<div class="v8-hrow"><span>${x.lab}</span>${v8Bar(x.p, x.p>25?'bad':x.p>10?'mid':'ok')}<b>${x.p}%</b></div>`).join('');
+  return `${worst && worst.p>0 ? `<div class="v8-insight">🔎 أكثر وقت تتأخر أو تغيب فيه: <b>${worst.lab}</b> (${worst.p}% من محاضراته)</div>` : ''}
+    <div class="grid grid-2"><div><h4>حسب اليوم</h4>${bars(D)}</div><div><h4>حسب الساعة</h4>${bars(P)}</div></div>`;
+}
+// 11) بطاقة إنجاز للمشاركة
+function f8Share(){ return `<p class="sub">صورة جاهزة لإنجازك (دون أي بيانات حساسة) لمشاركتها مع أهلك أو أصدقائك.</p><canvas id="f8Cv" width="1080" height="1080" class="v8-canvas"></canvas>
+  <div class="filters"><button class="btn btn-primary" onclick="f8ShareGo()">📤 مشاركة / حفظ الصورة</button></div>`; }
+function f8ShareDraw(){
+  const cv = document.getElementById('f8Cv'); if(!cv) return; const g = cv.getContext('2d'), stu = v8MyStu(), st = DB.studentOverallStats(stu.id), sk = f8Streaks(stu);
+  const gr = g.createLinearGradient(0,0,1080,1080); gr.addColorStop(0,'#3A3487'); gr.addColorStop(1,'#1E1A52'); g.fillStyle = gr; g.fillRect(0,0,1080,1080);
+  g.fillStyle = 'rgba(201,154,44,.18)'; g.beginPath(); g.arc(900,180,260,0,7); g.fill();
+  g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = '#fff';
+  g.font = '700 64px "IBM Plex Sans Arabic", sans-serif'; g.fillText('أثر NU — لكل ساعة أثر', 540, 150);
+  g.font = '600 52px "IBM Plex Sans Arabic", sans-serif'; g.fillText(stu.name.split(' ')[0], 540, 300);
+  g.fillStyle = '#C99A2C'; g.font = '700 220px "IBM Plex Sans Arabic", sans-serif'; g.fillText(st.rate+'%', 540, 560);
+  g.fillStyle = '#fff'; g.font = '500 44px "IBM Plex Sans Arabic", sans-serif'; g.fillText('نسبة حضوري هذا الفصل', 540, 640);
+  g.font = '600 46px "IBM Plex Sans Arabic", sans-serif'; g.fillText(`🔥 ${sk.best} محاضرة متتالية   ·   🏅 ${DB.studentBadges(stu.id).length} شارة`, 540, 790);
+  g.globalAlpha = .7; g.font = '400 34px "IBM Plex Sans Arabic", sans-serif'; g.fillText(DB.data.settings.deanship, 540, 960); g.globalAlpha = 1;
+}
+function f8ShareGo(){ const cv = document.getElementById('f8Cv'); cv.toBlob(async b=>{ const f = new File([b], 'athar-achievement.png', {type:'image/png'});
+  try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'إنجازي في أثر'}); return; } }catch(e){ if(e.name==='AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'athar-achievement.png'; a.click(); toast('حُفظت الصورة','success'); }); }
+// 12) مذكرة المحاضرة
+function f8Notes(){
+  const stu = v8MyStu(), notes = v8L('notes', {}), log = v7StudentLog(stu.id).slice(-30).reverse();
+  const key = V8.noteKey || (log[0] ? log[0].a.id : '');
+  return `<div class="filters">${v8Sel('f8NK', log.map(({a})=>[a.id, `${a.date} · ${v8SecShort(a.sectionId)} ${PERIOD_TIMES[a.period]}`]), key, "V8.noteKey=this.value;v8Re()")}</div>
+    <textarea id="f8N" rows="6" placeholder="ما الذي تعلّمته؟ واجبات؟ أسئلة للأستاذ؟">${esc(notes[key]||'')}</textarea>
+    <div class="filters"><button class="btn btn-primary btn-sm" onclick="f8NoteSave('${key}')">حفظ الملاحظة</button><small>محفوظة على جهازك فقط</small></div>
+    <h4 style="margin-top:1rem">ملاحظاتي (${Object.keys(notes).filter(k=>notes[k]).length})</h4>
+    <div class="v8-rows">${Object.entries(notes).filter(([,v])=>v).slice(-8).reverse().map(([k,v])=>{ const a = DB.data.attendance.find(x=>x.id===k);
+      return `<div class="v8-row" onclick="V8.noteKey='${k}';v8Re()" style="cursor:pointer"><div><b>${a?`${a.date} · ${v8SecShort(a.sectionId)}`:''}</b><small>${esc(v.slice(0,90))}</small></div></div>`; }).join('') || v8Empty('لا ملاحظات بعد')}</div>`;
+}
+function f8NoteSave(k){ if(!k) return; const n = v8L('notes', {}); n[k] = v8Val('f8N').slice(0,2000); v8LSet('notes', n); toast('حُفظت','success'); v8Re(); }
+// 13) تنقّلي بين القاعات
+function f8Moves(){
+  const stu = v8MyStu(), dk = V8.moveDay || DAY_KEYS[new Date().getDay()], base = new Date(), off = (DAY_KEYS.indexOf(dk) - base.getDay() + 7)%7;
+  const lec = v8Lectures(stu, new Date(base.getFullYear(), base.getMonth(), base.getDate()+off));
+  const fl = r=>{ const m = String(r||'').match(/(\d)\d\d/); return m ? +m[1] : 0; };
+  let out = '';
+  lec.forEach((l,i)=>{ out += `<div class="v8-row"><div><b>${v8HM(l.start)}–${v8HM(l.end)} · ${esc(v8SecShort(l.secId))}</b><small>قاعة ${esc(l.sl.room||'—')}</small></div></div>`;
+    const n = lec[i+1]; if(n){ const gap = n.start - l.end, same = n.sl.room===l.sl.room, df = Math.abs(fl(n.sl.room)-fl(l.sl.room));
+      out += `<div class="v8-move ${gap<=0 && !same ? 'bad' : ''}">${same ? '↓ نفس القاعة' : `↓ انتقل إلى ${esc(n.sl.room)}${df?` (الطابق ${df>0?'مختلف':''})`:''}`} · ${gap>0?`استراحة ${gap} دقيقة`:'بلا استراحة — أسرع قليلاً'}</div>`; } });
+  return `<div class="filters">${v8Sel('f8MD', ['sun','mon','tue','wed','thu'].map(k=>[k, DAY_NAMES_AR[k]]), dk, "V8.moveDay=this.value;v8Re()")}</div>
+    ${lec.length ? `<div class="v8-rows">${out}</div>` : v8Empty('لا محاضرات في هذا اليوم')}`;
+}
+// 14) وضع التركيز
+function f8Focus(){ return `<div class="v8-focus" id="f8Fo"></div><p class="v8-tip">يعرض الوقت المتبقي للمحاضرة الحالية ويخفي الإشعارات المنبثقة حتى نهايتها.</p>`; }
+function f8FocusTick(){
+  const el = document.getElementById('f8Fo'); if(!el){ clearInterval(V8.timers.focus); document.documentElement.classList.remove('v8-dnd'); return; }
+  const stu = v8MyStu(), now = v7Hm(), cur = v8Lectures(stu, new Date()).find(l=>now>=l.start && now<l.end);
+  if(!cur){ document.documentElement.classList.remove('v8-dnd'); const n = v7NextLectureOf(stu);
+    el.innerHTML = `<div class="v8-ring big" style="--p:0"><b>☕</b><small>لا محاضرة الآن</small></div><p>${n?`القادمة: ${esc(v8SecShort(n.secId))} — ${DAY_NAMES_AR[n.sl.day]} ${PERIOD_TIMES[n.sl.period]}`:''}</p>`; return; }
+  document.documentElement.classList.add('v8-dnd');
+  const left = cur.end - now, p = (now-cur.start)/(cur.end-cur.start);
+  el.innerHTML = `<div class="v8-ring big" style="--p:${p}"><b>${left}</b><small>دقيقة متبقية</small></div><h3>${esc(v8SecName(cur.secId))}</h3><p>قاعة ${esc(cur.sl.room||'')} · تنتهي ${v8HM(cur.end)} · 🔕 الإشعارات المنبثقة صامتة</p>`;
+}
+// 15) تحدي الأسبوع
+function f8Challenge(){
+  const stu = v8MyStu(), w = v7Week(new Date()), L = v7StudentLog(stu.id).filter(({a})=>v7Week(parseLocalDate(a.date))===w);
+  const planned = (()=>{ let n = 0; const s = parseLocalDate(DB.data.settings.semesterStart); for(let k=0;k<7;k++){ const d = new Date(s.getFullYear(), s.getMonth(), s.getDate()+(w-1)*7+k); n += v8Lectures(stu, d).length; } return n; })();
+  const C = [
+    {t:'صفر تأخير', d:'احضر كل محاضرات الأسبوع في موعدها دون أي تأخير', v:L.filter(x=>x.r.status==='present').length, max:planned},
+    {t:'الحضور الكامل', d:'لا تغب عن أي محاضرة هذا الأسبوع', v:L.filter(x=>x.r.status!=='absent').length, max:planned},
+    {t:'البكور', d:'سجّل حضورك خلال أول 3 دقائق من المحاضرة', v:L.filter(x=>x.r.time && v8Min(x.r.time) - (7+x.a.period)*60 <= 3).length, max:planned}];
+  const c = C[w % C.length], fail = (w%3===0 && L.some(x=>x.r.status!=='present')) || (w%3===1 && L.some(x=>x.r.status==='absent'));
+  return `<div class="v8-chal"><span>🎯</span><div><small>تحدي الأسبوع ${w}</small><h3>${c.t}</h3><p>${c.d}</p></div></div>
+    ${v8Bar(v8Pct(c.v, c.max), fail?'bad':'ok')}<p><b>${c.v}</b> من ${c.max} محاضرة ${fail?'— انكسر التحدي هذا الأسبوع، حاول الأسبوع القادم 💪':c.v>=c.max&&c.max?'— 🏆 أنجزته!':''}</p>`;
+}
+// 16) مؤشر الالتزام
+function f8ScoreOf(sid){
+  const st = DB.studentOverallStats(sid), sk = f8Streaks(DB.getStudent(sid)), on = v8Pct(st.present - st.late, st.present||1);
+  const w = DB.worstStanding(sid), s = Math.round(st.rate*.55 + on*.25 + Math.min(10, sk.cur)*1.5 + (w.debarred?-20:w.stage?-5*w.stage:5));
+  return {score:Math.max(0, Math.min(100, s)), rate:st.rate, on, streak:sk.cur, w};
+}
+function f8Score(){
+  const r = f8ScoreOf(Session.user.id), g = r.score>=90?'A':r.score>=80?'B':r.score>=70?'C':r.score>=60?'D':'E';
+  return `<div class="v8-goal"><div class="v8-ring" style="--p:${r.score/100}"><b>${g}</b><small>${r.score}/100</small></div><div>
+    <div class="v8-hrow"><span>الحضور (55%)</span>${v8Bar(r.rate)}<b>${r.rate}</b></div>
+    <div class="v8-hrow"><span>الالتزام بالموعد (25%)</span>${v8Bar(r.on)}<b>${r.on}</b></div>
+    <div class="v8-hrow"><span>السلسلة الحالية</span>${v8Bar(Math.min(10,r.streak)*10)}<b>${r.streak}</b></div>
+    <div class="v8-hrow"><span>الوضع الأكاديمي</span><b>${esc(r.w.label)}</b></div></div></div>`;
+}
+// 17) كشف حضوري للطباعة
+function f8Statement(){ return `<p class="sub">كشف رسمي بحضورك في كل المقررات، جاهز للطباعة أو الحفظ PDF.</p><button class="btn btn-primary" onclick="f8StatementPrint()">🖨️ طباعة الكشف</button>`; }
+function f8StatementPrint(){
+  const stu = v8MyStu(), o = DB.studentOverallStats(stu.id);
+  v8Print('كشف حضور طالب', `<h2>${esc(stu.name)} — ${esc(stu.studentNo)}</h2><p>${esc(DB.getDepartment(stu.departmentId)?.name||'')} · ${lvlLabel(stu.level)} · ${esc(stu.group||'')}</p>
+    <table><thead><tr><th>المقرر</th><th>محاضرات</th><th>حضور</th><th>تأخير</th><th>غياب</th><th>بعذر</th><th>نسبة الغياب</th><th>الوضع</th></tr></thead><tbody>
+    ${v8ActiveEnr(stu).map(e=>{ const s = DB.studentSectionStats(stu.id, e.sectionId); return `<tr><td>${esc(v8SecName(e.sectionId))}</td><td>${s.total}</td><td>${s.onTime}</td><td>${s.late}</td><td>${s.absent}</td><td>${s.excused}</td><td>${s.absenceRate}%</td><td>${esc(s.standing.label)}</td></tr>`; }).join('')}
+    </tbody></table><p>نسبة الحضور العامة: <b>${o.rate}%</b></p>`);
+}
+// 18) صندوق الاقتراحات (مجهول)
+const V8_SUG_CATS = {study:'الدراسة والمحاضرات', place:'القاعات والمرافق', system:'نظام أثر', other:'أخرى'};
+function f8Suggest(){
+  const mine = v8L('mySug', []), list = V8S().suggestions.filter(s=>mine.includes(s.id));
+  return `<div class="field"><label>التصنيف</label>${v8Sel('f8SC', Object.entries(V8_SUG_CATS), 'study')}</div>
+    <div class="field"><label>اقتراحك</label><textarea id="f8ST" rows="4" maxlength="800" placeholder="اكتب بحرية — لا يُحفظ اسمك ولا رقمك"></textarea></div>
+    <button class="btn btn-primary" onclick="f8SuggestSend()">إرسال دون اسم</button>
+    ${list.length ? `<h4 style="margin-top:1rem">اقتراحاتي وردود العمادة</h4><div class="v8-rows">${list.map(s=>`<div class="v8-row" style="display:block"><b>${esc(V8_SUG_CATS[s.cat])}</b> <span class="badge ${s.status==='closed'?'badge-safe':'badge-warn'}">${s.status==='closed'?'تمت المعالجة':'قيد الدراسة'}</span><p>${esc(s.text)}</p>${s.reply?`<div class="v8-reply">↩︎ ${esc(s.reply)}</div>`:''}</div>`).join('')}</div>` : ''}`;
+}
+function f8SuggestSend(){ const t = v8Val('f8ST').trim(); if(t.length<5){ toast('اكتب الاقتراح أولاً','warn'); return; }
+  const id = v8Id('sg_'); V8S().suggestions.unshift({id, cat:v8Val('f8SC'), text:t.slice(0,800), at:new Date().toISOString(), status:'new', reply:''});
+  const m = v8L('mySug', []); m.push(id); v8LSet('mySug', m); v8Save(); DB.notify('اقتراح جديد', V8_SUG_CATS[v8Val('f8SC')]||'', 'staff'); toast('وصل اقتراحك — شكراً 🙏','success'); v8Re(); }
+// 19) بلاغ عطل في القاعة
+const V8_ISSUE = {ac:'❄️ التكييف', proj:'📽️ جهاز العرض', seat:'🪑 المقاعد', clean:'🧹 النظافة', net:'📶 الإنترنت', light:'💡 الإضاءة', other:'⚠️ أخرى'};
+function v8AllRooms(){ const r = new Set(); DB.data.sections.forEach(s=>(s.schedule||[]).forEach(sl=>sl.room && r.add(sl.room))); return [...r].sort(); }
+function f8Issue(){
+  const mine = V8S().issues.filter(i=>i.byId===Session.user.id);
+  const today = Session.role==='student' ? v8Lectures(v8MyStu(), new Date()).map(l=>l.sl.room) : [];
+  const rooms = [...new Set([...today, ...v8AllRooms()])];
+  return `<div class="grid grid-2"><div class="field"><label>القاعة</label>${v8Sel('f8IR', rooms.map(r=>[r,r]), rooms[0])}</div><div class="field"><label>المشكلة</label>${v8Sel('f8IT', Object.entries(V8_ISSUE), 'ac')}</div></div>
+    <div class="field"><label>تفاصيل (اختياري)</label><input id="f8ID" maxlength="200" placeholder="مثال: المكيف يقطر فوق الصف الأول"></div>
+    <button class="btn btn-primary" onclick="f8IssueSend()">إرسال البلاغ</button>
+    ${mine.length ? `<h4 style="margin-top:1rem">بلاغاتي</h4><div class="v8-rows">${mine.map(i=>`<div class="v8-row"><div><b>${esc(i.room)} — ${V8_ISSUE[i.type]}</b><small>${esc(i.desc||'')} · ${new Date(i.at).toLocaleDateString('ar-OM-u-nu-latn')}</small></div>${v8IssueBadge(i.status)}</div>`).join('')}</div>` : ''}`;
+}
+function v8IssueBadge(s){ return `<span class="badge ${s==='done'?'badge-safe':s==='work'?'badge-excused':'badge-warn'}">${s==='done'?'✔ أُصلح':s==='work'?'🔧 قيد الإصلاح':'🆕 جديد'}</span>`; }
+function f8IssueSend(){ const room = v8Val('f8IR'), type = v8Val('f8IT');
+  const dup = V8S().issues.find(i=>i.room===room && i.type===type && i.status!=='done');
+  if(dup){ dup.votes = (dup.votes||1)+1; v8Save(); toast('البلاغ موجود — أضفنا صوتك لتسريعه 👍','success'); v8Re(); return; }
+  V8S().issues.unshift({id:v8Id('is_'), room, type, desc:v8Val('f8ID').trim().slice(0,200), by:Session.user.name, byId:Session.user.id, at:new Date().toISOString(), status:'new', votes:1});
+  v8Save(); DB.notify('بلاغ صيانة: '+room, V8_ISSUE[type], 'staff'); toast('أُرسل البلاغ','success'); v8Re(); }
+// 20) قيّم محاضرتك
+function f8Rate(){
+  const stu = v8MyStu(), rated = v8L('rated', []), since = localISO(new Date(Date.now()-7*86400000));
+  const list = v7StudentLog(stu.id).filter(({a,r})=>a.date>=since && r.status!=='absent' && r.status!=='excused' && !rated.includes(a.id)).reverse();
+  if(!list.length) return v8Empty('لا محاضرات بانتظار تقييمك — شكراً لمشاركتك ⭐');
+  return `<p class="sub">تقييم سريع ومجهول يصل للأستاذ كمتوسط فقط.</p><div class="v8-rows">${list.slice(0,6).map(({a})=>`<div class="v8-row" style="display:block"><b>${esc(v8SecName(a.sectionId))}</b> <small>${a.date} ${PERIOD_TIMES[a.period]}</small>
+    <div class="v8-emo">${['😞','😕','😐','🙂','🤩'].map((e,i)=>`<button onclick="f8RateSend('${a.id}',${i+1})">${e}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
+function f8RateSend(eid, score){ const a = DB.data.attendance.find(x=>x.id===eid); if(!a) return;
+  const c = score<=2 ? prompt('ما الذي يمكن تحسينه؟ (اختياري)')||'' : '';
+  V8S().ratings.push({entryId:eid, sectionId:a.sectionId, date:a.date, score, comment:c.slice(0,200), at:new Date().toISOString()});
+  const r = v8L('rated', []); r.push(eid); v8LSet('rated', r.slice(-200)); v8Save(); toast('شكراً على تقييمك','success'); v8Re(); }
+// 21) حجز الساعات المكتبية
+function v8NextDate(dk){ const t = new Date(); for(let k=0;k<8;k++){ const d = new Date(t.getFullYear(), t.getMonth(), t.getDate()+k); if(DAY_KEYS[d.getDay()]===dk) return localISO(d); } return todayISO(); }
+function f8Book(){
+  const stu = v8MyStu(), profs = [...new Set(v8ActiveEnr(stu).map(e=>DB.getSection(e.sectionId)?.professorId).filter(Boolean))];
+  const S = V8S(), mine = S.bookings.filter(b=>b.studentId===stu.id && b.date>=todayISO());
+  const cards = profs.map(pid=>{ const p = DB.getProfessor(pid), slots = S.office[pid]||[];
+    return `<div class="v8-row" style="display:block"><b>${esc(pickName(p))}</b>${slots.length ? `<div class="v8-slots">${slots.map((sl,i)=>{ const date = v8NextDate(sl.day), taken = S.bookings.filter(b=>b.profId===pid && b.date===date && b.from===sl.from && b.status!=='cancel').length;
+      return `<button class="btn btn-outline btn-sm" ${taken>=(sl.cap||3)?'disabled':''} onclick="f8BookGo('${pid}',${i})">${DAY_NAMES_AR[sl.day]} ${date.slice(5)} · ${sl.from}–${sl.to} <small>(${(sl.cap||3)-taken} متاح)</small></button>`; }).join('')}</div>` : '<small> — لم يحدد ساعات مكتبية بعد</small>'}</div>`; }).join('');
+  return `<div class="v8-rows">${cards}</div>${mine.length ? `<h4 style="margin-top:1rem">مواعيدي</h4><div class="v8-rows">${mine.map(b=>`<div class="v8-row"><div><b>${esc(pickName(DB.getProfessor(b.profId)))}</b><small>${b.date} ${b.from} · ${esc(b.topic)}</small></div>${b.status==='cancel'?'<span class="badge badge-absent">أُلغي</span>':b.status==='done'?'<span class="badge badge-safe">تم</span>':`<button class="btn btn-ghost btn-sm" onclick="f8BookCancel('${b.id}')">إلغاء</button>`}</div>`).join('')}</div>` : ''}`;
+}
+function f8BookGo(pid, i){ const sl = (V8S().office[pid]||[])[i]; if(!sl) return; const topic = prompt('موضوع الموعد باختصار:', 'استفسار عن المقرر'); if(topic==null) return;
+  const stu = v8MyStu(), date = v8NextDate(sl.day);
+  if(V8S().bookings.some(b=>b.studentId===stu.id && b.profId===pid && b.date===date && b.status!=='cancel')){ toast('لديك موعد مع هذا الأستاذ في اليوم نفسه','warn'); return; }
+  V8S().bookings.push({id:v8Id('bk_'), profId:pid, studentId:stu.id, name:stu.name, date, from:sl.from, topic:topic.slice(0,120), status:'ok', at:new Date().toISOString()});
+  v8Save(); DB.notify('حجز ساعة مكتبية', `${stu.name} — ${date} ${sl.from}: ${topic}`, pid); toast('تم الحجز ✓','success'); v8Re(); }
+function f8BookCancel(id){ const b = V8S().bookings.find(x=>x.id===id); if(b){ b.status = 'cancel'; v8Save(); DB.notify('إلغاء موعد', `${b.name} — ${b.date} ${b.from}`, b.profId); v8Re(); } }
+// 22) الاستطلاعات الفورية
+function f8Polls(){
+  const stu = v8MyStu(), secs = new Set(v8ActiveEnr(stu).map(e=>e.sectionId)), list = V8S().polls.filter(p=>secs.has(p.sectionId)).slice(0,10);
+  if(!list.length) return v8Empty('لا استطلاعات من أساتذتك الآن');
+  return `<div class="v8-rows">${list.map(p=>{ const my = p.votes[stu.id], tot = Object.keys(p.votes).length;
+    return `<div class="v8-row" style="display:block"><small>${esc(v8SecShort(p.sectionId))} ${p.open?'· 🟢 مفتوح':'· مغلق'}</small><h4>${esc(p.q)}</h4>
+      ${p.options.map((o,i)=>{ const n = Object.values(p.votes).filter(v=>v===i).length;
+        return (my!=null || !p.open) ? `<div class="v8-hrow"><span>${my===i?'✔ ':''}${esc(o)}</span>${v8Bar(v8Pct(n,tot))}<b>${v8Pct(n,tot)}%</b></div>`
+          : `<button class="btn btn-outline btn-sm v8-opt" onclick="f8Vote('${p.id}',${i})">${esc(o)}</button>`; }).join('')}</div>`; }).join('')}</div>`;
+}
+function f8Vote(id, i){ const p = V8S().polls.find(x=>x.id===id); if(!p || !p.open) return; p.votes[Session.user.id] = i; v8Save(); v8Re(); }
+
+/* ===================== الأستاذ ===================== */
+// 23) نبض الشعب
+function f8Pulse(){
+  return `<div class="v8-rows">${v8MySections().slice(0,40).map(sec=>{ const E = v8SecEntries(sec.id), byW = {};
+    E.forEach(a=>{ const w = v7Week(parseLocalDate(a.date)); byW[w] = byW[w]||{p:0,n:0}; a.records.forEach(r=>{ if(r.status==='excused') return; byW[w].n++; if(r.status!=='absent') byW[w].p++; }); });
+    const vals = Object.keys(byW).sort((a,b)=>a-b).map(w=>v8Pct(byW[w].p, byW[w].n)), last = vals[vals.length-1]??0, prev = vals[vals.length-2]??last;
+    return `<div class="v8-row"><div><b>${esc(v8SecName(sec.id))}</b><small>${E.length} محاضرة مرصودة · ${v8SecStudents(sec.id).length} طالباً</small></div>
+      <div class="v8-pulse ${v8Rate2Cls(last)}">${v8Spark(vals)}<b>${last}%</b><small>${last>=prev?'▲':'▼'} ${Math.abs(last-prev)}</small></div></div>`; }).join('')}</div>`;
+}
+// 24) المنتقي العشوائي للمشاركة
+function f8Picker(){
+  return `<div class="filters">${v8SecPicker('f8PS')}<label><input type="checkbox" id="f8PP" checked> الحاضرون في آخر محاضرة فقط</label></div>
+    <div class="v8-wheel" id="f8PW">؟</div><div class="filters" style="justify-content:center"><button class="btn btn-primary" onclick="f8Pick()">🎲 اختر طالباً</button><button class="btn btn-ghost btn-sm" onclick="V8.pick.hist=[];v8Re()">تصفير السجل</button></div>
+    <p class="v8-tip">لا يتكرر الطالب حتى يُختار الجميع. ${V8.pick.hist.length?`اختير: ${V8.pick.hist.map(id=>esc(DB.getStudent(id)?.name.split(' ')[0]||'')).join('، ')}`:''}</p>`;
+}
+function f8Pick(){
+  const sid = V8.sec_f8PS; let pool = v8SecStudents(sid);
+  if(document.getElementById('f8PP')?.checked){ const last = v8SecEntries(sid).pop(); if(last){ const pres = new Set(last.records.filter(r=>r.status==='present'||r.status==='late').map(r=>r.studentId)); pool = pool.filter(s=>pres.has(s.id)); } }
+  let left = pool.filter(s=>!V8.pick.hist.includes(s.id)); if(!left.length){ V8.pick.hist = []; left = pool; } if(!left.length) return;
+  const el = document.getElementById('f8PW'); let k = 0; const win = left[Math.floor(Math.random()*left.length)];
+  const t = setInterval(()=>{ el.textContent = left[Math.floor(Math.random()*left.length)].name; if(++k>18){ clearInterval(t); el.textContent = '🎉 '+win.name; el.classList.add('win'); V8.pick.hist.push(win.id); try{ navigator.vibrate?.(60); }catch(e){} } }, 70);
+  el.classList.remove('win');
+}
+// 25) مولّد المجموعات المتوازنة
+function f8Groups(){
+  const size = V8.gsize || 4;
+  return `<div class="filters">${v8SecPicker('f8GS')}<label>حجم المجموعة</label><input type="number" id="f8GZ" min="2" max="10" value="${size}" style="max-width:70px" onchange="V8.gsize=+this.value;v8Re()">
+    ${v8Sel('f8GM', [['bal','متوازنة حسب الالتزام'],['rnd','عشوائية']], V8.gmode||'bal', "V8.gmode=this.value;v8Re()")}<button class="btn btn-outline btn-sm" onclick="V8.gseed=Math.random();v8Re()">🔀 أعد التوزيع</button></div>${f8GroupsOut()}`;
+}
+function f8GroupsMake(){
+  const sid = V8.sec_f8GS, size = Math.max(2, V8.gsize||4), seed = V8.gseed||.42; let L = v8SecStudents(sid);
+  let x = Math.floor(seed*1e6)+1; const r = ()=>(x = x*16807 % 2147483647)/2147483647;
+  if((V8.gmode||'bal')==='bal') L = L.map(s=>({s, k:DB.studentOverallStats(s.id).rate + r()})).sort((a,b)=>b.k-a.k).map(o=>o.s); else L = L.map(s=>({s,k:r()})).sort((a,b)=>a.k-b.k).map(o=>o.s);
+  const n = Math.max(1, Math.round(L.length/size)), G = Array.from({length:n}, ()=>[]);
+  L.forEach((s,i)=>{ const row = Math.floor(i/n), col = i%n; G[row%2 ? n-1-col : col].push(s); });
+  return G;
+}
+function f8GroupsOut(){ const G = f8GroupsMake();
+  return `<div class="v8-groups">${G.map((g,i)=>`<div class="v8-grp"><b>المجموعة ${i+1}</b>${g.map(s=>`<span>${esc(s.name)}</span>`).join('')}</div>`).join('')}</div>
+    <button class="btn btn-ghost btn-sm" onclick="v8Copy(f8GroupsMake().map((g,i)=>'المجموعة '+(i+1)+': '+g.map(s=>s.name).join('، ')).join('\\n'))">📋 نسخ القائمة</button>`; }
+// 26) مخطط الجلوس
+function f8Seats(){
+  const cols = V8.scols || 6, mode = V8.smode || 'alpha';
+  return `<div class="filters">${v8SecPicker('f8SS')}<label>أعمدة</label><input type="number" min="3" max="10" value="${cols}" style="max-width:60px" onchange="V8.scols=+this.value;v8Re()">
+    ${v8Sel('f8SM', [['alpha','أبجدي'],['risk','المعرّضون للخطر في الأمام'],['rnd','عشوائي (للاختبارات)']], mode, "V8.smode=this.value;v8Re()")}<button class="btn btn-outline btn-sm" onclick="v8Print('مخطط الجلوس — '+v8SecName(V8.sec_f8SS), document.getElementById('f8SG').outerHTML)">🖨️ طباعة</button></div>
+    <div class="v8-board">السبورة</div><div id="f8SG" class="v8-seats" style="grid-template-columns:repeat(${cols},1fr)">${f8SeatOrder().map((s,i)=>`<div class="v8-seat ${DB.riskProfile(s.id).level==='high'?'risk':''}"><small>${i+1}</small>${esc(s.name.split(' ').slice(0,2).join(' '))}</div>`).join('')}</div>`;
+}
+function f8SeatOrder(){ let L = v8SecStudents(V8.sec_f8SS); const m = V8.smode||'alpha';
+  if(m==='alpha') return L.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  if(m==='risk') return L.sort((a,b)=>DB.riskProfile(b.id).score - DB.riskProfile(a.id).score);
+  return L.map(s=>({s,k:Math.random()})).sort((a,b)=>a.k-b.k).map(o=>o.s); }
+// 27) ملاحظاتي الخاصة عن الطلاب
+function f8PNotes(){
+  const N = V8S().notes[Session.user.id] = V8S().notes[Session.user.id] || {}, pick = v8SecPicker('f8NS'), L = v8SecStudents(V8.sec_f8NS);
+  return `<div class="filters">${pick}</div><div class="v8-rows">${L.map(s=>`<div class="v8-row"><div style="flex:1"><b>${esc(s.name)}</b> <small>${esc(s.studentNo)}</small>
+    <input class="v8-inline" value="${esc(N[s.id]||'')}" placeholder="ملاحظة خاصة…" onchange="V8S().notes[Session.user.id]['${s.id}']=this.value.slice(0,300);v8Save();toast('حُفظت','success')"></div></div>`).join('')}</div>
+    <p class="v8-tip">تظهر لك فقط في هذه الأداة، ولا تُعرض للطالب أو وليّ أمره.</p>`;
+}
+// 28) طلاب يحتاجون تواصلاً
+function f8Reach(){
+  const out = [];
+  v8MySections().forEach(sec=>v8SecStudents(sec.id).forEach(s=>{ const st = DB.studentSectionStats(s.id, sec.id); if(st.streak>=2 || st.trendDrop>=30) out.push({s, sec, st}); }));
+  out.sort((a,b)=>b.st.streak-a.st.streak);
+  if(!out.length) return v8Empty('✅ لا يوجد طالب منقطع حالياً');
+  return `<p class="sub">غابوا محاضرتين متتاليتين أو أكثر، أو تراجع حضورهم بوضوح. رسالة لطيفة مبكرة تصنع الفرق.</p><div class="v8-rows">${out.slice(0,40).map(({s,sec,st})=>`<div class="v8-row"><div><b>${esc(s.name)}</b><small>${esc(v8SecShort(sec.id))} · ${st.streak} غياب متتالٍ${st.trendDrop>=30?` · تراجع ${st.trendDrop}%`:''}</small></div>
+    <button class="btn btn-outline btn-sm" onclick="f8Nudge('${s.id}','${sec.id}',this)">💌 اطمئنان</button></div>`).join('')}</div>`;
+}
+function f8Nudge(sid, secId, btn){ DB.notify('رسالة من أستاذك 💌', `افتقدناك في ${v8SecName(secId)}. نتمنى أن تكون بخير — إن احتجت مساعدة أو لديك عذر فأخبرنا.`, sid); DB.audit('v8.nudge', DB.getStudent(sid)?.name); btn.disabled = true; btn.textContent = '✓ أُرسلت'; }
+// 29) آراء الطلاب في محاضراتي
+function f8Feedback(){
+  const mine = new Set(v8MySections().map(s=>s.id)), R = V8S().ratings.filter(r=>mine.has(r.sectionId));
+  if(!R.length) return v8Empty('لا تقييمات بعد — يقيّم الطلاب من «أدواتي» بعد كل محاضرة');
+  const by = {}; R.forEach(r=>{ const k = r.sectionId+'|'+r.date; (by[k] = by[k]||[]).push(r); });
+  const avg = a=>Math.round(a.reduce((x,r)=>x+r.score,0)/a.length*10)/10;
+  return `<div class="v8-tiles"><div class="v8-tile"><span>⭐</span><b>${avg(R)}</b><small>متوسط من 5 (${R.length} تقييم)</small></div></div>
+    <div class="v8-rows">${Object.entries(by).sort((a,b)=>b[0].split('|')[1].localeCompare(a[0].split('|')[1])).slice(0,15).map(([k,a])=>`<div class="v8-row" style="display:block"><b>${esc(v8SecShort(k.split('|')[0]))} · ${k.split('|')[1]}</b> — ${'★'.repeat(Math.round(avg(a)))}${'☆'.repeat(5-Math.round(avg(a)))} <small>(${a.length})</small>
+      ${a.filter(r=>r.comment).map(r=>`<div class="v8-reply">“${esc(r.comment)}”</div>`).join('')}</div>`).join('')}</div>`;
+}
+// 30) ساعاتي المكتبية
+function f8Office(){
+  const pid = Session.role==='professor' ? Session.user.id : (V8.offProf || DB.data.professors[0]?.id), S = V8S(), slots = S.office[pid] = S.office[pid]||[];
+  const bk = S.bookings.filter(b=>b.profId===pid && b.date>=todayISO() && b.status!=='cancel').sort((a,b)=>(a.date+a.from).localeCompare(b.date+b.from));
+  return `${Session.role!=='professor' ? `<div class="filters">${v8Sel('f8OP', DB.data.professors.map(p=>[p.id, pickName(p)]), pid, "V8.offProf=this.value;v8Re()")}</div>` : ''}
+    <div class="v8-rows">${slots.map((s,i)=>`<div class="v8-row"><div><b>${DAY_NAMES_AR[s.day]} ${s.from}–${s.to}</b><small>حتى ${s.cap||3} طلاب</small></div><button class="btn btn-ghost btn-sm" onclick="V8S().office['${pid}'].splice(${i},1);v8Save();v8Re()">حذف</button></div>`).join('') || v8Empty('لم تُضف ساعات بعد')}</div>
+    <div class="filters">${v8Sel('f8OD', ['sun','mon','tue','wed','thu'].map(k=>[k,DAY_NAMES_AR[k]]), 'sun')}<input type="time" id="f8OF" value="12:00"><input type="time" id="f8OT" value="13:00"><input type="number" id="f8OC" min="1" max="20" value="3" style="max-width:60px" title="السعة">
+      <button class="btn btn-primary btn-sm" onclick="f8OfficeAdd('${pid}')">إضافة</button></div>
+    <h4 style="margin-top:1rem">الحجوزات القادمة (${bk.length})</h4><div class="v8-rows">${bk.map(b=>`<div class="v8-row"><div><b>${b.date} ${b.from} — ${esc(b.name)}</b><small>${esc(b.topic)}</small></div>${b.status==='done'?'<span class="badge badge-safe">تم</span>':`<button class="btn btn-outline btn-sm" onclick="V8S().bookings.find(x=>x.id==='${b.id}').status='done';v8Save();v8Re()">✓ تم</button>`}</div>`).join('') || v8Empty('لا حجوزات')}</div>`;
+}
+function f8OfficeAdd(pid){ const from = v8Val('f8OF'), to = v8Val('f8OT'); if(!from || !to || to<=from){ toast('وقت غير صحيح','warn'); return; }
+  V8S().office[pid].push({day:v8Val('f8OD'), from, to, cap:Math.max(1,+v8Val('f8OC')||3)}); v8Save('ساعات مكتبية'); v8Re(); }
+// 31) مقارنة شعبي
+function f8Compare(){
+  const rows = v8MySections().map(sec=>{ const E = v8SecEntries(sec.id); let n=0,p=0,l=0; E.forEach(a=>a.records.forEach(r=>{ if(r.status==='excused') return; n++; if(r.status!=='absent') p++; if(r.status==='late') l++; }));
+    const risk = v8SecStudents(sec.id).filter(s=>DB.studentSectionStats(s.id, sec.id).standing.stage>0).length; return {sec, rate:v8Pct(p,n), late:v8Pct(l,n), risk}; }).sort((a,b)=>b.rate-a.rate);
+  return `<table class="v8-table"><thead><tr><th>الشعبة</th><th>الحضور</th><th>التأخير</th><th>منذَرون</th></tr></thead><tbody>${rows.slice(0,40).map(r=>`<tr><td>${esc(v8SecName(r.sec.id))}</td><td>${v8Bar(r.rate, v8Rate2Cls(r.rate))}<b>${r.rate}%</b></td><td>${r.late}%</td><td>${r.risk}</td></tr>`).join('')}</tbody></table>`;
+}
+// 32) تحليل التأخير
+function f8Late(){
+  const bins = [0,0,0,0,0], lbl = ['1–5','6–10','11–15','16–20','+20'], who = {};
+  v8MySections().forEach(sec=>v8SecEntries(sec.id).forEach(a=>a.records.forEach(r=>{ if(!r.time || r.status==='absent') return; const m = v8Min(r.time) - (7+a.period)*60; if(m<=0) return;
+    bins[Math.min(4, Math.floor((m-1)/5))]++; if(r.status==='late'){ who[r.studentId] = (who[r.studentId]||0)+1; } })));
+  const mx = Math.max(1, ...bins), top = Object.entries(who).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  return `<h4>توزيع دقائق التأخير</h4><div class="v8-hist">${bins.map((b,i)=>`<div><i style="height:${b/mx*100}%"></i><b>${b}</b><small>${lbl[i]} د</small></div>`).join('')}</div>
+    <h4>الأكثر تأخراً</h4><div class="v8-rows">${top.map(([id,n])=>`<div class="v8-row"><div><b>${esc(DB.getStudent(id)?.name||'')}</b></div><span class="badge badge-late">${n} مرة</span></div>`).join('') || v8Empty('لا تأخير مسجّل')}</div>`;
+}
+// 33) مؤقت الصف
+function f8Timer(){ return `<div class="v8-timer" id="f8TM">00:00</div><div class="filters" style="justify-content:center">${[1,3,5,10,15].map(m=>`<button class="btn btn-outline" onclick="f8TimerGo(${m*60})">${m} د</button>`).join('')}
+  <button class="btn btn-ghost" onclick="f8TimerGo(0)">إيقاف</button><button class="btn btn-ghost" onclick="document.getElementById('f8TM').requestFullscreen?.()?.catch?.(()=>{})">⛶ ملء الشاشة</button></div><p class="v8-tip">مفيد للنشاط الصفي والاختبارات القصيرة — ينبّه بصوت عند الانتهاء.</p>`; }
+function f8TimerGo(sec){ clearInterval(V8.ctimer); const el = document.getElementById('f8TM'); if(!el) return; const end = Date.now()+sec*1000; el.classList.remove('done');
+  if(!sec){ el.textContent = '00:00'; return; }
+  const tick = ()=>{ const e = document.getElementById('f8TM'); if(!e){ clearInterval(V8.ctimer); return; } const l = Math.max(0, Math.round((end-Date.now())/1000)); e.textContent = v8HM(Math.floor(l/60)).slice(3)+':'+String(l%60).padStart(2,'0');
+    if(l<=10) e.classList.add('warn'); if(l<=0){ clearInterval(V8.ctimer); e.classList.add('done'); e.textContent = 'انتهى الوقت'; v8Beep(); } };
+  tick(); V8.ctimer = setInterval(tick, 250); }
+function v8Beep(){ try{ const c = new (window.AudioContext||window.webkitAudioContext)(); [0,.35,.7].forEach(t=>{ const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.3, c.currentTime+t); g.gain.exponentialRampToValueAtTime(.001, c.currentTime+t+.3); o.start(c.currentTime+t); o.stop(c.currentTime+t+.3); }); }catch(e){} }
+// 34) استطلاع فوري
+function f8Poll(){
+  const mine = new Set(v8MySections().map(s=>s.id)), list = V8S().polls.filter(p=>mine.has(p.sectionId)).slice(0,10);
+  return `<div class="filters">${v8SecPicker('f8QS')}</div><div class="field"><input id="f8QQ" maxlength="160" placeholder="السؤال: هل الشرح واضح؟ متى نراجع؟"></div>
+    <div class="field"><input id="f8QO" maxlength="200" placeholder="الخيارات مفصولة بفاصلة: نعم، إلى حد ما، لا"></div><button class="btn btn-primary" onclick="f8PollAdd()">نشر الاستطلاع</button>
+    <div class="v8-rows" style="margin-top:1rem">${list.map(p=>{ const tot = Object.keys(p.votes).length, n = v8SecStudents(p.sectionId).length;
+      return `<div class="v8-row" style="display:block"><small>${esc(v8SecShort(p.sectionId))} · ${tot}/${n} أجابوا</small><h4>${esc(p.q)}</h4>${p.options.map((o,i)=>{ const c = Object.values(p.votes).filter(v=>v===i).length; return `<div class="v8-hrow"><span>${esc(o)}</span>${v8Bar(v8Pct(c,tot))}<b>${c}</b></div>`; }).join('')}
+        <button class="btn btn-ghost btn-sm" onclick="(p=>{p.open=!p.open;v8Save();v8Re()})(V8S().polls.find(x=>x.id==='${p.id}'))">${p.open?'إغلاق':'إعادة فتح'}</button></div>`; }).join('')}</div>`;
+}
+function f8PollAdd(){ const q = v8Val('f8QQ').trim(), o = v8Val('f8QO').split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,6);
+  if(!q || o.length<2){ toast('اكتب السؤال وخيارين على الأقل','warn'); return; }
+  V8S().polls.unshift({id:v8Id('pl_'), sectionId:V8.sec_f8QS, q, options:o, votes:{}, open:true, by:Session.user.id, at:new Date().toISOString()}); V8S().polls.length = Math.min(V8S().polls.length, 60);
+  v8Save(); toast('نُشر — يظهر للطلاب في «أدواتي»','success'); v8Re(); }
+// 35) تقرير الشعبة للطباعة
+function f8SecReport(){ return `<div class="filters">${v8SecPicker('f8RS')}<button class="btn btn-primary" onclick="f8SecReportPrint()">🖨️ طباعة التقرير</button></div><p class="sub">جدول بكل طلاب الشعبة ونسبهم ووضعهم، مرتب من الأعلى خطراً.</p>`; }
+function f8SecReportPrint(){ const sid = V8.sec_f8RS, L = v8SecStudents(sid).map(s=>({s, st:DB.studentSectionStats(s.id, sid)})).sort((a,b)=>b.st.absenceRate-a.st.absenceRate);
+  v8Print('تقرير الشعبة '+v8SecName(sid), `<p>الأستاذ: ${esc(pickName(DB.getProfessor(DB.getSection(sid)?.professorId)))} · عدد الطلاب ${L.length} · محاضرات مرصودة ${v8SecEntries(sid).length}</p>
+    <table><thead><tr><th>#</th><th>الطالب</th><th>الرقم</th><th>حضور</th><th>تأخير</th><th>غياب</th><th>نسبة الغياب</th><th>الوضع</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.s.name)}</td><td>${esc(x.s.studentNo)}</td><td>${x.st.onTime}</td><td>${x.st.late}</td><td>${x.st.absent}</td><td>${x.st.absenceRate}%</td><td>${esc(x.st.standing.label)}</td></tr>`).join('')}</tbody></table>`); }
+// 36) تنبيه غائبي اليوم
+function f8Absentees(){
+  const pick = v8SecPicker('f8AS'), sid = V8.sec_f8AS, last = sid ? v8SecEntries(sid).pop() : null;
+  const abs = last ? last.records.filter(r=>r.status==='absent').map(r=>DB.getStudent(r.studentId)).filter(Boolean) : [];
+  return `<div class="filters">${pick}</div>${last ? `<p class="sub">آخر محاضرة: ${last.date} ${PERIOD_TIMES[last.period]} — ${abs.length} غائب</p>
+    <div class="v8-chips">${abs.map(s=>`<span>${esc(s.name)}</span>`).join('')}</div>
+    <div class="field"><textarea id="f8AM" rows="3">فاتتك محاضرة ${esc(v8SecName(sid))} يوم ${last.date}. راجع «ما فاتني» في أثر، وإن كان لديك عذر فقدّمه خلال المهلة.</textarea></div>
+    <button class="btn btn-primary" ${abs.length?'':'disabled'} onclick="f8AbsSend('${last.id}')">إرسال إشعار لـ ${abs.length} طالب</button>` : v8Empty('لا محاضرات مرصودة لهذه الشعبة')}`;
+}
+function f8AbsSend(eid){ const a = DB.data.attendance.find(x=>x.id===eid), msg = v8Val('f8AM').trim().slice(0,400); if(!a || !msg) return; let n = 0;
+  a.records.filter(r=>r.status==='absent').forEach(r=>{ DB.data.notifications.unshift({id:'n'+Date.now()+Math.random().toString(36).slice(2,6), to:r.studentId, title:'فاتتك محاضرة', body:msg, at:new Date().toISOString(), readBy:[]}); n++; });
+  DB.data.notifications.length = Math.min(DB.data.notifications.length, 200); DB.save(); DB.audit('v8.absentees', `${v8SecShort(a.sectionId)} ${a.date}: ${n}`); toast(`أُرسل لـ ${n} طالب`,'success'); }
+
+/* ===================== العمادة ===================== */
+// 37) لوحة الصيانة
+function f8Maint(){
+  const I = V8S().issues, col = (s, t)=>`<div class="v8-kcol"><h4>${t} <span class="badge">${I.filter(i=>i.status===s).length}</span></h4>${I.filter(i=>i.status===s).sort((a,b)=>(b.votes||1)-(a.votes||1)).map(i=>`<div class="v8-kcard"><b>${esc(i.room)} — ${V8_ISSUE[i.type]}</b><small>${esc(i.desc||'')} · ${esc(i.by)} · 👍 ${i.votes||1}</small>
+    <div>${s!=='new'?`<button class="btn btn-ghost btn-sm" onclick="f8MaintMove('${i.id}',-1)">→</button>`:''}${s!=='done'?`<button class="btn btn-outline btn-sm" onclick="f8MaintMove('${i.id}',1)">${s==='new'?'بدء الإصلاح':'تم الإصلاح'} ←</button>`:''}</div></div>`).join('') || '<small>—</small>'}</div>`;
+  return `<div class="v8-kanban">${col('new','🆕 جديد')}${col('work','🔧 قيد الإصلاح')}${col('done','✔ أُصلح')}</div>`;
+}
+function f8MaintMove(id, d){ const i = V8S().issues.find(x=>x.id===id), F = ['new','work','done']; if(!i) return; i.status = F[Math.max(0, Math.min(2, F.indexOf(i.status)+d))];
+  if(i.status==='done' && i.byId) DB.notify('أُصلح بلاغك ✔', `${i.room} — ${V8_ISSUE[i.type]}`, i.byId); v8Save('صيانة '+i.room); v8Re(); }
+// 38) صندوق الاقتراحات
+function f8SugBox(){
+  const S = V8S().suggestions;
+  return `<div class="v8-chips">${Object.entries(V8_SUG_CATS).map(([k,l])=>`<span>${l}: <b>${S.filter(s=>s.cat===k).length}</b></span>`).join('')}</div>
+    <div class="v8-rows">${S.slice(0,40).map(s=>`<div class="v8-row" style="display:block"><small>${esc(V8_SUG_CATS[s.cat])} · ${new Date(s.at).toLocaleDateString('ar-OM-u-nu-latn')}</small> ${s.status==='closed'?'<span class="badge badge-safe">مغلق</span>':'<span class="badge badge-warn">جديد</span>'}
+      <p>${esc(s.text)}</p>${s.reply?`<div class="v8-reply">↩︎ ${esc(s.reply)}</div>`:''}<button class="btn btn-outline btn-sm" onclick="f8SugReply('${s.id}')">رد وإغلاق</button></div>`).join('') || v8Empty('لا اقتراحات بعد')}</div>`;
+}
+function f8SugReply(id){ const s = V8S().suggestions.find(x=>x.id===id); if(!s) return; const r = prompt('الرد (يراه صاحب الاقتراح فقط):', s.reply||''); if(r==null) return; s.reply = r.slice(0,400); s.status = 'closed'; v8Save('رد على اقتراح'); v8Re(); }
+// 39) مؤشر صحة الكلية
+function f8HealthCalc(){
+  const S = DB.data.students, rates = S.map(s=>DB.studentOverallStats(s.id).rate), avg = rates.length ? Math.round(rates.reduce((a,b)=>a+b,0)/rates.length) : 0;
+  const risk = S.filter(s=>DB.riskProfile(s.id).level==='high').length, riskP = v8Pct(risk, S.length);
+  const pend = DB.data.excuseRequests.filter(x=>x.status==='pending'), age = pend.length ? pend.reduce((a,x)=>a+(Date.now()-new Date(x.createdAt))/86400000,0)/pend.length : 0;
+  const issues = V8S().issues.filter(i=>i.status!=='done').length;
+  const parts = [['الحضور العام', avg, .5], ['خلوّ من الخطر', 100-riskP*3, .25], ['سرعة الأعذار', Math.max(0, 100-age*15), .15], ['جاهزية القاعات', Math.max(0, 100-issues*8), .1]];
+  return {score:Math.round(parts.reduce((a,[,v,w])=>a+Math.max(0,Math.min(100,v))*w, 0)), parts, avg, risk, age:Math.round(age*10)/10, issues};
+}
+function f8Health(){ const h = f8HealthCalc();
+  return `<div class="v8-goal"><div class="v8-ring big" style="--p:${h.score/100}"><b>${h.score}</b><small>من 100</small></div><div>${h.parts.map(([l,v,w])=>`<div class="v8-hrow"><span>${l} (${w*100}%)</span>${v8Bar(Math.max(0,Math.min(100,Math.round(v))), v8Rate2Cls(v))}<b>${Math.max(0,Math.min(100,Math.round(v)))}</b></div>`).join('')}</div></div>
+    <p class="v8-tip">حضور عام ${h.avg}% · ${h.risk} طالباً عالي الخطورة · متوسط عمر العذر المعلّق ${h.age} يوم · ${h.issues} بلاغ صيانة مفتوح.</p>`; }
+// 40) ساعات ذروة الغياب
+function f8Peak(){
+  const M = {}; DB.data.attendance.forEach(a=>{ const k = DAY_KEYS[parseLocalDate(a.date).getDay()]+'|'+a.period; M[k] = M[k]||{n:0,a:0}; a.records.forEach(r=>{ if(r.status==='excused') return; M[k].n++; if(r.status==='absent') M[k].a++; }); });
+  const days = ['sun','mon','tue','wed','thu'], P = [1,2,3,4,5,6,7,8];
+  const vals = Object.values(M).map(v=>v8Pct(v.a,v.n)), mx = Math.max(1, ...vals);
+  return `<div class="v8-peak" style="grid-template-columns:4rem repeat(${P.length},1fr)"><span></span>${P.map(p=>`<span class="v8-hl">${PERIOD_TIMES[p]}</span>`).join('')}
+    ${days.map(d=>`<span class="v8-hl">${DAY_NAMES_AR[d]}</span>${P.map(p=>{ const v = M[d+'|'+p], r = v ? v8Pct(v.a, v.n) : null; return `<i style="--a:${r==null?0:r/mx}" title="${r==null?'لا محاضرات':r+'% غياب'}">${r==null?'':r}</i>`; }).join('')}`).join('')}</div>
+    <p class="v8-tip">الأغمق = غياب أعلى. استخدمه لإعادة توزيع المحاضرات الصعبة بعيداً عن الساعات الحرجة.</p>`;
+}
+// 41) سرعة البت في الأعذار
+function f8ExcSpeed(){
+  const X = DB.data.excuseRequests, dec = X.filter(x=>x.decidedAt), pend = X.filter(x=>x.status==='pending');
+  const hrs = dec.map(x=>(new Date(x.decidedAt)-new Date(x.createdAt))/3600000).filter(h=>h>=0), avg = hrs.length ? Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length) : 0;
+  const age = x=>(Date.now()-new Date(x.createdAt))/86400000, B = [['أقل من يوم', x=>age(x)<1], ['1–3 أيام', x=>age(x)>=1&&age(x)<3], ['أكثر من 3 أيام', x=>age(x)>=3]];
+  return `<div class="v8-tiles"><div class="v8-tile"><span>⏱️</span><b>${avg>48?Math.round(avg/24)+' يوم':avg+' س'}</b><small>متوسط زمن القرار</small></div>
+    <div class="v8-tile"><span>📥</span><b>${pend.length}</b><small>معلّق الآن</small></div><div class="v8-tile"><span>✅</span><b>${v8Pct(dec.filter(x=>x.status==='approved').length, dec.length)}%</b><small>نسبة القبول</small></div></div>
+    <h4>عمر الطلبات المعلّقة</h4>${B.map(([l,f])=>{ const n = pend.filter(f).length; return `<div class="v8-hrow"><span>${l}</span>${v8Bar(v8Pct(n, pend.length||1), l.includes('أكثر')?'bad':'')}<b>${n}</b></div>`; }).join('')}
+    <button class="btn btn-primary btn-sm" style="margin-top:.8rem" onclick="nav('excuses')">فتح الأعذار</button>`;
+}
+// 42) توقع نهاية الفصل
+function f8Forecast(){
+  const L = []; DB.data.students.forEach(s=>v8ActiveEnr(s).forEach(e=>{ const st = DB.studentSectionStats(s.id, e.sectionId); if(st.projectedRisk && !st.standing.debarred) L.push({s, e, st}); }));
+  const now = DB.data.students.filter(s=>DB.worstStanding(s.id).debarred).length, uniq = new Set(L.map(x=>x.s.id)).size;
+  return `<div class="v8-tiles"><div class="v8-tile"><span>⛔</span><b>${now}</b><small>محرومون الآن</small></div><div class="v8-tile"><span>📈</span><b>${uniq}</b><small>متوقع حرمانهم إن استمر النمط</small></div></div>
+    <div class="v8-rows">${L.sort((a,b)=>(b.st.projected-b.st.allowed)-(a.st.projected-a.st.allowed)).slice(0,15).map(x=>`<div class="v8-row"><div><b>${esc(x.s.name)}</b><small>${esc(v8SecShort(x.e.sectionId))} · الآن ${x.st.used}س — متوقع ${x.st.projected}س من ${x.st.allowed}</small></div><button class="btn btn-ghost btn-sm" onclick="V8.s360='${x.s.studentNo}';v8OpenF(50)">360°</button></div>`).join('') || v8Empty('لا توقعات حرمان 🎉')}</div>`;
+}
+// 43) ترتيب المجموعات
+function f8GroupsRank(){
+  const G = {}; DB.data.students.forEach(s=>{ const k = `F${s.level} ${s.group||''}`; G[k] = G[k]||[]; G[k].push(DB.studentOverallStats(s.id).rate); });
+  const rows = Object.entries(G).map(([k,a])=>({k, r:Math.round(a.reduce((x,y)=>x+y,0)/a.length), n:a.length})).sort((a,b)=>b.r-a.r);
+  return `<div class="v8-rows">${rows.map((x,i)=>`<div class="v8-hrow"><span>${i<3?['🥇','🥈','🥉'][i]:i+1+'.'} ${esc(x.k)} <small>(${x.n})</small></span>${v8Bar(x.r, v8Rate2Cls(x.r))}<b>${x.r}%</b></div>`).join('')}</div>`;
+}
+// 44) انضباط الرصد لدى الأساتذة
+function f8Recording(){
+  const today = parseLocalDate(todayISO()), start = parseLocalDate(DB.data.settings.semesterStart);
+  const planned = sec=>{ let n = 0; for(let d = new Date(start); d<=today; d.setDate(d.getDate()+1)){ const dk = DAY_KEYS[d.getDay()]; n += (sec.schedule||[]).filter(sl=>sl.day===dk).length; } return n; };
+  const rows = DB.data.professors.map(p=>{ const S = DB.data.sections.filter(s=>s.professorId===p.id); let pl = 0, done = 0, last = '';
+    S.forEach(s=>{ pl += planned(s); const E = v8SecEntries(s.id); done += E.length; const l = E[E.length-1]?.date||''; if(l>last) last = l; }); return {p, n:S.length, pl, done, cov:Math.min(100, v8Pct(done, pl)), last}; }).filter(r=>r.n).sort((a,b)=>a.cov-b.cov);
+  return `<table class="v8-table"><thead><tr><th>الأستاذ</th><th>شعب</th><th>مرصودة / مخطّطة</th><th>التغطية</th><th>آخر رصد</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(pickName(r.p))}</td><td>${r.n}</td><td>${r.done}/${r.pl}</td><td>${v8Bar(r.cov, v8Rate2Cls(r.cov))}<b>${r.cov}%</b></td><td>${r.last||'—'}</td></tr>`).join('')}</tbody></table>
+    <p class="v8-tip">«مخطّطة» تشمل العطل إن وُجدت؛ التغطية المنخفضة تعني محاضرات لم تُرصد بعد.</p>`;
+}
+// 45) استخدام القاعات
+function f8Rooms(){
+  const U = {}; DB.data.sections.forEach(s=>(s.schedule||[]).forEach(sl=>{ if(sl.room) U[sl.room] = (U[sl.room]||0) + (sl.hours||1); }));
+  const rows = Object.entries(U).map(([r,h])=>({r, h, p:Math.round(h/40*100)})).sort((a,b)=>b.p-a.p);
+  return `<div class="v8-tiles"><div class="v8-tile"><span>🏫</span><b>${rows.length}</b><small>قاعة مستخدمة</small></div><div class="v8-tile"><span>📊</span><b>${rows.length?Math.round(rows.reduce((a,x)=>a+x.p,0)/rows.length):0}%</b><small>متوسط الإشغال (40 ساعة/أسبوع)</small></div></div>
+    <div class="v8-rows">${rows.map(x=>`<div class="v8-hrow"><span>${esc(x.r)}</span>${v8Bar(x.p, x.p>85?'bad':x.p<30?'mid':'ok')}<b>${x.h}س · ${x.p}%</b></div>`).join('')}</div>`;
+}
+// 46) مقارنة المسارات
+function f8Tracks(){
+  const rows = DB.data.departments.map(d=>{ const S = DB.data.students.filter(s=>s.departmentId===d.id); if(!S.length) return null; const r = S.map(s=>DB.studentOverallStats(s.id).rate);
+    return {d, n:S.length, rate:Math.round(r.reduce((a,b)=>a+b,0)/r.length), risk:S.filter(s=>DB.riskProfile(s.id).level!=='none').length}; }).filter(Boolean);
+  return `<div class="v8-tiles">${rows.map(x=>`<div class="v8-tile"><span>🎓</span><b>${x.rate}%</b><small>${esc(pickName(x.d))}<br>${x.n} طالباً · ${x.risk} تحت المتابعة</small></div>`).join('')}</div>`;
+}
+// 47) تقرير الشهر بلغة طبيعية
+function f8MonthText(){
+  const m = todayISO().slice(0,7), E = DB.data.attendance.filter(a=>a.date.startsWith(m)); let n=0,p=0,l=0;
+  E.forEach(a=>a.records.forEach(r=>{ if(r.status==='excused') return; n++; if(r.status!=='absent') p++; if(r.status==='late') l++; }));
+  const h = f8HealthCalc(), ex = DB.data.excuseRequests.filter(x=>(x.createdAt||'').startsWith(m)), best = (()=>{ const G = {}; DB.data.students.forEach(s=>{ const k = `F${s.level} ${s.group}`; (G[k]=G[k]||[]).push(DB.studentOverallStats(s.id).rate); }); return Object.entries(G).map(([k,a])=>[k, Math.round(a.reduce((x,y)=>x+y,0)/a.length)]).sort((a,b)=>b[1]-a[1])[0]; })();
+  const monthName = new Date().toLocaleDateString('ar-OM-u-nu-latn', {month:'long', year:'numeric'});
+  return `تقرير ${monthName} — ${DB.data.settings.deanship}\n\nرُصدت ${E.length} محاضرة هذا الشهر بنسبة حضور ${v8Pct(p,n)}%، منها ${v8Pct(l,n)}% حالات تأخير. قُدّم ${ex.length} طلب عذر، ` +
+    `والمعلّق حالياً ${DB.data.excuseRequests.filter(x=>x.status==='pending').length}. يوجد ${h.risk} طالباً في مستوى خطورة عالٍ يحتاجون تدخلاً، ومؤشر صحة الكلية ${h.score}/100. ` +
+    `${best?`أفضل مجموعة التزاماً: ${best[0]} بنسبة ${best[1]}%. `:''}${h.issues?`لدى الصيانة ${h.issues} بلاغاً مفتوحاً. `:''}\nأُعدّ تلقائياً بواسطة أثر NU.`;
+}
+function f8Month(){ const t = f8MonthText(); return `<textarea id="f8MT" rows="9" class="v8-mono">${esc(t)}</textarea><div class="filters"><button class="btn btn-primary btn-sm" onclick="v8Copy(v8Val('f8MT'))">📋 نسخ</button><button class="btn btn-outline btn-sm" onclick="v8Print('التقرير الشهري', '<p style=white-space:pre-line>'+esc(v8Val('f8MT'))+'</p>')">🖨️ طباعة</button></div>`; }
+// 48) إعلانات مجدولة
+function f8Announce(){
+  const A = V8S().announcements;
+  const nowL = new Date(Date.now()+3600000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+  return `<div class="field"><input id="f8AT" maxlength="80" placeholder="العنوان"></div><div class="field"><textarea id="f8AB" rows="3" maxlength="400" placeholder="نص الإعلان"></textarea></div>
+    <div class="filters">${v8Sel('f8AA', [['all','الجميع'],['profs','الأساتذة'],['staff','الإداريون']], 'all')}<input type="datetime-local" id="f8AW" value="${nowL}"><button class="btn btn-primary btn-sm" onclick="f8AnnAdd()">جدولة</button></div>
+    <div class="v8-rows">${A.slice(0,20).map(a=>`<div class="v8-row"><div><b>${esc(a.title)}</b><small>${new Date(a.when).toLocaleString('ar-OM-u-nu-latn')} · ${({all:'الجميع',profs:'الأساتذة',staff:'الإداريون'})[a.to]}</small></div>${a.sent?'<span class="badge badge-safe">أُرسل</span>':`<button class="btn btn-ghost btn-sm" onclick="V8S().announcements=V8S().announcements.filter(x=>x.id!=='${a.id}');v8Save();v8Re()">إلغاء</button>`}</div>`).join('') || v8Empty('لا إعلانات مجدولة')}</div>`;
+}
+function f8AnnAdd(){ const t = v8Val('f8AT').trim(), b = v8Val('f8AB').trim(), w = v8Val('f8AW'); if(!t || !w){ toast('أكمل العنوان والوقت','warn'); return; }
+  V8S().announcements.unshift({id:v8Id('an_'), title:t, body:b, to:v8Val('f8AA'), when:new Date(w).toISOString(), sent:false}); v8Save('إعلان مجدول'); toast('جُدول','success'); v8AnnWatch(); v8Re(); }
+function v8AnnWatch(){ if(!DB.data?.settings) return; const A = V8S().announcements; let ch = false;
+  A.forEach(a=>{ if(!a.sent && new Date(a.when)<=new Date()){ a.sent = true; ch = true; DB.data.notifications.unshift({id:'n'+Date.now()+Math.random().toString(36).slice(2,5), to:a.to, title:'📢 '+a.title, body:a.body, at:new Date().toISOString(), readBy:[]}); } });
+  if(ch){ DB.save(); try{ updateNotifDot(); }catch(e){} } }
+// 49) تعطيل يوم دراسي
+function f8Holiday(){
+  const H = DB.data.calendarEvents.filter(e=>e.type==='holiday' && e.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date));
+  return `<div class="filters"><input type="date" id="f8HD" min="${todayISO()}"><input id="f8HT" placeholder="السبب: ظروف جوية، مناسبة وطنية…" maxlength="80"><button class="btn btn-primary btn-sm" onclick="f8HolidayAdd()">إعلان التعطيل</button></div>
+    <p class="v8-tip">يُضاف للتقويم الأكاديمي ويُرسل إشعار فوري للجميع.</p><div class="v8-rows">${H.map(e=>`<div class="v8-row"><div><b>🎉 ${e.date}</b><small>${esc(e.title)}</small></div></div>`).join('') || v8Empty('لا عطل قادمة')}</div>`;
+}
+function f8HolidayAdd(){ const d = v8Val('f8HD'), t = v8Val('f8HT').trim()||'تعطيل الدراسة'; if(!d){ toast('اختر التاريخ','warn'); return; }
+  DB.data.calendarEvents.push({id:'ev_'+Date.now(), title:t, date:d, type:'holiday'}); DB.notify('🎉 تعطيل الدراسة يوم '+d, t, 'all'); v8Save('تعطيل '+d); toast('أُعلن','success'); v8Re(); }
+// 50) الطالب 360°
+function f8S360(){
+  const q = V8.s360||'', hits = q.length>=2 ? DB.data.students.filter(s=>s.studentNo.includes(q) || s.name.includes(q)).slice(0,8) : [];
+  const s = hits.length===1 || hits.some(h=>h.studentNo===q) ? (hits.find(h=>h.studentNo===q)||hits[0]) : null;
+  let body = '';
+  if(s){ const o = DB.studentOverallStats(s.id), r = DB.riskProfile(s.id), sc = f8ScoreOf(s.id), ex = DB.data.excuseRequests.filter(x=>x.studentId===s.id);
+    body = `<div class="v8-360"><div class="v8-360h"><b>${esc(s.name)}</b><small>${esc(s.studentNo)} · ${esc(DB.getDepartment(s.departmentId)?.name||'')} · ${lvlLabel(s.level)} ${esc(s.group||'')}</small></div>
+      <div class="v8-tiles"><div class="v8-tile"><span>📊</span><b>${o.rate}%</b><small>حضور</small></div><div class="v8-tile"><span>⚠️</span><b>${r.score}</b><small>درجة الخطورة</small></div><div class="v8-tile"><span>🎯</span><b>${sc.score}</b><small>مؤشر الالتزام</small></div><div class="v8-tile"><span>📝</span><b>${ex.length}</b><small>أعذار (${ex.filter(x=>x.status==='approved').length} مقبول)</small></div></div>
+      ${r.reasons.length?`<ul class="v8-list">${r.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      <table class="v8-table"><tbody>${v8ActiveEnr(s).map(e=>{ const st = DB.studentSectionStats(s.id, e.sectionId); return `<tr><td>${esc(v8SecName(e.sectionId))}</td><td>${st.absenceRate}%</td><td>${esc(st.standing.label)}</td></tr>`; }).join('')}</tbody></table>
+      <p class="v8-tip">ولي الأمر: ${esc(s.guardianName||'—')} · ${esc(s.guardianPhone||'')}${V8S().interventions[s.id]?' · 🧭 لديه خطة تدخل':''}</p></div>`; }
+  return `<div class="filters"><input id="f8Q" value="${esc(q)}" placeholder="اسم الطالب أو رقمه الجامعي (يبدأ بـ 260)" oninput="V8.s360=this.value.trim();clearTimeout(V8.qt);V8.qt=setTimeout(()=>{v8Re();setTimeout(()=>{const i=document.getElementById('f8Q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},40)},350)"></div>
+    ${q.length<2 ? v8Empty('🔍 اكتب حرفين على الأقل من الاسم أو الرقم الجامعي') : !hits.length ? v8Empty('لا نتائج') : ''}${!s && hits.length ? `<div class="v8-rows">${hits.map(h=>`<div class="v8-row" style="cursor:pointer" onclick="V8.s360='${h.studentNo}';v8Re()"><div><b>${esc(h.name)}</b><small>${h.studentNo}</small></div></div>`).join('')}</div>` : ''}${body}`;
+}
+// 51) كاشف الحالات الشاذة
+function f8Anomaly(){
+  const out = [];
+  DB.data.sections.forEach(sec=>{ const E = v8SecEntries(sec.id); if(E.length<3) return; const rate = a=>v8Pct(a.records.filter(r=>r.status!=='absent'&&r.status!=='excused').length, a.records.filter(r=>r.status!=='excused').length);
+    const rs = E.map(rate), mean = rs.reduce((a,b)=>a+b,0)/rs.length;
+    E.forEach((a,i)=>{ const d = rs[i]-mean; const same = {}; a.records.forEach(r=>{ if(r.time) same[r.time] = (same[r.time]||0)+1; }); const peak = Math.max(0, ...Object.values(same));
+      if(Math.abs(d)>=30) out.push({a, why: d>0 ? `حضور ${rs[i]}% أعلى بكثير من المعتاد (${Math.round(mean)}%)` : `حضور ${rs[i]}% أقل بكثير من المعتاد (${Math.round(mean)}%) — ربما عطل أو خطأ رصد`});
+      else if(peak>=12) out.push({a, why:`${peak} طالباً سجّلوا في الدقيقة نفسها`}); }); });
+  return out.length ? `<div class="v8-rows">${out.slice(0,25).map(x=>`<div class="v8-row"><div><b>${esc(v8SecName(x.a.sectionId))} · ${x.a.date} ${PERIOD_TIMES[x.a.period]}</b><small>${x.why}</small></div><span class="badge badge-warn">للمراجعة</span></div>`).join('')}</div>` : v8Empty('✅ لا حالات شاذة');
+}
+// 52) بيانات مفتوحة (مجمّعة دون أسماء)
+function f8Open(){ return `<p class="sub">ملف CSV بإحصاءات مجمّعة لكل شعبة دون أي بيانات شخصية — مناسب للبحث والتقارير العامة.</p><button class="btn btn-primary" onclick="f8OpenGo()">⬇️ تنزيل CSV</button>`; }
+function f8OpenGo(){ const rows = [['course','section','students','sessions','attendance_rate','late_rate','warned_students']];
+  DB.data.sections.forEach(sec=>{ const E = v8SecEntries(sec.id); let n=0,p=0,l=0; E.forEach(a=>a.records.forEach(r=>{ if(r.status==='excused') return; n++; if(r.status!=='absent') p++; if(r.status==='late') l++; }));
+    const S = v8SecStudents(sec.id); rows.push([DB.getCourse(sec.courseId)?.code||'', sec.number||'', S.length, E.length, v8Pct(p,n), v8Pct(l,n), S.filter(s=>DB.studentSectionStats(s.id, sec.id).standing.stage>0).length]); });
+  downloadFile('﻿'+rows.map(r=>r.join(',')).join('\n'), 'text/csv', `athar-open-data-${todayISO()}.csv`); DB.audit('v8.opendata', 'تصدير بيانات مجمّعة'); }
+// 53) شاشة البهو (وضع التلفاز)
+function f8Kiosk(){ return `<p class="sub">شاشة كاملة تتبدّل تلقائياً كل 8 ثوانٍ: حضور اليوم، أفضل المجموعات، الفعاليات القادمة، والساعة. اضغط Esc للخروج.</p><button class="btn btn-primary" onclick="v8KioskStart()">📺 تشغيل شاشة البهو</button>`; }
+function v8KioskSlides(){
+  const t = todayISO(), E = DB.data.attendance.filter(a=>a.date===t); let n=0,p=0; E.forEach(a=>a.records.forEach(r=>{ if(r.status==='excused') return; n++; if(r.status!=='absent') p++; }));
+  const G = {}; DB.data.students.forEach(s=>{ const k = `F${s.level} ${s.group}`; (G[k]=G[k]||[]).push(DB.studentOverallStats(s.id).rate); });
+  const top = Object.entries(G).map(([k,a])=>[k, Math.round(a.reduce((x,y)=>x+y,0)/a.length)]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const ev = DB.data.calendarEvents.filter(e=>e.date>=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  return [`<small>حضور اليوم</small><b class="v8-kb">${n?v8Pct(p,n)+'%':'—'}</b><p>${E.length} محاضرة مرصودة حتى الآن</p>`,
+    `<small>🏆 أكثر المجموعات التزاماً</small>${top.map((x,i)=>`<p class="v8-kl">${['🥇','🥈','🥉','4','5'][i]} ${esc(x[0])} — ${x[1]}%</p>`).join('')}`,
+    `<small>📅 القادم</small>${ev.map(e=>`<p class="v8-kl">${e.date} — ${esc(e.title)}</p>`).join('') || '<p>لا فعاليات قريبة</p>'}`,
+    `<small>${esc(DB.data.settings.deanship)}</small><b class="v8-kb" id="v8KClock">${new Date().toTimeString().slice(0,5)}</b><p>${v8Hijri()}</p><p>لكل ساعة أثر</p>`];
+}
+function v8KioskStart(){ const k = document.createElement('div'); k.className = 'v8-kiosk'; k.innerHTML = `<div class="v8-kin"></div><div class="v8-kbrand">${CREST_REV}<b>أثر NU</b></div>`; document.body.appendChild(k);
+  let i = 0; const show = ()=>{ const S = v8KioskSlides(); k.querySelector('.v8-kin').innerHTML = S[i % S.length]; i++; }; show(); V8.kiosk = setInterval(show, 8000);
+  try{ k.requestFullscreen?.()?.catch?.(()=>{}); }catch(e){} const end = e=>{ if(e.type==='click' || e.key==='Escape'){ clearInterval(V8.kiosk); k.remove(); removeEventListener('keydown', end); try{ document.fullscreenElement && document.exitFullscreen(); }catch(x){} } };
+  addEventListener('keydown', end); k.addEventListener('click', end); }
+// 54) خطط التدخل
+const V8_STEPS = [['advisor','لقاء المرشد الأكاديمي'],['guardian','اتصال بوليّ الأمر'],['counsel','إحالة للإرشاد الطلابي'],['plan','خطة تعويض مع الأستاذ'],['follow','متابعة بعد أسبوعين']];
+function f8Interv(){
+  const L = DB.data.students.map(s=>({s, r:DB.riskProfile(s.id)})).filter(x=>x.r.level==='high').sort((a,b)=>b.r.score-a.r.score), I = V8S().interventions;
+  if(!L.length) return v8Empty('لا طلاب في مستوى الخطورة العالي 🎉');
+  return `<p class="sub">${L.length} طالباً عالي الخطورة. سجّل خطوات التدخل لكل منهم حتى لا يسقط أحد بين الشقوق.</p><div class="v8-rows">${L.slice(0,40).map(({s,r})=>{ const p = I[s.id]||{steps:{}}, d = V8_STEPS.filter(([k])=>p.steps[k]).length;
+    return `<div class="v8-row" style="display:block"><b>${esc(s.name)}</b> <small>${s.studentNo} · خطورة ${r.score}</small> ${v8Bar(d/V8_STEPS.length*100, d===V8_STEPS.length?'ok':'mid')}
+      <div class="v8-checks">${V8_STEPS.map(([k,l])=>`<label><input type="checkbox" ${p.steps[k]?'checked':''} onchange="f8IntSet('${s.id}','${k}',this.checked)"> ${l}</label>`).join('')}</div></div>`; }).join('')}</div>`;
+}
+function f8IntSet(sid, k, on){ const I = V8S().interventions; I[sid] = I[sid]||{steps:{}, at:new Date().toISOString()}; I[sid].steps[k] = on ? {by:Session.user.name, at:new Date().toISOString()} : null; v8Save(); DB.audit('v8.intervention', `${DB.getStudent(sid)?.name}: ${k}`); }
+
+/* ===================== للجميع ===================== */
+// 55) ما الجديد — صفحة مستقلة (renderV8News)
+// 56) اختصارات لوحة المفاتيح
+function f8Keys(){ return `<table class="v8-table"><tbody>${[['?','هذه القائمة'],['g ثم h','أدواتي / المختبر / المرصد'],['g ثم n','ما الجديد'],['g ثم d','الرئيسية'],['g ثم m','الرسائل'],['t','تبديل المظهر'],['Ctrl + K','البحث السريع'],['Esc','إغلاق النوافذ']].map(([k,l])=>`<tr><td><kbd>${k}</kbd></td><td>${l}</td></tr>`).join('')}</tbody></table>`; }
+function v8KeyHandler(e){
+  if(!Session.user || e.ctrlKey || e.metaKey || e.altKey) return; const tg = e.target; if(tg && (/INPUT|TEXTAREA|SELECT/.test(tg.tagName) || tg.isContentEditable)) return;
+  if(e.key==='?'){ openModal('⌨️ اختصارات لوحة المفاتيح', f8Keys()); return; }
+  if(V8.gseq==='g'){ V8.gseq = ''; const m = {h:'v8Hub', n:'v8News', d: Session.role==='student'?'studentPortal':Session.role==='guardian'?'guardianPortal':'dashboard', m:'messages'}[e.key];
+    if(m && Session.can(m)){ e.preventDefault(); nav(m); } return; }
+  if(e.key==='g'){ V8.gseq = 'g'; setTimeout(()=>V8.gseq='', 1200); return; }
+  if(e.key==='t'){ try{ cycleTheme(); }catch(x){} }
+}
+// 57) الوضع الليلي التلقائي (بتوقيت مسقط)
+function v8MuscatHour(){ const d = new Date(); return (d.getUTCHours()+4)%24 + d.getUTCMinutes()/60; }
+function f8Night(){ const on = !!v8L('autoNight', false);
+  return `<label class="v8-switch"><input type="checkbox" ${on?'checked':''} onchange="v8LSet('autoNight',this.checked);v8NightApply(true);v8Re()"> تفعيل المظهر الداكن تلقائياً من 7 مساءً إلى 6 صباحاً (بتوقيت مسقط)</label><p class="v8-tip">الآن في مسقط: ${v8HM(Math.floor(v8MuscatHour()*60))} — ${v8MuscatHour()>=19||v8MuscatHour()<6?'🌙 ليل':'☀️ نهار'}</p>`; }
+function v8NightApply(force){ if(!Session.user) return; const on = v8L('autoNight', false), h = v8MuscatHour(), night = h>=19 || h<6;
+  if(on) document.documentElement.setAttribute('data-theme', night ? 'dark' : (DB.data.settings.theme||'light'));
+  else if(force) document.documentElement.setAttribute('data-theme', DB.data.settings.theme||'light'); }
+// 58) مؤشر الاتصال
+function f8Conn(){ return `<div class="v8-tiles"><div class="v8-tile"><span>${navigator.onLine?'🟢':'🔴'}</span><b>${navigator.onLine?'متصل':'دون إنترنت'}</b><small>حالة الشبكة الآن</small></div>
+  <div class="v8-tile"><span>💾</span><b>${typeof Cloud!=='undefined'&&Cloud.enabled?'سحابي':'محلي'}</b><small>مكان حفظ البيانات</small></div><div class="v8-tile"><span>📲</span><b>${pwaInstalled()?'مثبّت':'متصفح'}</b><small>طريقة الاستخدام</small></div></div>
+  <p class="v8-tip">عند انقطاع الإنترنت يظهر شريط أعلى الشاشة، ويستمر النظام بالعمل ويحفظ على جهازك، ثم يزامن عند عودة الاتصال.</p>`; }
+function v8ConnBanner(){ let b = document.getElementById('v8Conn'); if(navigator.onLine){ if(b){ b.textContent = '🟢 عاد الاتصال — تتم المزامنة'; b.className = 'v8-conn ok'; setTimeout(()=>b.remove(), 2500); } return; }
+  if(!b){ b = document.createElement('div'); b.id = 'v8Conn'; document.body.appendChild(b); } b.className = 'v8-conn'; b.textContent = '🔴 لا يوجد اتصال — تعمل الآن دون إنترنت وتُحفظ بياناتك على الجهاز'; }
+// 59) الساعة والتاريخ الهجري
+function v8Hijri(){ try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Muscat'}).format(new Date()); }catch(e){ return ''; } }
+function v8ClockTick(){ const el = document.getElementById('v8Clock'); if(!el) return; const h = v8MuscatHour(); el.textContent = `${v8HM(Math.floor(h*60))} · ${v8Hijri()}`; }
+function f8Clock(){ const d = new Date(); return `<div class="v8-tiles"><div class="v8-tile"><span>🕰️</span><b>${v8HM(Math.floor(v8MuscatHour()*60))}</b><small>مسقط (UTC+4)</small></div><div class="v8-tile"><span>🌙</span><b style="font-size:1rem">${v8Hijri()}</b><small>التقويم الهجري (أم القرى)</small></div>
+  <div class="v8-tile"><span>📆</span><b style="font-size:1rem">${d.toLocaleDateString('ar-OM-u-nu-latn',{weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Muscat'})}</b><small>الأسبوع الدراسي ${v7Week(new Date())}</small></div></div>`; }
+// 60) مشاركة النظام برمز QR
+function f8ShareQr(){ return `<div class="v8-qrbox" id="f8QR"></div><div class="pwa-link"><code>${APP_LINKS.install}</code><button class="btn btn-outline btn-sm" onclick="v8Copy(APP_LINKS.install)">نسخ</button></div>
+  <button class="btn btn-primary" onclick="navigator.share ? navigator.share({title:'أثر NU', text:'حمّل تطبيق أثر NU', url:APP_LINKS.install}).catch(()=>{}) : v8Copy(APP_LINKS.install)">📤 مشاركة رابط التحميل</button>`; }
+function f8ShareQrDraw(){ const el = document.getElementById('f8QR'); if(!el) return; el.innerHTML = ''; try{ new QRCode(el, {text:APP_LINKS.install, width:200, height:200, colorDark:'#2B256D', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M}); }catch(e){ el.textContent = APP_LINKS.install; } }
+
+/* ===================== السجل ===================== */
+const F8 = [
+  [1,'student','🧮','كم محاضرة يمكنني أن أغيب؟','الحد الآمن في كل مقرر قبل الحرمان',f8CanSkip],
+  [2,'student','🎚️','محاكي الفصل','حرّك المؤشر وشاهد أثر كل غياب إضافي',f8Sim],
+  [3,'student','🟩','خريطة حضوري الحرارية','الفصل كله في شبكة ألوان واحدة',f8Heat],
+  [4,'student','🔥','سلسلة الحضور','سلسلتك الحالية ورقمك القياسي',f8Streak],
+  [5,'student','🎯','هدفي الشخصي','حدّد نسبتك المستهدفة واعرف الطريق إليها',f8Goal],
+  [6,'student','🚗','متى أخرج من البيت؟','وقت الخروج حسب مدة طريقك',f8LeaveBy],
+  [7,'student','🎒','حقيبة اليوم','قائمة ما تحتاجه لكل محاضرة اليوم',f8Bag],
+  [8,'student','⏳','نافذة الأعذار','غيابات ما زال يمكن تقديم عذر لها',f8ExcWin],
+  [9,'student','🗓️','ملخصي الأسبوعي','هذا الأسبوع مقارنة بالسابق',f8Week],
+  [10,'student','🔎','أنماطي','أي يوم وساعة تتأخر فيهما أكثر',f8Pattern],
+  [11,'student','📸','بطاقة إنجاز للمشاركة','صورة أنيقة لنسبة حضورك',f8Share],
+  [12,'student','📝','مذكرة المحاضرة','ملاحظاتك لكل محاضرة على جهازك',f8Notes],
+  [13,'student','🚶','تنقّلي بين القاعات','الاستراحات والقاعات بين المحاضرات',f8Moves],
+  [14,'student','🧘','وضع التركيز','الوقت المتبقي للمحاضرة دون إزعاج',f8Focus],
+  [15,'student','🏁','تحدي الأسبوع','تحدٍّ جديد كل أسبوع مع تقدّمك',f8Challenge],
+  [16,'student','💯','مؤشر الالتزام','درجة من 100 تلخص انضباطك',f8Score],
+  [17,'student','🖨️','كشف حضوري الرسمي','كشف جاهز للطباعة أو PDF',f8Statement],
+  [18,'student','💡','صندوق الاقتراحات','اقترح على العمادة دون ذكر اسمك',f8Suggest],
+  [19,'student','🛠️','بلاغ عطل في القاعة','مكيف أو جهاز عرض؟ بلّغ بنقرة',f8Issue],
+  [20,'student','⭐','قيّم محاضرتك','تقييم مجهول بلمسة واحدة',f8Rate],
+  [21,'student','🤝','حجز الساعات المكتبية','احجز موعداً مع أستاذك',f8Book],
+  [22,'student','🗳️','الاستطلاعات الفورية','أجب على استطلاعات أساتذتك',f8Polls],
+  [23,'professor','💓','نبض الشعب','اتجاه حضور كل شعبة أسبوعاً بأسبوع',f8Pulse],
+  [24,'professor','🎲','المنتقي العشوائي','اختيار عادل لطالب يجيب',f8Picker],
+  [25,'professor','👥','مولّد المجموعات','مجموعات متوازنة بنقرة',f8Groups],
+  [26,'professor','🪑','مخطط الجلوس','ترتيب المقاعد للمحاضرة أو الاختبار',f8Seats],
+  [27,'professor','🗒️','ملاحظاتي عن الطلاب','ملاحظات خاصة لا يراها غيرك',f8PNotes],
+  [28,'professor','💌','طلاب يحتاجون تواصلاً','المنقطعون ورسالة اطمئنان مبكرة',f8Reach],
+  [29,'professor','📣','آراء الطلاب','تقييمات محاضراتك المجهولة',f8Feedback],
+  [30,'professor','🕐','ساعاتي المكتبية','حدّد أوقاتك وتابع الحجوزات',f8Office],
+  [31,'professor','📊','مقارنة شعبي','الحضور والتأخير والإنذارات جنباً إلى جنب',f8Compare],
+  [32,'professor','⏰','تحليل التأخير','كم دقيقة يتأخر الطلاب ومن الأكثر',f8Late],
+  [33,'professor','⏱️','مؤقت الصف','عدّاد كبير للأنشطة مع تنبيه صوتي',f8Timer],
+  [34,'professor','🗳️','استطلاع فوري','اسأل طلابك وشاهد النتائج مباشرة',f8Poll],
+  [35,'professor','📄','تقرير الشعبة','تقرير مطبوع مرتب حسب الخطورة',f8SecReport],
+  [36,'professor','🔔','تنبيه الغائبين','إشعار لكل من غاب عن آخر محاضرة',f8Absentees],
+  [37,'admin','🔧','لوحة الصيانة','بلاغات القاعات من جديد إلى مُصلح',f8Maint],
+  [38,'admin','📬','صندوق الاقتراحات','اقتراحات الطلاب المجهولة والرد عليها',f8SugBox],
+  [39,'admin','❤️‍🩹','مؤشر صحة الكلية','رقم واحد يلخص وضع الكلية',f8Health],
+  [40,'admin','🌡️','ساعات ذروة الغياب','خريطة الأيام × الساعات',f8Peak],
+  [41,'admin','⚡','سرعة البت في الأعذار','زمن القرار وعمر الطلبات المعلّقة',f8ExcSpeed],
+  [42,'admin','🔮','توقع نهاية الفصل','من سيُحرم إن استمر النمط الحالي',f8Forecast],
+  [43,'admin','🏆','ترتيب المجموعات','أكثر المجموعات التزاماً',f8GroupsRank],
+  [44,'admin','✍️','انضباط الرصد','تغطية رصد الحضور لدى كل أستاذ',f8Recording],
+  [45,'admin','🏫','إشغال القاعات','ساعات الاستخدام الأسبوعية لكل قاعة',f8Rooms],
+  [46,'admin','🧭','مقارنة المسارات','الهندسة والطب والصيدلة',f8Tracks],
+  [47,'admin','📰','التقرير الشهري التلقائي','فقرة جاهزة بلغة طبيعية',f8Month],
+  [48,'admin','📢','إعلانات مجدولة','اكتب الآن وانشر في الوقت المحدد',f8Announce],
+  [49,'admin','🎉','تعطيل يوم دراسي','إعلان عطلة طارئة بنقرة',f8Holiday],
+  [50,'admin','🧑‍🎓','الطالب 360°','كل شيء عن الطالب في شاشة واحدة',f8S360],
+  [51,'admin','🕵️','كاشف الحالات الشاذة','محاضرات بأرقام غير طبيعية',f8Anomaly],
+  [52,'admin','🔓','بيانات مفتوحة','CSV مجمّع دون أسماء',f8Open],
+  [53,'admin','📺','شاشة البهو','عرض تلقائي على شاشة الكلية',f8Kiosk],
+  [54,'admin','🛟','خطط التدخل','متابعة خطوات دعم الطلاب المعرّضين',f8Interv],
+  [55,'all','🆕','ما الجديد','كل ميزات الإصدار 8 في صفحة واحدة',null],
+  [56,'all','⌨️','اختصارات لوحة المفاتيح','تنقّل أسرع: اضغط ?',f8Keys],
+  [57,'all','🌙','الوضع الليلي التلقائي','داكن ليلاً بتوقيت مسقط',f8Night],
+  [58,'all','📶','مؤشر الاتصال','يعمل دون إنترنت ويخبرك بذلك',f8Conn],
+  [59,'all','🕰️','الساعة والتاريخ الهجري','مسقط والهجري والأسبوع الدراسي',f8Clock],
+  [60,'all','🔗','شارك أثر برمز QR','رابط تحميل التطبيق لزملائك',f8ShareQr],
+].map(([n,role,icon,title,desc,fn])=>({n,role,icon,title,desc,fn}));
+const V8_ROLE = {student:'الطالب', professor:'الأستاذ', admin:'العمادة', all:'للجميع'};
+function v8RoleOf(){ const r = Session.role; return r==='supervisor' ? 'admin' : r; }
+function v8Allowed(f){ const r = v8RoleOf(); if(f.role==='all') return true; if(r==='admin') return f.role==='admin' || f.role==='professor'; return f.role===r; }
+function v8HubTitle(){ return {student:'أدواتي', professor:'مختبر الأستاذ', admin:'مرصد العمادة', supervisor:'مرصد العمادة'}[Session.role] || 'أدوات أثر'; }
+function v8OpenF(n){ V8.open = n; if(CURRENT_PAGE!=='v8Hub') nav('v8Hub'); else renderPage(); window.scrollTo?.({top:0}); }
+function renderV8Hub(){
+  const f = V8.open && F8.find(x=>x.n===V8.open && v8Allowed(x) && x.fn);
+  const mc = document.getElementById('mainContent');
+  if(f){
+    let html; try{ html = f.fn(); }catch(e){ console.error(e); html = v8Empty('تعذّر فتح الأداة: '+esc(e.message)); }
+    mc.innerHTML = `<div class="page-head"><div><button class="btn btn-ghost btn-sm" onclick="V8.open=null;renderPage()">→ ${v8HubTitle()}</button><h1>${f.icon} ${esc(f.title)} <span class="v8-num">#${f.n}</span></h1><p class="sub">${esc(f.desc)}</p></div></div><div class="card v8-tool">${html}</div>`;
+    if(f.n===11) setTimeout(f8ShareDraw, 50);
+    if(f.n===14){ clearInterval(V8.timers.focus); f8FocusTick(); V8.timers.focus = setInterval(f8FocusTick, 15000); }
+    if(f.n===60) f8ShareQrDraw();
+    return;
+  }
+  V8.open = null;
+  const mine = F8.filter(v8Allowed), groups = ['student','professor','admin','all'].filter(r=>mine.some(f=>f.role===r));
+  mc.innerHTML = `<div class="page-head"><div><h1>${v8HubTitle()} <span class="v8-new">جديد · 8.0</span></h1><p class="sub">${mine.length} أداة جديدة في الإصدار 8 — اضغط أي بطاقة لفتحها</p></div>
+    <div><button class="btn btn-outline btn-sm" onclick="nav('v8News')">🆕 ما الجديد (60 ميزة)</button></div></div>
+    ${groups.map(r=>`<h3 class="v8-gh">${r==='all'?'للجميع':r==='professor'&&v8RoleOf()==='admin'?'أدوات الأساتذة (متاحة للعمادة)':'أدوات '+V8_ROLE[r]}</h3>
+    <div class="v8-grid">${mine.filter(f=>f.role===r).map(f=>`<button class="v8-card" onclick="${f.fn?`v8OpenF(${f.n})`:`nav('v8News')`}"><span class="v8-ico">${f.icon}</span><b>${esc(f.title)}</b><small>${esc(f.desc)}</small><i>#${f.n}</i></button>`).join('')}</div>`).join('')}`;
+}
+function renderV8News(){
+  const mc = document.getElementById('mainContent');
+  mc.innerHTML = `<div class="page-head"><div><h1>🆕 ما الجديد في أثر 8.0</h1><p class="sub">60 ميزة جديدة لم تكن في أي نظام حضور من قبل — تصل تلقائياً لتطبيق أندرويد والآيفون.</p></div></div>
+    <div class="v8-stats">${['student','professor','admin','all'].map(r=>`<div><b>${F8.filter(f=>f.role===r).length}</b><small>${V8_ROLE[r]}</small></div>`).join('')}</div>
+    ${['student','professor','admin','all'].map(r=>`<h3 class="v8-gh">${V8_ROLE[r]}</h3><div class="v8-news">${F8.filter(f=>f.role===r).map(f=>{ const ok = v8Allowed(f) && f.fn;
+      return `<div class="v8-ni ${ok?'':'dim'}"><i>${f.n}</i><span>${f.icon}</span><div><b>${esc(f.title)}</b><small>${esc(f.desc)}</small></div>${ok?`<button class="btn btn-outline btn-sm" onclick="v8OpenF(${f.n})">جرّب</button>`:''}</div>`; }).join('')}</div>`).join('')}`;
+}
+function v8WhatsNew(){
+  if(!Session.user || Session.role==='guardian') return; let seen; try{ seen = localStorage.getItem('nu_seen_ver'); }catch(e){}
+  if(seen===V8_VERSION) return; try{ localStorage.setItem('nu_seen_ver', V8_VERSION); }catch(e){}
+  if(document.getElementById('modal')?.classList.contains('show') || document.querySelector('.v7-pitch')) return;
+  const mine = F8.filter(f=>v8Allowed(f) && f.fn && f.role!=='all').slice(0,6);
+  openModal('🎉 تحديث أثر 8.0', `<p>وصلك تحديث جديد فيه <b>60 ميزة</b>. أبرز ما يخصك:</p><div class="v8-news">${mine.map(f=>`<div class="v8-ni"><span>${f.icon}</span><div><b>${esc(f.title)}</b><small>${esc(f.desc)}</small></div></div>`).join('')}</div>`,
+    `<button class="btn btn-ghost" onclick="closeModal()">لاحقاً</button><button class="btn btn-primary" onclick="closeModal();nav('v8Hub')">استكشف ${v8HubTitle()}</button>`);
+}
+function v8Boot(){
+  v8NightApply(); v8ClockTick(); v8AnnWatch(); if(!navigator.onLine) v8ConnBanner();
+  setTimeout(v8WhatsNew, 1200);
+}
+addEventListener('keydown', v8KeyHandler);
+addEventListener('online', v8ConnBanner); addEventListener('offline', v8ConnBanner);
+setInterval(()=>{ try{ v8ClockTick(); v8NightApply(); v8AnnWatch(); }catch(e){} }, 30000);
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -9327,6 +10250,8 @@ const NAV_ICONS = {
   messages:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
   academic:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12" width="4" height="3" rx=".5"/><path d="M14 13.5h3"/>',
   studentPlus:'<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
+  v8Hub:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
+  v8News:'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/>',
   rollcall:'<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V14a6 6 0 0 1-6 6h-.5A5.5 5.5 0 0 1 5 14.5V12a2 2 0 0 1 4 0"/>',
   command:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
   guardianPortal:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a3.8 3.8 0 0 1 7.5 0"/>',
@@ -9468,6 +10393,7 @@ document.addEventListener('click', e=>{
     setInterval(accessWatch, 20000);
     setInterval(v7RemindWatch, 30000);
     v7A11yApply();
+    v8Boot();
     aiInit();
     fillAuthScreen();
     if(Session.restore()){ if(Session.account()) bootApp(); else { Session.user = null; Session.role = null; } }

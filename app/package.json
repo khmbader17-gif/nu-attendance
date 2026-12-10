@@ -1,6 +1,6 @@
 {
   "name": "athar-nu-app",
-  "version": "7.1.0",
+  "version": "8.0.0",
   "private": true,
   "description": "أثر NU — تطبيق أندرويد (غلاف Capacitor لموقع النظام)",
   "scripts": { "sync": "cap sync android" },
