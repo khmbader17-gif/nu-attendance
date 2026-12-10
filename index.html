@@ -694,6 +694,18 @@ kbd{background:var(--bg);border:1px solid var(--border);border-bottom-width:2px;
   .v8-print-area .v8-seats{display:grid;gap:4px}.v8-print-area .v8-seat{border:1px solid #999;padding:4px;font-size:9pt;text-align:center}
 }
 
+/* ===== حماية رمز الحضور ===== */
+.qrg-wrap{position:relative;display:inline-block;padding:1.5rem .5rem;border-radius:14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.qrg-wrap img,.qrg-wrap canvas{pointer-events:none;-webkit-user-drag:none;user-drag:none}
+.qrg-wm{position:absolute;inset-inline:0;bottom:.2rem;font-size:.66rem;color:var(--text-dim);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;direction:rtl}
+.qrg-wrap::before{content:"🛡️ محمي من المشاركة";position:absolute;top:.25rem;inset-inline:0;font-size:.66rem;color:var(--text-dim)}
+.qrg-cover{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;background:var(--card);border-radius:14px;font-size:1.6rem;z-index:2}
+.qrg-cover b{font-size:.95rem}.qrg-cover small{font-size:.75rem;color:var(--text-dim)}
+html.qrg-hidden .qrg-cover{display:flex}
+html.qrg-hidden .qrg-wrap>:not(.qrg-cover){filter:blur(18px)}
+@media print{.qrg-wrap,#qrDisplayCard,.v7-idcard{visibility:hidden!important}}
+html.qrg-hidden #qrCodeTxt,html.qrg-hidden #v7Code{filter:blur(7px)}
+
 /* Storage indicator */
 .storage-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:.5rem}
 .storage-fill{height:100%;background:var(--c-present);transition:width .3s}
@@ -1083,7 +1095,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.0</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.1</span></footer>
   </div>
 </div>
 
@@ -1606,7 +1618,7 @@ const DB = {
     const sem = this.semesterDates();
     const def = {universityName:'الجامعة الوطنية للعلوم والتكنولوجيا', universityNameEn:'National University of Science and Technology',
       deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies',
-      lang:'ar', theme:'light', qrDynamicSeconds:30, lateAfterMinutes:10, semesterWeeks:16,
+      lang:'ar', theme:'light', qrDynamicSeconds:10, qrGuardRev:1, lateAfterMinutes:10, semesterWeeks:16,
       deviceSharePolicy:'flag', letterSeq:0, currentSemester:sem.name,
       semesterStart:localISO(sem.start), finalsStart:localISO(sem.finals)};
     Object.entries(def).forEach(([k,v])=>{ if(s[k]===undefined || s[k]==='') s[k] = v; });
@@ -1656,7 +1668,7 @@ const DB = {
     const d = this.data = {schema:DB_SCHEMA, settings:{
       universityName:'الجامعة الوطنية للعلوم والتكنولوجيا', universityNameEn:'National University of Science and Technology',
       deanship:'كلية الدراسات التأسيسية', deanshipEn:'School of Foundation Studies', profile:'foundation', seedRev:8, campus:'حرم مرتفعات المطار', tuitionPerHour:4,
-      lang:'ar', theme:'light', qrDynamicSeconds:30, lateAfterMinutes:10, semesterWeeks:16, deviceSharePolicy:'flag',
+      lang:'ar', theme:'light', qrDynamicSeconds:10, qrGuardRev:1, lateAfterMinutes:10, semesterWeeks:16, deviceSharePolicy:'flag',
       currentSemester:sem.name, semesterStart:localISO(sem.start), finalsStart:localISO(sem.finals), letterSeq:0,
       policy:{preset:'du', ...JSON.parse(JSON.stringify(POLICY_PRESETS.du.values))},
       geofence:{enabled:false, lat:23.5880, lng:58.3829, radius:400}, roomCapacity:{},
@@ -2137,6 +2149,7 @@ const Session = {
   logout(){
     if(this.user) DB.audit('logout', this.user.name);
     this.user = null; this.role = null;
+    try{ qrgNative(false); qrgShow(); }catch(e){}
     try{ sessionStorage.removeItem(this.KEY); }catch(e){}
   },
   account(){
@@ -2479,7 +2492,7 @@ function renderPage(){
   document.getElementById('pageSub').textContent = semesterWeekLabel();
   document.getElementById('footUni').textContent = `© ${new Date().getFullYear()} ${DB.data.settings.universityName} — ${DB.data.settings.deanship}`;
   document.getElementById('mainContent').innerHTML = '<div class="empty">…</div>';
-  setTimeout(()=>p.render(), 20);
+  setTimeout(()=>{ p.render(); try{ qrgSync(); }catch(e){} }, 20);
 }
 function newChart(canvas, cfg){ const ex = Chart.getChart(canvas); if(ex) ex.destroy(); return new Chart(canvas, cfg); }
 function nLect(n){ return n + ' ' + (n>=3 && n<=10 ? 'محاضرات' : 'محاضرة'); }
@@ -2841,6 +2854,7 @@ function renderQRSession(){
       </div>
       <div class="card" id="qrDisplayCard" style="display:none;text-align:center">
         <h3 id="qrTitle">امسح الرمز</h3>
+        <p class="text-dim" style="font-size:.72rem;margin:-.3rem 0 .4rem">🛡️ لقطة الشاشة لا تفيد: الرمز يتغيّر كل بضع ثوانٍ ويحمل وقته، ومحميّ تماماً في تطبيق أندرويد</p>
         <div class="qr-timer-ring" id="qrTimerRing"><span id="qrTimer">30</span></div>
         <div class="qr-box" id="qrBox"></div>
         <p class="text-dim" style="font-size:.78rem;margin-top:.8rem">الرمز: <span class="chip" id="qrCodeTxt" style="font-size:1rem;letter-spacing:.15rem">—</span></p>
@@ -4396,7 +4410,7 @@ async function renderSettings(){
     <div class="grid grid-2" style="margin-top:1rem">
       <div class="card"><h3>تسجيل الحضور عبر QR والنزاهة</h3>
         <div class="form-row">
-          <div class="field"><label>تغيّر رمز QR كل (ثانية)</label><input type="number" id="setQR" value="${s.qrDynamicSeconds}" min="10" max="120"></div>
+          <div class="field"><label>تغيّر رمز QR كل (ثانية)</label><input type="number" id="setQR" value="${s.qrDynamicSeconds}" min="5" max="120"></div>
           <div class="field"><label>يُعدّ متأخراً بعد (دقيقة)</label><input type="number" id="setLateMin" value="${s.lateAfterMinutes}" min="1" max="30"></div>
         </div>
         <div class="field"><label>تسجيل أكثر من طالب من الجهاز نفسه</label><select id="setDevPolicy">
@@ -4484,7 +4498,7 @@ function saveSettings(){
     excusedCounts: val('setExcCounts')==='1', lateRule: +val('setLateRule'), excuseWindowDays: num('setExcWin', 7, 1, 30),
     appealDaysBeforeFinal: num('setApDays', 5, 0, 30), appealOutcome: val('setApOut')};
   s.absenceLimitPercent = limit;
-  s.qrDynamicSeconds = num('setQR', 30, 10, 120); s.lateAfterMinutes = num('setLateMin', 10, 1, 30);
+  s.qrDynamicSeconds = num('setQR', 10, 5, 120); s.lateAfterMinutes = num('setLateMin', 10, 1, 30);
   if(Session.has('device.policy')){ s.deviceSharePolicy = val('setDevPolicy'); s.biometricCheckin = val('setBio'); }
   s.whatsapp = {enabled:document.getElementById('setWaOn').checked, autoSend:document.getElementById('setWaAuto').checked, botNumber:''};
   s.geofence = {enabled:document.getElementById('setGeoOn').checked, lat:num('setGeoLat', 23.588, -90, 90), lng:num('setGeoLng', 58.3829, -180, 180), radius:num('setGeoR', 400, 50, 5000)};
@@ -5040,6 +5054,7 @@ const FLAG_TYPES = {
   seat_conflict:{icon:'💺', label:'تعارض مقاعد', hint:'أكثر من طالب اختار المقعد نفسه — مؤشر قوي على حضور بالنيابة'},
   no_sound:{icon:'🎙️', label:'دون صوت القاعة', hint:'لم يلتقط الهاتف نغمات القاعة أثناء التسجيل'},
   bad_code:{icon:'🔢', label:'رموز خاطئة متكررة', hint:'3 محاولات متتالية برموز غير صحيحة'},
+  screen_capture:{icon:'📸', label:'محاولة لقطة شاشة', hint:'محاولة التقاط شاشة رمز الحضور أو البطاقة الرقمية (تُكتشف على الحاسوب، وتُمنع كلياً في تطبيق أندرويد)'},
   spot_fail:{icon:'🎯', label:'فشل التحقق العشوائي', hint:'لم يُدخل الرقم الظاهر في القاعة خلال المهلة — مؤشر على تسجيل حضور عن بُعد'},
 };
 const FLAG_STATUS = {open:['badge-warn','بانتظار المراجعة'], confirmed:['badge-banned','مخالفة مؤكدة'], dismissed:['badge-safe','تم التجاهل']};
@@ -10202,6 +10217,92 @@ addEventListener('keydown', v8KeyHandler);
 addEventListener('online', v8ConnBanner); addEventListener('offline', v8ConnBanner);
 setInterval(()=>{ try{ v8ClockTick(); v8NightApply(); v8AnnWatch(); }catch(e){} }, 30000);
 
+
+/* ============================================================
+   🛡️ حماية رمز الحضور من لقطات الشاشة ومشاركته (الإصدار 8.1)
+   1) تطبيق أندرويد: منع حقيقي للقطات الشاشة وتسجيلها (FLAG_SECURE) في صفحات الرموز
+   2) كل الأجهزة: رمز أقصر عمراً + علامة مائية زمنية + إخفاء الرمز عند محاولة الالتقاط أو مغادرة الصفحة
+   3) كشف محاولات الالتقاط على الحاسوب وتسجيلها في «النزاهة»
+   ============================================================ */
+const QRG = {native:null, nativeOn:false, warned:false, hideT:null, wmT:null, last:0};
+const QRG_PAGES = ['qrSession','checkIn','studentPlus'];
+function qrgPlugin(){
+  const C = window.Capacitor; if(!C || !(C.isNativePlatform && C.isNativePlatform())) return null;
+  if(QRG.native) return QRG.native;
+  try{ QRG.native = (C.Plugins && C.Plugins.ScreenGuard) || (C.registerPlugin && C.registerPlugin('ScreenGuard')) || null; }catch(e){ QRG.native = null; }
+  return QRG.native;
+}
+async function qrgNative(on){
+  const P = qrgPlugin(); if(!P){ return false; }
+  if(QRG.nativeOn===on) return true;
+  try{ await P[on ? 'enable' : 'disable'](); QRG.nativeOn = on; return true; }
+  catch(e){
+    if(on && !QRG.warned){ QRG.warned = true; try{ toast('حدّث تطبيق أثر من صفحة التحميل لتفعيل منع لقطات الشاشة','warn'); }catch(x){} }
+    return false;
+  }
+}
+function qrgPageNeeds(){ return Session.user && QRG_PAGES.includes(CURRENT_PAGE) && (CURRENT_PAGE!=='studentPlus' || V7.plusTab==='card'); }
+function qrgSync(){ qrgNative(!!qrgPageNeeds()); qrgWatermark(); }
+/* علامة مائية زمنية حول الرمز: أي لقطة تحمل الوقت والشعبة فيُعرف أنها قديمة ومن أين تسرّبت */
+function qrgWatermark(){
+  clearInterval(QRG.wmT);
+  const targets = [['qrBox', ()=>{ const q = ACTIVE_QR && (DB.data.qrSessions||[]).find(x=>x.id===ACTIVE_QR); return q ? DB.sectionLabel(q.sectionId) : ''; }],
+                   ['v7Qr', ()=>DB.getStudent(Session.user?.id)?.studentNo || '']];
+  const draw = ()=>{
+    let any = false;
+    targets.forEach(([id, label])=>{
+      const box = document.getElementById(id); if(!box) return; any = true;
+      let wrap = box.parentElement;
+      if(!wrap.classList.contains('qrg-wrap')){
+        wrap = document.createElement('div'); wrap.className = 'qrg-wrap'; box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+        wrap.insertAdjacentHTML('beforeend', `<div class="qrg-cover">🛡️<b>الرمز مخفي</b><small>عُد إلى الصفحة لإظهاره</small></div><div class="qrg-wm"></div>`);
+        ['contextmenu','dragstart','selectstart'].forEach(ev=>wrap.addEventListener(ev, e=>e.preventDefault()));
+      }
+      const t = new Date().toLocaleTimeString('en-GB', {timeZone:'Asia/Muscat'});
+      wrap.querySelector('.qrg-wm').textContent = `سري · ${t} · ${label()} · لا يُشارك`;
+    });
+    if(!any) clearInterval(QRG.wmT);
+  };
+  setTimeout(()=>{ draw(); QRG.wmT = setInterval(draw, 1000); }, 60);
+}
+function qrgHide(ms){
+  document.documentElement.classList.add('qrg-hidden'); clearTimeout(QRG.hideT);
+  if(ms) QRG.hideT = setTimeout(()=>document.documentElement.classList.remove('qrg-hidden'), ms);
+}
+function qrgShow(){ clearTimeout(QRG.hideT); document.documentElement.classList.remove('qrg-hidden'); }
+function qrgCaught(how){
+  if(!qrgPageNeeds()) return;
+  qrgHide(4000);
+  if(Date.now() - QRG.last < 5000) return; QRG.last = Date.now();
+  if(Session.role==='student'){
+    const q = activeQRSessions().find(x=>(DB.getStudent(Session.user.id)?.enrollments||[]).some(e=>e.sectionId===x.sectionId));
+    addFlag('screen_capture', [Session.user.id], `محاولة التقاط الشاشة (${how}) في صفحة ${CURRENT_PAGE==='checkIn'?'تسجيل الحضور':'البطاقة الرقمية'}`, q?.id);
+    toast('🛡️ لقطات الشاشة غير مسموحة لرموز الحضور — سُجّلت المحاولة', 'warn');
+  } else {
+    toast('🛡️ أُخفي الرمز مؤقتاً: لقطة الشاشة لن تفيد أحداً — الرمز يتغيّر كل '+(DB.data.settings.qrDynamicSeconds||10)+' ثوانٍ', 'info');
+  }
+}
+/* المفاتيح المعروفة لالتقاط الشاشة على الحاسوب (Windows / macOS) */
+addEventListener('keydown', e=>{
+  const k = (e.key||'').toLowerCase();
+  if(k==='printscreen' || (e.metaKey && e.shiftKey && ['3','4','5','s'].includes(k)) || ((e.ctrlKey||e.metaKey) && k==='p' && qrgPageNeeds())){
+    if(k==='p') e.preventDefault();
+    qrgCaught(k==='printscreen' ? 'PrintScreen' : k==='p' ? 'طباعة' : 'اختصار التقاط');
+  }
+}, true);
+addEventListener('keyup', e=>{ if((e.key||'').toLowerCase()==='printscreen'){ try{ navigator.clipboard?.writeText?.(''); }catch(x){} qrgCaught('PrintScreen'); } }, true);
+/* إخفاء الرمز عند مغادرة الصفحة أو التطبيق (يمنع ظهوره في صورة المهام المتعددة وأدوات القص) */
+document.addEventListener('visibilitychange', ()=>{ if(!qrgPageNeeds()) return; if(document.hidden) qrgHide(); else qrgShow(); });
+addEventListener('blur', ()=>{ if(qrgPageNeeds() && Session.role==='student') qrgHide(); });
+addEventListener('focus', ()=>{ if(Session.role==='student') qrgShow(); });
+addEventListener('pagehide', ()=>qrgHide());
+/* الترقية: رمز أقصر عمراً (10 ثوانٍ بدل 30) */
+function qrgMigrate(){
+  const s = DB.data?.settings; if(!s || s.qrGuardRev>=1) return;
+  if(!(s.qrDynamicSeconds<=10)) s.qrDynamicSeconds = 10;
+  s.qrGuardRev = 1; DB.save();
+}
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -10393,6 +10494,7 @@ document.addEventListener('click', e=>{
     setInterval(accessWatch, 20000);
     setInterval(v7RemindWatch, 30000);
     v7A11yApply();
+    qrgMigrate();
     v8Boot();
     aiInit();
     fillAuthScreen();
