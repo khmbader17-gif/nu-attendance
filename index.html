@@ -1136,7 +1136,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.4</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.5</span></footer>
   </div>
 </div>
 
@@ -2213,7 +2213,7 @@ const Session = {
     if(this.role==='guardian') return false;
     if(page==='command') return this.role==='admin' || (this.role==='supervisor' && this.has('audit.view'));
     if(page==='rollcall') return this.role==='professor' || this.role==='admin' || (this.role==='supervisor' && this.has('attendance.edit'));
-    if(page==='maintenance') return this.role==='admin';
+    if(page==='maintenance') return this.role==='admin' || this.has('maintenance.manage');
     if(page==='v8Hub' || page==='v8News') return true;
     if(this.role==='admin') return true;
     if(this.role==='supervisor'){
@@ -5532,6 +5532,7 @@ const PERMS = {
   'audit.view':      'الاطلاع على سجل التدقيق',
   'messages.office': 'الرد على صندوق رسائل مكتب الحضور',
   'academic.manage': 'إدارة الجداول والمقررات والشعب والأساتذة والتسجيل',
+  'maintenance.manage': 'المطوّرون: تفعيل وجدولة وإيقاف وضع الصيانة',
 };
 const SUPERVISOR_DEFAULT_PERMS = ['attendance.edit','excuses.decide','letters.issue','integrity.review','cases.manage','nudges.send','messages.office'];
 function supervisorPerms(acc){ return Array.isArray(acc?.perms) ? acc.perms : SUPERVISOR_DEFAULT_PERMS; }
@@ -10360,7 +10361,8 @@ async function maintFetch(){
   if(!/^https?:/.test(location.protocol)) return MAINT.file;
   try{
     const r = await fetch('maintenance.json?t='+Date.now(), {cache:'no-store'});
-    if(r.ok){ MAINT.file = await r.json(); MAINT.fetchedAt = Date.now(); }
+    if(r.ok){ const f = await r.json(); MAINT.fetchedAt = Date.now();
+      if(MAINT.pending && Date.now()-MAINT.pending.at < 180000 && (f.updatedAt||'') < (MAINT.pending.f.updatedAt||'')) MAINT.file = MAINT.pending.f; else { MAINT.file = f; MAINT.pending = null; } }
   }catch(e){}
   return MAINT.file;
 }
@@ -10379,7 +10381,7 @@ function maintState(){
 }
 function maintAllowed(m){
   const allow = (m && Array.isArray(m.allow) && m.allow.length) ? m.allow : ['admin'];
-  return !!(Session.user && allow.includes(Session.role));
+  return !!(Session.user && (allow.includes(Session.role) || (Session.role==='supervisor' && Session.has('maintenance.manage'))));
 }
 function maintFmt(ts){ return new Date(ts).toLocaleString('ar-OM-u-nu-latn', {timeZone:'Asia/Muscat', weekday:'long', hour:'2-digit', minute:'2-digit', day:'numeric', month:'long'}); }
 function maintOverlay(st){
@@ -10410,7 +10412,7 @@ function maintBanner(st){
   if(!st){ b && b.remove(); return; }
   if(!b){ b = document.createElement('div'); b.id = 'maintBanner'; document.body.appendChild(b); }
   b.className = st.on ? 'mt-banner staff' : 'mt-banner';
-  b.innerHTML = st.on ? `🛠️ وضع الصيانة مفعّل — المستخدمون لا يرون النظام الآن. <a onclick="nav('maintenance')">إدارة الصيانة</a>`
+  b.innerHTML = st.on ? `🛠️ وضع الصيانة مفعّل — المستخدمون لا يرون النظام الآن.${maintCanManage()?` <a onclick="nav('maintenance')">إدارة الصيانة</a> · <a onclick="maintQuickStop()">إيقاف الآن</a>`:''}`
     : `🛠️ صيانة مجدولة ${maintFmt(st.startsAt)}${st.endsAt?` حتى ${new Date(st.endsAt).toLocaleTimeString('ar-OM-u-nu-latn',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'})}`:''} — احفظ عملك قبلها. <a onclick="this.parentElement.remove()">✕</a>`;
 }
 function maintApply(){
@@ -10438,7 +10440,86 @@ function maintStart(){
   addEventListener('online', maintCheck);
 }
 
-/* ---------- صفحة إدارة الصيانة (للعمادة) ---------- */
+/* ---------- النشر من داخل الموقع (دون الدخول إلى GitHub) ----------
+   مفتاح نشر يُدخله المطوّر مرة واحدة، ويُحفظ مشفّراً على الجهاز (AES-256 + رمز حماية)، ولا يُرسل إلا إلى خادم الموقع */
+const MAINT_KEY = 'nu_maint_pub';
+let MAINT_TOKEN = null;
+function maintCanManage(){ return Session.role==='admin' || Session.has('maintenance.manage'); }
+function maintPubStored(){ try{ return JSON.parse(localStorage.getItem(MAINT_KEY)||'null'); }catch(e){ return null; } }
+function maintPublishCard(){
+  const st = maintPubStored(), cloud = typeof Cloud!=='undefined' && Cloud.enabled;
+  if(!st && !cloud) return `<p class="text-dim" style="font-size:.85rem">لم يُربط النشر بعد على هذا الجهاز. يقوم المطوّر بذلك <b>مرة واحدة</b>، وبعدها تُفعَّل الصيانة وتُجدول وتُوقف من هنا مباشرة.</p>
+    <div class="field"><label>مفتاح النشر</label><input type="password" id="mtTok" placeholder="github_pat_…" autocomplete="off" dir="ltr"></div>
+    <div class="field"><label>رمز حماية تختاره (6 أحرف على الأقل)</label><input type="password" id="mtPin" autocomplete="new-password"></div>
+    <button class="btn btn-primary btn-block" onclick="maintPubSetup()">🔐 ربط وحفظ مشفّراً</button>
+    <details style="margin-top:.7rem"><summary class="text-dim" style="font-size:.8rem">كيف يحصل المطوّر على مفتاح النشر؟</summary><ol class="mt-steps">
+      <li>من حساب GitHub المالك للمستودع: Settings ← Developer settings ← Fine-grained tokens ← Generate.</li>
+      <li>Repository access: <b>Only select repositories</b> ← <code>nu-attendance</code>.</li>
+      <li>Permissions ← Contents: <b>Read and write</b> فقط. ثم انسخ المفتاح والصقه هنا.</li></ol>
+      <p class="text-dim" style="font-size:.76rem">المفتاح لا يستطيع إلا تعديل ملفات هذا المستودع، ويُحفظ مشفّراً على هذا الجهاز فقط.</p></details>`;
+  return `<div class="mt-pub-ok">${st?'🔐 النشر مربوط على هذا الجهاز':''}${st&&cloud?' · ':''}${cloud?'☁️ المزامنة السحابية مفعّلة':''}</div>
+    <button class="btn btn-primary btn-block mt-big" onclick="maintPublish()">🚀 تطبيق الإجراء على كل الأجهزة</button>
+    <button class="btn btn-outline btn-block" onclick="maintQuickStop()">⏹ إيقاف الصيانة فوراً</button>
+    <p class="text-dim" style="font-size:.8rem;margin-top:.6rem">يصل لكل الهواتف والحواسيب والتطبيقات خلال دقيقة تقريباً${cloud?'، وفوراً للأجهزة المتصلة بالمزامنة':''}. كل إجراء يُسجَّل في سجل التدقيق باسمك.</p>
+    ${st?`<button class="btn btn-ghost btn-sm" onclick="maintPubRemove()">إزالة الربط من هذا الجهاز</button>`:''}`;
+}
+async function maintGh(method, path, body){
+  const r = await fetch(`https://api.github.com/repos/${MAINT.repo}/${path}`, {method, headers:{'Authorization':'Bearer '+MAINT_TOKEN, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(body?{'Content-Type':'application/json'}:{})}, body: body ? JSON.stringify(body) : undefined, cache:'no-store'});
+  if(!r.ok){ const t = await r.text().catch(()=>''); const e = new Error(r.status===401 ? 'المفتاح غير صالح أو منتهي' : r.status===403 || r.status===404 ? 'المفتاح لا يملك صلاحية الكتابة على المستودع' : 'تعذّر الاتصال ('+r.status+')'); e.detail = t; throw e; }
+  return r.status===204 ? null : r.json();
+}
+async function maintPubSetup(){
+  const tok = (document.getElementById('mtTok')?.value||'').trim(), pin = document.getElementById('mtPin')?.value||'';
+  if(tok.length<20){ toast('الصق مفتاح النشر كاملاً','warn'); return; }
+  if(pin.length<6){ toast('رمز الحماية 6 أحرف على الأقل','warn'); return; }
+  MAINT_TOKEN = tok;
+  try{ await maintGh('GET', 'contents/maintenance.json?ref=main'); }
+  catch(e){ MAINT_TOKEN = null; toast('❌ '+e.message,'error'); return; }
+  localStorage.setItem(MAINT_KEY, JSON.stringify(await waEncrypt({token:tok}, pin)));
+  DB.audit('maintenance', 'ربط النشر من داخل الموقع'); toast('✅ رُبط النشر وحُفظ مشفّراً','success'); renderPage();
+}
+function maintPubRemove(){ localStorage.removeItem(MAINT_KEY); MAINT_TOKEN = null; DB.audit('maintenance','إزالة ربط النشر'); renderPage(); }
+function maintUnlock(){
+  if(MAINT_TOKEN || !maintPubStored()) return Promise.resolve(true);
+  return new Promise(res=>{
+    MAINT._res = res;
+    openModal('🔐 رمز الحماية', `<p style="font-size:.88rem">أدخل رمز الحماية لفتح مفتاح النشر (يبقى مفتوحاً حتى الخروج).</p><div class="field"><input type="password" id="mtPinU" autocomplete="current-password" onkeydown="if(event.key==='Enter')maintUnlockGo()"></div><div id="mtPinErr" class="text-dim" style="color:var(--c-absent);font-size:.82rem"></div>`,
+      `<button class="btn btn-ghost" onclick="closeModal();MAINT._res&&MAINT._res(false)">إلغاء</button><button class="btn btn-primary" onclick="maintUnlockGo()">فتح</button>`);
+    setTimeout(()=>document.getElementById('mtPinU')?.focus(), 80);
+  });
+}
+async function maintUnlockGo(){
+  try{ MAINT_TOKEN = (await waDecrypt(maintPubStored(), document.getElementById('mtPinU').value)).token; closeModal(); MAINT._res && MAINT._res(true); }
+  catch(e){ const er = document.getElementById('mtPinErr'); if(er) er.textContent = 'رمز الحماية غير صحيح'; }
+}
+function maintB64(str){ const b = new TextEncoder().encode(str); let s = ''; b.forEach(x=>s+=String.fromCharCode(x)); return btoa(s); }
+async function maintPublish(f){
+  if(!maintCanManage()){ toast('غير مصرّح','error'); return; }
+  f = f || maintForm();
+  const label = f.active ? 'تفعيل الصيانة' : f.scheduled ? 'جدولة صيانة' : 'إيقاف الصيانة';
+  if(f.scheduled && Date.parse(f.startsAt) < Date.now()-60000){ toast('وقت البدء في الماضي — اختر «تفعيل الآن» أو وقتاً لاحقاً','warn'); return; }
+  if(f.active){ const ok = await uiConfirm(`سيُغلق النظام الآن لكل المستخدمين${f.endsAt?' حتى '+maintFmt(Date.parse(f.endsAt)):''}. متابعة؟`); if(!ok) return; }
+  f.by = Session.user.name; f.updatedAt = new Date().toISOString();
+  let sent = [];
+  const cloud = typeof Cloud!=='undefined' && Cloud.enabled;
+  if(cloud){ DB.data.settings.maintenance = (f.active||f.scheduled) ? f : null; DB.save(); sent.push('المزامنة السحابية'); }
+  if(maintPubStored()){
+    if(!(await maintUnlock())) return;
+    const btn = document.querySelector('.mt-big'); if(btn){ btn.disabled = true; btn.textContent = '⏳ جارٍ النشر…'; }
+    try{
+      const cur = await maintGh('GET', 'contents/maintenance.json?ref=main');
+      await maintGh('PUT', 'contents/maintenance.json', {message:`وضع الصيانة: ${label} — ${Session.user.name}`, content:maintB64(JSON.stringify(f, null, 2)+'\n'), sha:cur.sha, branch:'main'});
+      sent.push('كل الأجهزة');
+    }catch(e){ toast('❌ لم يُنشر: '+e.message,'error'); if(btn){ btn.disabled = false; btn.textContent = '🚀 تطبيق الإجراء على كل الأجهزة'; } if(!sent.length) return; }
+  }
+  if(!sent.length){ toast('اربط النشر أولاً','warn'); return; }
+  MAINT.file = f; MAINT.pending = {f, at:Date.now()};
+  DB.audit('maintenance', `${label}${f.endsAt?' حتى '+maintFmt(Date.parse(f.endsAt)):''}`);
+  toast(`✅ ${label} — يصل خلال دقيقة تقريباً`, 'success'); maintApply(); renderPage();
+}
+function maintQuickStop(){ maintPublish({active:false, scheduled:false, title:'النظام قيد الصيانة', message:'', startsAt:null, endsAt:null, allow:['admin']}); }
+
+/* ---------- صفحة إدارة الصيانة (للعمادة والمطورين) ---------- */
 function maintJson(f){ return JSON.stringify(f, null, 2); }
 function maintForm(){
   const v = id=>document.getElementById(id)?.value || '';
@@ -10453,34 +10534,24 @@ function maintForm(){
 function renderMaintenance(){
   const st = maintState(), f = MAINT.file || {}, cloud = typeof Cloud!=='undefined' && Cloud.enabled;
   const nowL = new Date(Date.now()+3600000+4*3600000).toISOString().slice(0,16);
-  const ghAct = `https://github.com/${MAINT.repo}/actions/workflows/maintenance.yml`, ghEdit = `https://github.com/${MAINT.repo}/edit/main/maintenance.json`;
   document.getElementById('mainContent').innerHTML = `
-  <div class="page-head"><div><h1>🛠️ وضع الصيانة</h1><p class="sub">أغلق النظام مؤقتاً أثناء التحديث أو الصيانة، ويظهر للمستخدمين إشعار «قيد الصيانة» حتى الانتهاء</p></div>
+  <div class="page-head"><div><h1>🛠️ وضع الصيانة</h1><p class="sub">للعمادة والمطورين فقط — حدّد وقت الصيانة ومدتها، ويظهر للمستخدمين إشعار «قيد الصيانة» حتى الانتهاء</p></div>
     <div><button class="btn btn-outline btn-sm" onclick="maintCheck().then(renderPage)">↻ تحديث الحالة</button></div></div>
   <div class="mt-status ${st.on?'on':st.soon?'soon':'off'}"><b>${st.on?'🔴 الصيانة مفعّلة الآن':st.soon?'🟠 صيانة مجدولة':'🟢 النظام يعمل طبيعياً'}</b>
     <small>${st.on ? (st.endsAt?'العودة المتوقعة: '+maintFmt(st.endsAt):'دون وقت انتهاء محدد') : st.soon ? 'تبدأ '+maintFmt(st.startsAt) : 'آخر فحص للملف: '+(MAINT.fetchedAt?new Date(MAINT.fetchedAt).toLocaleTimeString('ar-OM-u-nu-latn'):'—')}</small></div>
   <div class="grid grid-2" style="margin-top:1rem">
     <div class="card"><h3>1) إعداد الإشعار</h3>
-      <div class="field"><label>الإجراء</label><select id="mtMode" onchange="maintPreview()"><option value="now">تفعيل الصيانة الآن</option><option value="later">جدولة صيانة</option><option value="off">إيقاف الصيانة</option></select></div>
+      <div class="field"><label>الإجراء</label><select id="mtMode" onchange="maintPreview()"><option value="later">جدولة صيانة في وقت محدد</option><option value="now">تفعيل الصيانة الآن</option><option value="off">إيقاف الصيانة</option></select></div>
       <div class="field" id="mtStartF"><label>وقت البدء (بتوقيت مسقط)</label><input type="datetime-local" id="mtStart" value="${nowL}" oninput="maintPreview()"></div>
       <div class="field"><label>المدة المتوقعة (دقيقة)</label><input type="number" id="mtMins" min="5" max="1440" value="60" oninput="maintPreview()"></div>
       <div class="field"><label>العنوان</label><input id="mtTitle" maxlength="60" value="${esc(f.title||'النظام قيد الصيانة')}" oninput="maintPreview()"></div>
       <div class="field"><label>الرسالة للمستخدمين</label><textarea id="mtMsg" rows="3" maxlength="300" oninput="maintPreview()">${esc(f.message||'نعمل على تحديث «أثر» بميزات جديدة. سيعود النظام للعمل قريباً — شكراً لصبركم.')}</textarea></div>
       <div class="field"><label>يُسمح لهم بالدخول أثناء الصيانة</label><div class="filters mt-allow">
-        <label><input type="checkbox" class="mtAllow" value="admin" checked disabled> العمادة</label>
+        <label><input type="checkbox" class="mtAllow" value="admin" checked disabled> العمادة والمطورون</label>
         <label><input type="checkbox" class="mtAllow" value="supervisor" ${f.allow?.includes('supervisor')?'checked':''} onchange="maintPreview()"> المشرفون</label>
         <label><input type="checkbox" class="mtAllow" value="professor" ${f.allow?.includes('professor')?'checked':''} onchange="maintPreview()"> الأساتذة</label></div></div>
     </div>
-    <div class="card"><h3>2) النشر لكل الأجهزة</h3>
-      <p class="text-dim" style="font-size:.84rem">بيانات كل مستخدم محفوظة على جهازه، لذلك تُدار الصيانة من ملف <code>maintenance.json</code> على الموقع، فيصل التغيير إلى كل هاتف وحاسوب وتطبيق خلال دقيقة تقريباً.</p>
-      <a class="btn btn-primary btn-block" href="${ghAct}" target="_blank" rel="noopener">▶ الطريقة الأسهل: زر الصيانة في GitHub</a>
-      <ol class="mt-steps"><li>افتح الرابط ← اضغط <b>Run workflow</b>.</li><li>اختر الإجراء واكتب الرسالة والمدة كما في النموذج.</li><li>اضغط <b>Run workflow</b> الأخضر — يُغلق النظام خلال دقيقة تقريباً.</li></ol>
-      <div class="mt-or">أو</div>
-      <button class="btn btn-outline btn-block" onclick="maintCopy()">📋 نسخ محتوى الملف الجاهز</button>
-      <a class="btn btn-ghost btn-block" href="${ghEdit}" target="_blank" rel="noopener">✏️ فتح الملف للتعديل على GitHub ثم الصق وانشر</a>
-      ${cloud ? `<div class="mt-or">مزامنة سحابية</div><button class="btn btn-accent btn-block" onclick="maintCloud()">⚡ تطبيق فوري عبر المزامنة السحابية</button>` : ''}
-      <details style="margin-top:.8rem"><summary class="text-dim" style="font-size:.8rem">معاينة الملف</summary><pre class="mt-pre" id="mtPre"></pre></details>
-    </div>
+    <div class="card"><h3>2) التطبيق على كل الأجهزة</h3>${maintPublishCard()}</div>
   </div>
   <div class="card" style="margin-top:1rem"><h3>معاينة ما يراه المستخدم</h3><div class="mt-preview" id="mtPrev"></div></div>`;
   maintPreview();
@@ -10493,11 +10564,9 @@ function maintPreview(){
   p.innerHTML = f.active || f.scheduled ? `<div class="mt-card mini"><div class="mt-gear">🛠️</div><h1>${esc(f.title)}</h1><p>${esc(f.message)}</p>${f.endsAt?`<div class="mt-eta"><small>العودة المتوقعة</small><b>${maintFmt(Date.parse(f.endsAt))}</b></div>`:''}<div class="mt-live"><i></i> تُفتح الصفحة تلقائياً فور انتهاء الصيانة</div></div>`
     : '<p class="text-dim">لا إشعار — النظام سيعمل طبيعياً لكل المستخدمين.</p>';
 }
-function maintCopy(){ const t = maintJson(maintForm()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نُسخ — الصقه في ملف maintenance.json','success')).catch(()=>prompt('انسخ:', t)); DB.audit('maintenance', 'تجهيز ملف الصيانة'); }
-function maintCloud(){ const f = maintForm(); DB.data.settings.maintenance = (f.active||f.scheduled) ? f : null; DB.save(); DB.audit('maintenance', f.active?'تفعيل فوري (سحابي)':f.scheduled?'جدولة (سحابي)':'إيقاف (سحابي)'); toast('طُبّق عبر المزامنة السحابية','success'); maintApply(); renderPage(); }
 
 /* ---------- التحديث التلقائي: كل جهاز يتحقق من رقم الإصدار المنشور ويحدّث نفسه ---------- */
-const APP_BUILD = '8.4';
+const APP_BUILD = '8.5';
 const UPD = {busy:false};
 async function updCheck(){
   if(UPD.busy || !/^https?:/.test(location.protocol)) return;
