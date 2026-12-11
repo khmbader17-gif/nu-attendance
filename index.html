@@ -747,6 +747,15 @@ html.maint-on body{overflow:hidden}
 .alrt-row input{width:20px;height:20px;flex-shrink:0}
 .notif-head .alrt-gear{margin-inline-start:auto;margin-inline-end:.3rem}
 
+/* ===== قفل التطبيق بالبصمة ===== */
+#bioLock{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;background:radial-gradient(120% 90% at 80% 0%,#3A3487,#1E1A52);color:#fff;text-align:center}
+#bioLock .bl-in img,#bioLock .bl-in svg{width:72px!important;height:72px!important;display:block;margin:0 auto}
+#bioLock h2{margin:1rem 0 .2rem;color:#fff}#bioLock p{opacity:.8;margin-bottom:1.6rem}
+.bl-btn{display:flex;flex-direction:column;align-items:center;gap:.4rem;margin:0 auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:22px;padding:1rem 1.6rem;font:inherit;font-size:.95rem;cursor:pointer}
+.bl-btn span{font-size:2.6rem}
+.bl-out{margin-top:1.4rem;background:none;border:0;color:#fff;opacity:.7;font:inherit;text-decoration:underline;cursor:pointer}
+.bio-lock-row{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin-top:.6rem}
+
 /* Storage indicator */
 .storage-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:.5rem}
 .storage-fill{height:100%;background:var(--c-present);transition:width .3s}
@@ -1136,7 +1145,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.5</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.6</span></footer>
   </div>
 </div>
 
@@ -10566,7 +10575,7 @@ function maintPreview(){
 }
 
 /* ---------- التحديث التلقائي: كل جهاز يتحقق من رقم الإصدار المنشور ويحدّث نفسه ---------- */
-const APP_BUILD = '8.5';
+const APP_BUILD = '8.6';
 const UPD = {busy:false};
 async function updCheck(){
   if(UPD.busy || !/^https?:/.test(location.protocol)) return;
@@ -10733,6 +10742,111 @@ function alrtSettings(){
     `<button class="btn btn-ghost" onclick="alrtEnable()">طلب الإذن</button><button class="btn btn-outline" onclick="alrtTest()">▶ تجربة</button><button class="btn btn-primary" onclick="closeModal()">تم</button>`);
 }
 
+
+/* ============================================================
+   🔐 البصمة داخل تطبيق أندرويد (الإصدار 8.6)
+   متصفح الهاتف يستخدم مفاتيح المرور (WebAuthn)، لكن WebView في التطبيق لا يدعمها،
+   لذلك يستخدم التطبيق بصمة النظام مباشرة (BiometricPrompt) مع مفتاح جهاز سري محفوظ في Android Keystore.
+   النظام يحفظ بصمة SHA-256 للمفتاح فقط — لا كلمة مرور ولا بصمة إصبع.
+   ============================================================ */
+const NBIO = {type:null, lockAt:0, locked:false, auto:false};
+const NBIO_SERVER = 'om.nu.athar.login';
+const NBIO_TYPES = {1:'Touch ID', 2:'Face ID', 3:'البصمة', 4:'بصمة الوجه', 5:'بصمة القزحية', 6:'البصمة'};
+function nbioPlugin(){
+  const C = window.Capacitor; if(!C || !(C.isNativePlatform && C.isNativePlatform())) return null;
+  try{ return (C.Plugins && C.Plugins.NativeBiometric) || (C.registerPlugin && C.registerPlugin('NativeBiometric')) || null; }catch(e){ return null; }
+}
+const NBIO_ON = !!nbioPlugin();
+async function nbioAvailable(){
+  const P = nbioPlugin(); if(!P) return false;
+  try{ const r = await P.isAvailable({useFallback:true}); NBIO.type = r.biometryType; return !!r.isAvailable; }catch(e){ return false; }
+}
+async function nbioVerify(reason){
+  const P = nbioPlugin();
+  await P.verifyIdentity({reason, title:'أثر NU', subtitle:reason, description:'ضع إصبعك على مستشعر البصمة', negativeButtonText:'إلغاء', useFallback:true, maxAttempts:5});
+}
+function nbioErr(e){ const m = String(e?.message||e||''); return /cancel|إلغاء|10|13/i.test(m) ? 'أُلغيت العملية' : /lock/i.test(m) ? 'البصمة مقفلة مؤقتاً — حاول بعد قليل أو استخدم كلمة المرور' : 'لم يتم التحقق من البصمة'; }
+async function nbioToken(){ try{ const c = await nbioPlugin().getCredentials({server:NBIO_SERVER}); return c && c.password ? c : null; }catch(e){ return null; } }
+function nbioOwner(token){
+  const h = sha256('nbio|'+token);
+  for(const acc of [...DB.data.staff, ...DB.data.professors, ...DB.data.students]){
+    const pk = (acc.passkeys||[]).find(p=>p.native && p.tokenHash===h);
+    if(pk) return {acc, pk, role:accountRole(acc)};
+  }
+  return null;
+}
+
+if(NBIO_ON){
+  const _removePasskey = removePasskey;
+  passkeySupported = function(){ return true; };
+  platformAuthAvailable = nbioAvailable;
+  registerPasskey = async function(){
+    const acc = Session.account(); if(!acc) return;
+    if(!(await nbioAvailable())){ toast('فعّل البصمة وقفل الشاشة من إعدادات الهاتف أولاً', 'warn'); return; }
+    try{ await nbioVerify('تفعيل الدخول بالبصمة'); }catch(e){ toast(nbioErr(e), 'warn'); return; }
+    const raw = crypto.getRandomValues(new Uint8Array(32)), token = b64u.enc(raw), id = 'nat_'+sha256(token).slice(0,16);
+    try{ await nbioPlugin().setCredentials({username:Session.role+'|'+(acc.username||acc.studentNo||acc.id), password:token, server:NBIO_SERVER}); }
+    catch(e){ toast('تعذّر حفظ مفتاح البصمة في الهاتف', 'error'); return; }
+    // مفتاح واحد لكل جهاز: أزل أي تسجيل سابق لهذا الجهاز من الحسابات
+    acc.passkeys = (acc.passkeys||[]).filter(p=>!(p.native && p.id===pkHint()?.credId));
+    acc.passkeys.push({id, native:true, tokenHash:sha256('nbio|'+token), alg:0, label:'تطبيق أندرويد — '+(NBIO_TYPES[NBIO.type]||'البصمة'), createdAt:new Date().toISOString(), lastUsedAt:null});
+    DB.save(); DB.audit('passkey.add', `${pickName(acc)} — تطبيق أندرويد`);
+    setPkHint({credId:id, role:Session.role, username:acc.username, name:pickName(acc)});
+    toast('✅ فُعّل الدخول بالبصمة في التطبيق', 'success');
+    if(document.getElementById('pkList')) showProfileMenu();
+  };
+  passkeyLogin = async function(){
+    if(!DB.data){ toast('جارٍ تحميل البيانات…', 'info'); return; }
+    const c = await nbioToken();
+    if(!c){ toast('لم تُفعَّل البصمة على هذا الهاتف بعد — ادخل بكلمة المرور ثم فعّلها من ملفك الشخصي', 'info'); setPkHint(null); refreshPasskeyButton(); return; }
+    try{ await nbioVerify('الدخول إلى أثر'); }catch(e){ toast(nbioErr(e), 'warn'); return; }
+    const own = nbioOwner(c.password);
+    if(!own){ try{ await nbioPlugin().deleteCredentials({server:NBIO_SERVER}); }catch(e){} setPkHint(null); refreshPasskeyButton();
+      toast('هذه البصمة لم تعد مرتبطة بحساب — ادخل بكلمة المرور وفعّلها من جديد', 'error'); return; }
+    if(own.acc.active===false){ toast('الحساب موقوف', 'error'); return; }
+    own.pk.lastUsedAt = new Date().toISOString();
+    setPkHint({credId:own.pk.id, role:own.role, username:own.acc.username, name:pickName(own.acc)});
+    Session.loginAccount(own.acc, own.role, 'passkey'); DB.save(); bootApp();
+  };
+  confirmBiometric = async function(reason){
+    const acc = Session.account();
+    if(!acc?.passkeys?.some(p=>p.native)){ toast('فعّل البصمة في التطبيق من ملفك الشخصي أولاً — مطلوبة لتسجيل الحضور', 'warn'); return false; }
+    try{ await nbioVerify(reason || 'تأكيد حضورك بالبصمة'); }catch(e){ toast(nbioErr(e), 'warn'); return false; }
+    const c = await nbioToken(), h = c ? sha256('nbio|'+c.password) : '';
+    const pk = acc.passkeys.find(p=>p.native && p.tokenHash===h);
+    if(!pk){ toast('بصمة هذا الهاتف لا تخص هذا الحساب', 'error'); return false; }
+    pk.lastUsedAt = new Date().toISOString(); return true;
+  };
+  removePasskey = function(id){
+    if(id===pkHint()?.credId){ try{ nbioPlugin().deleteCredentials({server:NBIO_SERVER}); }catch(e){} }
+    _removePasskey(id);
+  };
+}
+
+/* فتح التطبيق بالبصمة تلقائياً + قفل التطبيق عند الرجوع إليه */
+function nbioLockOn(){ try{ return localStorage.getItem('nu_bio_lock')==='1'; }catch(e){ return false; } }
+function nbioSetLock(on){ try{ localStorage.setItem('nu_bio_lock', on?'1':'0'); }catch(e){} DB.audit('bio.lock', on?'تفعيل قفل التطبيق بالبصمة':'إيقاف قفل التطبيق'); showProfileMenu(); }
+async function nbioAutoLogin(){
+  if(!NBIO_ON || NBIO.auto || Session.user || !pkHint()) return;
+  NBIO.auto = true;
+  if(await nbioToken()) setTimeout(()=>{ if(!Session.user && !document.getElementById('maintOverlay')) passkeyLogin(); }, 600);
+}
+async function nbioLockScreen(){
+  if(NBIO.locked) return; NBIO.locked = true;
+  const o = document.createElement('div'); o.id = 'bioLock';
+  o.innerHTML = `<div class="bl-in">${typeof CREST_REV!=='undefined'?CREST_REV:''}<h2>أثر NU مقفل</h2><p>${esc(pickName(Session.user)||'')}</p>
+    <button class="bl-btn" onclick="nbioUnlock()"><span>👆</span>افتح بالبصمة</button><button class="bl-out" onclick="document.getElementById('bioLock').remove();NBIO.locked=false;logout()">تسجيل الخروج</button></div>`;
+  document.body.appendChild(o); nbioUnlock();
+}
+async function nbioUnlock(){
+  try{ await nbioVerify('افتح أثر'); document.getElementById('bioLock')?.remove(); NBIO.locked = false; }catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(!NBIO_ON) return;
+  if(document.hidden){ NBIO.lockAt = Date.now(); return; }
+  if(Session.user && nbioLockOn() && NBIO.lockAt && Date.now()-NBIO.lockAt > 60000 && Session.account()?.passkeys?.some(p=>p.native)) nbioLockScreen();
+});
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -10810,6 +10924,7 @@ function fillAuthScreen(){
   lc.className = 'cloud-chip ' + (!Cloud.enabled ? 'local' : Cloud.online ? 'on' : 'off');
   lc.textContent = !Cloud.enabled ? 'تخزين محلي' : Cloud.online ? 'متصل بالسحابة' : 'غير متصل';
   refreshPasskeyButton();
+  try{ nbioAutoLogin(); }catch(e){}
 }
 function bootApp(){
   const d = DB.data;
@@ -10863,8 +10978,9 @@ function showProfileMenu(){
     <div id="pkList">${pks.length ? pks.map(p=>`<div class="letter-row"><div><b>${esc(p.label)}</b>
       <div class="text-dim" style="font-size:.72rem">فُعّلت ${fmtDT(p.createdAt)} · آخر استخدام ${p.lastUsedAt?fmtDT(p.lastUsedAt):'—'}${pkHint()?.credId===p.id?' · هذا الجهاز':''}</div></div>
       <button class="btn btn-sm btn-ghost" onclick="removePasskey('${p.id}')">إزالة</button></div>`).join('') : '<p class="text-dim" style="font-size:.82rem">غير مفعّلة بعد.</p>'}</div>
-    <button class="btn btn-primary btn-sm" style="margin-top:.5rem" onclick="registerPasskey()">تفعيل على هذا الجهاز</button>
-    <p class="text-dim" style="font-size:.72rem;margin-top:.4rem">بصمتك لا تغادر جهازك؛ يحفظ النظام مفتاحاً عاماً فقط ويتحقق من توقيع رقمي عند كل استخدام.</p>
+    <button class="btn btn-primary btn-sm" style="margin-top:.5rem" onclick="registerPasskey()">${NBIO_ON?'👆 تفعيل البصمة في التطبيق':'تفعيل على هذا الجهاز'}</button>
+    ${NBIO_ON ? `<label class="bio-lock-row"><input type="checkbox" ${nbioLockOn()?'checked':''} onchange="nbioSetLock(this.checked)"> قفل التطبيق بالبصمة عند الرجوع إليه بعد دقيقة</label>` : ''}
+    <p class="text-dim" style="font-size:.72rem;margin-top:.4rem">${NBIO_ON?'بصمتك لا تغادر هاتفك؛ يتحقق منها نظام أندرويد ويحتفظ بمفتاح سري في مخزن الهاتف الآمن.':'بصمتك لا تغادر جهازك؛ يحفظ النظام مفتاحاً عاماً فقط ويتحقق من توقيع رقمي عند كل استخدام.'}</p>
     <hr class="divider">
     <div class="actions"><button class="btn btn-outline" onclick="changePasswordModal()">تغيير كلمة المرور</button>
       <button class="btn btn-danger" onclick="closeModal();logout()">خروج</button></div>

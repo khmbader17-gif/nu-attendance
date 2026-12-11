@@ -82,9 +82,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="android-v8.4.${{ github.run_number }}"
+          TAG="android-v8.6.${{ github.run_number }}"
           gh release create "$TAG" athar-nu.apk \
-            --title "أثر NU لأندرويد — 8.4.${{ github.run_number }}" \
+            --title "أثر NU لأندرويد — 8.6.${{ github.run_number }}" \
             --notes "ثبّت التطبيق من صفحة التحميل: https://khmbader17-gif.github.io/nu-attendance/install.html" \
             --latest
 

@@ -1,5 +1,5 @@
 // أثر NU — عامل الخدمة: يفتح التطبيق دون إنترنت ويحدّثه تلقائياً
-const V = 'athar-v8.5';
+const V = 'athar-v8.6';
 const CORE = ['./', 'index.html', 'install.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const CDN = /^(https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net))\//;

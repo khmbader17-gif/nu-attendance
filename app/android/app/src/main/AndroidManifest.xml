@@ -43,6 +43,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- التنبيهات بالصوت والاهتزاز -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- الدخول وتأكيد الحضور بالبصمة -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- التحقق من الموقع عند تسجيل الحضور -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
