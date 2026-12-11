@@ -1,5 +1,5 @@
 // أثر NU — عامل الخدمة: يفتح التطبيق دون إنترنت ويحدّثه تلقائياً
-const V = 'athar-v8.6';
+const V = 'athar-v8.7';
 const CORE = ['./', 'index.html', 'install.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const CDN = /^(https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net))\//;
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin === location.origin && (url.pathname.endsWith('maintenance.json') || url.pathname.endsWith('version.json'))) return; // حالة الصيانة تُقرأ من الشبكة دائماً
+  if (url.origin === location.origin && (url.pathname.endsWith('maintenance.json') || url.pathname.endsWith('version.json') || url.pathname.endsWith('cloud.json'))) return; // حالة الصيانة تُقرأ من الشبكة دائماً
   if (url.origin === location.origin) {
     // الشبكة أولاً ودون ذاكرة المتصفح المؤقتة، حتى يصل كل تحديث فوراً لكل الأجهزة
     const fresh = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });

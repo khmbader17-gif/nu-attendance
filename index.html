@@ -731,6 +731,7 @@ html.maint-on body{overflow:hidden}
 .mt-steps{font-size:.84rem;padding-inline-start:1.2rem;margin:.6rem 0}
 .mt-or{text-align:center;color:var(--text-dim);font-size:.78rem;margin:.7rem 0 .5rem}
 .btn-block+.btn-block{margin-top:.45rem}
+.cloud-site{margin-top:.8rem;padding:.75rem .85rem;border:1px dashed var(--border);border-radius:12px;background:var(--bg)}.cloud-site.on{border-style:solid;border-color:var(--c-present)}.cloud-site b{display:block;font-size:.9rem}.cloud-site small{display:block;color:var(--text-dim);font-size:.78rem;margin:.2rem 0 .4rem}
 .mt-pre{direction:ltr;text-align:left;font-size:.72rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.6rem;overflow:auto;max-height:240px}
 .mt-preview{background:radial-gradient(120% 90% at 80% 0%,#3A3487,#1E1A52);color:#fff;border-radius:16px;padding:1.6rem 1rem}
 .mt-card.mini h1{font-size:1.3rem}.mt-card.mini .mt-gear{font-size:2.4rem}
@@ -1145,7 +1146,7 @@ html[data-theme="dark"] .msg-th-sub{color:var(--c-accent)}
       </div>
     </header>
     <main class="content" id="mainContent"></main>
-    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.6</span></footer>
+    <footer class="app-footer"><span id="footUni"></span><span>أثر NU — نظام الحضور الذكي · الإصدار 8.7</span></footer>
   </div>
 </div>
 
@@ -4492,6 +4493,11 @@ async function renderSettings(){
           <button class="btn btn-primary btn-sm" type="button" onclick="saveCloud()">حفظ وتفعيل</button>
           ${Cloud.enabled?`<button class="btn btn-danger btn-sm" type="button" onclick="disconnectCloud()">فصل</button>`:''}
         </div>
+        ${(Session.role==='admin'||Session.has('maintenance.manage')) ? `<div class="cloud-site ${cloudSiteOn()?'on':''}">
+          <b>${cloudSiteOn()?'🌐 مفعّلة لكل الأجهزة':'🌐 تعميم على كل الأجهزة'}</b>
+          <small>${cloudSiteOn()?'كل هاتف وحاسوب وتطبيق يفتح أثر يتصل بهذه السحابة تلقائياً ويعمل على البيانات نفسها.':'بعد نجاح الاتصال هنا، انشر الإعداد ليتصل به كل المستخدمين تلقائياً دون أي إعداد على أجهزتهم.'}</small>
+          <div class="actions">${Cloud.enabled && !cloudSiteOn() ? `<button class="btn btn-primary btn-sm" type="button" onclick="cloudPublishSite(true)">🚀 تعميم على كل الأجهزة</button>` : ''}
+          ${cloudSiteOn() ? `<button class="btn btn-ghost btn-sm" type="button" onclick="cloudPublishSite(false)">إيقاف التعميم</button>` : ''}</div></div>` : ''}
         <p class="text-dim" style="font-size:.72rem;margin-top:.5rem">الإعداد هنا يخص هذا الجهاز. لتعمل كل الأجهزة تلقائياً ضع القيم في <code>CLOUD_CONFIG</code> داخل الملف قبل نشره.</p>
       </div>
     </div>
@@ -10575,7 +10581,7 @@ function maintPreview(){
 }
 
 /* ---------- التحديث التلقائي: كل جهاز يتحقق من رقم الإصدار المنشور ويحدّث نفسه ---------- */
-const APP_BUILD = '8.6';
+const APP_BUILD = '8.7';
 const UPD = {busy:false};
 async function updCheck(){
   if(UPD.busy || !/^https?:/.test(location.protocol)) return;
@@ -10847,6 +10853,38 @@ document.addEventListener('visibilitychange', ()=>{
   if(Session.user && nbioLockOn() && NBIO.lockAt && Date.now()-NBIO.lockAt > 60000 && Session.account()?.passkeys?.some(p=>p.native)) nbioLockScreen();
 });
 
+
+/* ============================================================
+   ☁️ المزامنة السحابية لكل الأجهزة (الإصدار 8.7)
+   إعداد Supabase يُنشر مرة واحدة في ملف cloud.json على الموقع، فيتصل به كل هاتف وحاسوب وتطبيق تلقائياً
+   ============================================================ */
+async function cloudSiteConfig(){
+  if(!/^https?:/.test(location.protocol)) return;
+  let c = null;
+  try{
+    const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 4000);
+    const r = await fetch('cloud.json?t='+Date.now(), {cache:'no-store', signal:ctl.signal}); clearTimeout(t);
+    if(r.ok){ c = await r.json(); try{ localStorage.setItem('nu_cloud_site', JSON.stringify(c||{})); }catch(e){} }
+  }catch(e){ try{ c = JSON.parse(localStorage.getItem('nu_cloud_site')||'null'); }catch(x){} }
+  if(c && c.enabled!==false && /^https:\/\/.+/.test(c.url||'') && (c.anonKey||'').length>20){ CLOUD_CONFIG.url = c.url; CLOUD_CONFIG.anonKey = c.anonKey; if(c.table) CLOUD_CONFIG.table = c.table; }
+}
+function cloudSiteOn(){ return !!(CLOUD_CONFIG.url && CLOUD_CONFIG.anonKey); }
+async function cloudPublishSite(on){
+  if(Session.role!=='admin' && !Session.has('maintenance.manage')){ toast('للعمادة والمطورين فقط','error'); return; }
+  const cfg = Cloud.config();
+  if(on && !cfg){ toast('أدخل رابط Supabase والمفتاح العام ثم «حفظ وتفعيل» أولاً','warn'); return; }
+  if(!maintPubStored()){ toast('اربط النشر أولاً من صفحة «وضع الصيانة» (مرة واحدة للمطوّر)','warn'); nav('maintenance'); return; }
+  if(on && !(await uiConfirm('ستتصل كل الأجهزة بهذه السحابة وتعمل على بيانات واحدة مشتركة. متابعة؟'))) return;
+  if(!(await maintUnlock())) return;
+  const body = on ? {enabled:true, url:cfg.url, anonKey:cfg.anonKey, table:cfg.table||'nu_records', by:Session.user.name, updatedAt:new Date().toISOString()} : {enabled:false, updatedAt:new Date().toISOString()};
+  try{
+    let sha; try{ sha = (await maintGh('GET','contents/cloud.json?ref=main')).sha; }catch(e){ sha = undefined; }
+    await maintGh('PUT','contents/cloud.json', {message:on?'المزامنة السحابية: تعميم على كل الأجهزة':'المزامنة السحابية: إيقاف التعميم', content:maintB64(JSON.stringify(body,null,2)+'\n'), branch:'main', ...(sha?{sha}:{})});
+    DB.audit('cloud.site', on ? 'تعميم المزامنة على كل الأجهزة' : 'إيقاف تعميم المزامنة');
+    toast(on ? '✅ عُمّمت — تتصل الأجهزة بالسحابة خلال دقيقة تقريباً' : 'أُوقف التعميم', 'success');
+  }catch(e){ toast('❌ '+e.message, 'error'); }
+}
+
 const SYNC_SAFE_PAGES = ['permissions','nudges','pulse','network','dashboard','studentPortal','checkIn','intervention','integrity','insights','leaderboard','warnings','excuses','audit','reports','students'];
 function setupSync(){
   if(!Storage._bc) return;
@@ -11020,6 +11058,7 @@ document.addEventListener('click', e=>{
   btn.disabled = true; btn.textContent = 'جارٍ تحميل البيانات…';
   try{
     await Storage.init();
+    try{ await cloudSiteConfig(); }catch(e){}
     const cfg = Cloud.config();
     let loaded = false;
     if(cfg){
