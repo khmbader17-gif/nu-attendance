@@ -1,5 +1,5 @@
 // أثر NU — عامل الخدمة: يفتح التطبيق دون إنترنت ويحدّثه تلقائياً
-const V = 'athar-v8.3';
+const V = 'athar-v8.4';
 const CORE = ['./', 'index.html', 'install.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const CDN = /^(https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net))\//;
@@ -31,4 +31,14 @@ self.addEventListener('fetch', e => {
       return hit || net;
     })));
   }
+});
+
+// الضغط على إشعار النظام يفتح أثر (أو يُظهر النافذة المفتوحة)
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) return c.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });

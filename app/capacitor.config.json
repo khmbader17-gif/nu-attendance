@@ -6,11 +6,19 @@
     "url": "https://khmbader17-gif.github.io/nu-attendance/?source=android",
     "androidScheme": "https",
     "errorPath": "offline.html",
-    "allowNavigation": ["khmbader17-gif.github.io"]
+    "allowNavigation": [
+      "khmbader17-gif.github.io"
+    ]
   },
   "android": {
     "backgroundColor": "#2B256D",
     "adjustMarginsForEdgeToEdge": "force",
     "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_athar",
+      "iconColor": "#2B256D"
+    }
   }
 }

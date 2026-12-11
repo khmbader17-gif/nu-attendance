@@ -41,6 +41,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- مسح رمز QR والبطاقة الرقمية -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- التنبيهات بالصوت والاهتزاز -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- التحقق من الموقع عند تسجيل الحضور -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
