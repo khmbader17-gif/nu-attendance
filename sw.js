@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin === location.origin && (url.pathname.endsWith('maintenance.json') || url.pathname.endsWith('version.json') || url.pathname.endsWith('cloud.json'))) return; // حالة الصيانة تُقرأ من الشبكة دائماً
+  if (url.origin === location.origin && (url.pathname.endsWith('maintenance.json') || url.pathname.endsWith('version.json') || url.pathname.endsWith('cloud.json') || url.pathname.endsWith('oman-hijri.json'))) return; // حالة الصيانة تُقرأ من الشبكة دائماً
   if (url.origin === location.origin) {
     // الشبكة أولاً ودون ذاكرة المتصفح المؤقتة، حتى يصل كل تحديث فوراً لكل الأجهزة
     const fresh = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
