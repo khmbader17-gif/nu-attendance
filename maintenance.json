@@ -1,11 +1,11 @@
 {
-  "active": true,
+  "active": false,
   "scheduled": false,
   "title": "النظام قيد الصيانة",
   "message": "نعمل على تحديث «أثر» بميزات جديدة. سيعود النظام للعمل قريباً — شكراً لصبركم.",
   "allow": [
     "admin"
   ],
-  "startsAt": "2026-12-10T19:59:38.355797Z",
-  "endsAt": "2026-12-10T20:59:38.355797Z"
+  "startsAt": null,
+  "endsAt": null
 }
