@@ -9,7 +9,7 @@
    ============================================================ */
 import postgres from 'npm:postgres@3.4.5';
 
-const VERSION = 'athar-sync 1.0';
+const VERSION = 'athar-sync 1.1';
 const DB_URL = Deno.env.get('SUPABASE_DB_URL') || Deno.env.get('ATHAR_DB_URL');
 const sql = postgres(DB_URL, {prepare:false, max:4, idle_timeout:20, connect_timeout:10});
 const CORS = {'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Methods':'POST, OPTIONS',
@@ -31,13 +31,31 @@ const passHash = (u, p)=>sha256hex('nuo|' + String(u).trim().toLowerCase() + '|'
 function hashShort(str){ let h = 0; for(let i=0;i<str.length;i++){ h = (h<<5)-h+str.charCodeAt(i); h |= 0; } return Math.abs(h).toString(36).toUpperCase().slice(0,8); }
 function muscatHM(d=new Date()){ return new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Muscat', hour:'2-digit', minute:'2-digit', hour12:false}).format(d); }
 
+/* ---------- إشارة فورية لكل الأجهزة (Supabase Realtime Broadcast) ----------
+   الإشارة لا تحمل أي بيانات — مجرد «تغيّر شيء»، والجهاز يسحب ما يخصه عبر الدالة بعد التحقق من هويته */
+function serviceKey(){
+  const k = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'); if(k) return k;
+  try{ const j = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')||'{}'); return j.default || Object.values(j)[0] || null; }catch(e){ return null; }
+}
+async function broadcast(event, payload={}){
+  const url = Deno.env.get('SUPABASE_URL'), key = serviceKey(); if(!url || !key) return false;
+  const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 2500);
+  try{
+    const r = await fetch(url.replace(/\/+$/,'') + '/realtime/v1/api/broadcast', {method:'POST', signal:ctl.signal,
+      headers:{'Content-Type':'application/json', apikey:key, Authorization:'Bearer '+key},
+      body:JSON.stringify({messages:[{topic:'athar', event, payload:{...payload, t:Date.now()}, private:false}]})});
+    return r.ok;
+  }catch(e){ return false; }finally{ clearTimeout(t); }
+}
+
 /* ---------- الإعداد والرموز ---------- */
 let CFG = null;
 async function cfg(){
-  if(CFG && CFG.at > Date.now()-60000) return CFG;
+  if(CFG && CFG.at > Date.now()-15000) return CFG;
   const rows = await sql`select k, v from athar_config`;
   const m = {}; rows.forEach(r=>m[r.k] = r.v);
-  CFG = {at:Date.now(), secret:m.token_secret, setup:m.setup_code, initialized:m.initialized==='true', tokenVer:m.token_version||'1'};
+  let maint = null; try{ maint = m.maintenance ? JSON.parse(m.maintenance) : null; }catch(e){}
+  CFG = {at:Date.now(), secret:m.token_secret, setup:m.setup_code, initialized:m.initialized==='true', tokenVer:m.token_version||'1', maint};
   return CFG;
 }
 async function hmac(key, msg){ const k = await crypto.subtle.importKey('raw', enc.encode(key), {name:'HMAC', hash:'SHA-256'}, false, ['sign']); return b64u(await crypto.subtle.sign('HMAC', k, enc.encode(msg))); }
@@ -206,7 +224,7 @@ async function rule(me, row, ex, ctx){
 }
 
 /* ---------- الإجراءات ---------- */
-async function actStatus(){ const c = await cfg(); const n = await sql`select count(*)::int as n from athar_rows where not deleted`; return json({ok:true, version:VERSION, initialized:c.initialized, rows:n[0].n, now:new Date().toISOString()}); }
+async function actStatus(){ const c = await cfg(); const n = await sql`select count(*)::int as n from athar_rows where not deleted`; return json({ok:true, version:VERSION, initialized:c.initialized, rows:n[0].n, now:new Date().toISOString(), maint:c.maint, rt:'athar'}); }
 
 async function actBootstrap(b){
   const c = await cfg();
@@ -221,7 +239,7 @@ async function actBootstrap(b){
   if(b.done){
     await sql`insert into athar_config(k, v) values('initialized', 'true') on conflict(k) do update set v='true'`;
     await sql`update athar_config set v=${crypto.randomUUID()} where k='setup_code'`;   // رمز الإعداد يُستعمل مرة واحدة
-    CFG = null;
+    CFG = null; broadcast('changed', {all:true});
   }
   return json({ok:true, received:rows.length});
 }
@@ -327,12 +345,27 @@ async function actPush(b){
       await t`insert into athar_rows ${t(part, 'col', 'id', 'data', 'deleted', 'updated_by')} on conflict (col, id) do update set data=excluded.data, deleted=false, updated_at=clock_timestamp(), updated_by=excluded.updated_by`; }
     for(const [col, id] of dels) await t`update athar_rows set deleted=true, data=null, updated_at=clock_timestamp(), updated_by=${me.uid} where col=${col} and id=${id}`;
   });
+  if(writes.length || dels.length) await broadcast('changed', {by:me.role==='student' || me.role==='guardian' ? 's' : 'staff', n:writes.length+dels.length});
   return json({ok:true, results, now:(await sql`select clock_timestamp() as t`)[0].t});
 }
 function stableStr(v){
   if(v===null || typeof v!=='object') return JSON.stringify(v);
   if(Array.isArray(v)) return '['+v.map(stableStr).join(',')+']';
   return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+stableStr(v[k])).join(',')+'}';
+}
+
+async function actSetMaint(b){
+  const me = await who(b.token); if(!me || (me.role!=='admin' && me.role!=='supervisor')) return fail('auth', 'للعمادة والمطورين فقط', 403);
+  const f = b.maint; let v = null;
+  if(f && (f.active || f.scheduled)){
+    const iso = x=>x && !isNaN(Date.parse(x)) ? new Date(x).toISOString() : null;
+    v = {active:!!f.active, scheduled:!!f.scheduled, title:String(f.title||'النظام قيد الصيانة').slice(0,120), message:String(f.message||'').slice(0,600),
+      startsAt:iso(f.startsAt), endsAt:iso(f.endsAt), allow:(Array.isArray(f.allow) ? f.allow : ['admin']).filter(x=>['admin','supervisor','professor'].includes(x)),
+      by:String(f.by||me.uid).slice(0,80), updatedAt:new Date().toISOString()};
+  }
+  await sql`insert into athar_config(k, v) values('maintenance', ${v ? JSON.stringify(v) : ''}) on conflict(k) do update set v=excluded.v`;
+  CFG = null; await broadcast('maint', {on:!!v});
+  return json({ok:true, maint:v});
 }
 
 async function actRevokeAll(b){
@@ -354,6 +387,7 @@ export async function handle(req){
       case 'push': return await actPush(b);
       case 'verify': return await actVerify(b);
       case 'revokeAll': return await actRevokeAll(b);
+      case 'setMaint': return await actSetMaint(b);
       default: return fail('bad_action', 'إجراء غير معروف');
     }
   }catch(e){
