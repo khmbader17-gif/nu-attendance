@@ -1,3 +1,6 @@
 {
-  "enabled": false
+  "enabled": true,
+  "url": "https://kqunnlxscrkcaqblxtnz.supabase.co",
+  "anonKey": "sb_publishable__qCqsVEtHCVOWJiwliJiVQ_hm9lXUyO",
+  "mode": "secure"
 }
