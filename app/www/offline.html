@@ -4,5 +4,11 @@
 .b{max-width:320px}h1{font-size:1.6rem;margin:.6rem 0 .2rem}p{opacity:.85;line-height:1.7}
 button{margin-top:1.2rem;background:#C99A2C;color:#2B256D;border:0;border-radius:14px;padding:.9rem 1.6rem;font-size:1rem;font-weight:700;font-family:inherit}</style></head>
 <body><div class="b"><div style="font-size:3rem">📶</div><h1>أثر NU</h1>
-<p>لا يوجد اتصال بالإنترنت الآن.<br>تأكّد من الشبكة ثم أعد المحاولة. بعد أول فتح ناجح يعمل التطبيق دون إنترنت.</p>
-<button onclick="location.href='https://khmbader17-gif.github.io/nu-attendance/?source=android'">إعادة المحاولة</button></div></body></html>
+<p>لا يوجد اتصال بالإنترنت الآن.<br>هذا أول فتح للتطبيق على هذا الجهاز ويحتاج إنترنت مرة واحدة. بعدها يعمل التطبيق دون إنترنت.</p>
+<button onclick="go()">إعادة المحاولة</button><p id="st" style="font-size:.85rem;opacity:.7;margin-top:1rem">سيُفتح تلقائياً فور عودة الاتصال…</p></div>
+<script>
+const U='https://khmbader17-gif.github.io/nu-attendance/?source=android';
+function go(){ location.href=U; }
+addEventListener('online', ()=>setTimeout(go, 600));
+setInterval(()=>{ fetch(U.replace('?source=android','version.json?t='+Date.now()), {cache:'no-store', mode:'no-cors'}).then(()=>go()).catch(()=>{}); }, 5000);
+</script></body></html>
