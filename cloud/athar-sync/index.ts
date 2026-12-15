@@ -5,11 +5,11 @@
    • الدخول بحسابات أثر نفسها ← رمز موقَّع (HMAC) صالح 30 يوماً.
    • كل دور يستلم ما يخصه فقط: الطالب يرى سجلاته وحده، ولا يصله سرّ رمز QR.
    • التحقق من رمز QR وتسجيل الحضور يتمان هنا على الخادم.
-   الإصدار 1.0 — الإعداد: athar-setup.sql ثم انشر هذا الملف باسم athar-sync
+   الإصدار 1.2 (واتساب عبر الخادم) — الإعداد: athar-setup.sql ثم انشر هذا الملف باسم athar-sync
    ============================================================ */
 import postgres from 'npm:postgres@3.4.5';
 
-const VERSION = 'athar-sync 1.1';
+const VERSION = 'athar-sync 1.2';
 const DB_URL = Deno.env.get('SUPABASE_DB_URL') || Deno.env.get('ATHAR_DB_URL');
 const sql = postgres(DB_URL, {prepare:false, max:4, idle_timeout:20, connect_timeout:10});
 const CORS = {'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Methods':'POST, OPTIONS',
@@ -368,6 +368,80 @@ async function actSetMaint(b){
   return json({ok:true, maint:v});
 }
 
+/* ---------- واتساب عبر الخادم (Meta Cloud API) ----------
+   الرمز سرّ في Supabase (WHATSAPP_TOKEN) ولا يصل لأي متصفح. */
+const WA = ()=>({token:Deno.env.get('WHATSAPP_TOKEN')||'', phoneId:(Deno.env.get('WHATSAPP_PHONE_ID')||'').replace(/\D/g,''),
+  template:Deno.env.get('WHATSAPP_TEMPLATE')||'attendance_warning', lang:Deno.env.get('WHATSAPP_LANG')||'ar',
+  version:Deno.env.get('WHATSAPP_VERSION')||'v23.0', base:Deno.env.get('WHATSAPP_API_BASE')||'https://graph.facebook.com', max:+(Deno.env.get('WHATSAPP_MAX_PER_HOUR')||100)});
+const WA_HINT = {190:'رمز الوصول منتهٍ أو غير صالح — أنشئ رمزاً جديداً وحدّث WHATSAPP_TOKEN', 131030:'الرقم غير مضاف لقائمة المستلمين المسموحين لرقم التجربة',
+  132001:'القالب غير موجود أو لم يُعتمد بهذه اللغة', 132000:'عدد متغيرات القالب لا يطابق (المطلوب 8)', 131026:'الرقم ليس لديه واتساب', 100:'معرّف رقم الهاتف أو المعاملات غير صحيحة', 10:'الرمز لا يملك صلاحية whatsapp_business_messaging'};
+function waPhone(p){ let d = String(p||'').replace(/\D/g,''); if(d.startsWith('00')) d = d.slice(2); if(/^968[79]\d{7}$/.test(d)) return d; if(/^[79]\d{7}$/.test(d)) return '968'+d; return null; }
+const waMask = p=>p && p.length>6 ? p.slice(0,3)+'••••'+p.slice(-4) : '••••';
+const waClean = v=>String(v??'').replace(/[\r\n\t]+/g,' ').replace(/ {2,}/g,' ').trim().slice(0,300) || '—';
+async function waMeta(c, to, tpl){
+  try{
+    const r = await fetch(`${c.base}/${c.version}/${encodeURIComponent(c.phoneId)}/messages`, {method:'POST',
+      headers:{Authorization:'Bearer '+c.token, 'Content-Type':'application/json'}, body:JSON.stringify({messaging_product:'whatsapp', recipient_type:'individual', to, type:'template', template:tpl})});
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok){ const code = j?.error?.code; return {ok:false, error:(WA_HINT[code] ? WA_HINT[code]+' — ' : '') + (j?.error?.error_data?.details || j?.error?.message || 'HTTP '+r.status) + (code ? ` (${code})` : '')}; }
+    return {ok:true, id:j?.messages?.[0]?.id || null};
+  }catch(e){ return {ok:false, error:'تعذّر الاتصال بـ Meta: '+(e.message||e)}; }
+}
+function waTitle(l, st){
+  if(l.type==='debar') return 'إشعار بتجاوز الحد المسموح للغياب';
+  const k = +String(l.type||'w1').slice(1), n = (st.policy?.warnings||[1,2,3]).length;
+  return k>=n ? 'إنذار نهائي بالغياب' : (['','إنذار أول بالغياب','إنذار ثانٍ بالغياب','إنذار ثالث بالغياب'][k] || 'إنذار بالغياب');
+}
+async function actWaStatus(b){
+  const me = await who(b.token); if(!me || !['admin','supervisor','professor'].includes(me.role)) return fail('auth', 'للموظفين فقط', 403);
+  const c = WA(); return json({ok:true, ready:!!(c.token && c.phoneId), phone:c.phoneId ? '••••'+c.phoneId.slice(-4) : null, template:c.template, lang:c.lang, tokenSet:!!c.token, phoneSet:!!c.phoneId});
+}
+async function actWaSend(b){
+  const me = await who(b.token); if(!me || !['admin','supervisor','professor'].includes(me.role)) return fail('auth', 'للموظفين فقط', 403);
+  const c = WA(); if(!c.token || !c.phoneId) return fail('wa_not_ready', 'أضف WHATSAPP_TOKEN وWHATSAPP_PHONE_ID في أسرار دوال Supabase', 409);
+  const st = await settings();
+  if(b.test){
+    if(me.role==='professor') return fail('auth', 'الإرسال التجريبي للعمادة', 403);
+    const to = waPhone(b.test.to); if(!to) return fail('bad_phone', 'رقم عُماني غير صحيح');
+    const tpl = b.test.hello ? {name:'hello_world', language:{code:'en_US'}}
+      : {name:c.template, language:{code:c.lang}, components:[{type:'body', parameters:['ولي الأمر', st.deanship, 'رسالة تجريبية', 'طالب تجريبي', '000000', 'TEST101 مقرر تجريبي', '0%', 'TEST-'+String(Date.now()).slice(-5)].map(t=>({type:'text', text:waClean(t)}))}]};
+    const r = await waMeta(c, to, tpl), id = 'wa_test_'+Date.now();
+    await sql`insert into athar_rows ${sql([{col:'waLogs', id, data:{id, kind:'test', at:new Date().toISOString(), to:waMask(to), status:r.ok?'sent':'failed', waMessageId:r.id||null, error:r.error||null, channel:'server', by:me.uid}, deleted:false, updated_by:'server'}], 'col','id','data','deleted','updated_by')}`;
+    broadcast('changed', {wa:1});
+    return json({ok:true, results:[{id, status:r.ok?'sent':'failed', error:r.error||undefined, waMessageId:r.id}]});
+  }
+  const results = [], writes = [];
+  const recent = await sql`select count(*)::int as n from athar_rows where col='waLogs' and not deleted and data->>'channel'='server' and data->>'status'<>'failed' and (data->>'at') > ${new Date(Date.now()-3600000).toISOString()}`;
+  let sentHour = recent[0].n;
+  const ids = (b.letterIds||[]).slice(0, 100).map(String);
+  const letters = ids.length ? await getRows(ids.map(id=>['letters', id])) : new Map();
+  const jobs = [];
+  for(const id of ids){ const l = letters.get('letters\u0001'+id); if(l) jobs.push({logId:'wa_'+l.id, kind:'letter', stuId:l.studentId, sectionId:l.sectionId, title:waTitle(l, st), rate:l.absenceRate, ref:l.refNo, extra:{letterId:l.id}}); else results.push({id:'wa_'+id, status:'failed', error:'الخطاب غير موجود في السحابة بعد — أعد المحاولة بعد ثوانٍ'}); }
+  if(b.alert?.studentId && b.alert?.sectionId){ const day = new Date().toISOString().slice(0,10); jobs.push({logId:`wa_alert_${b.alert.studentId}_${b.alert.sectionId}_${day}`, kind:'alert', stuId:String(b.alert.studentId), sectionId:String(b.alert.sectionId), title:'تنبيه بشأن الغياب', rate:b.alert.rate ?? '—', ref:'تنبيه '+day, extra:{}}); }
+  const prevs = await getRows(jobs.map(j=>['waLogs', j.logId]));
+  for(const j of jobs){
+    const prev = prevs.get('waLogs\u0001'+j.logId);
+    if(prev && ['sent','delivered','read'].includes(prev.status)){ results.push({id:j.logId, status:'duplicate'}); continue; }
+    const sec = await getRow('sections', j.sectionId);
+    if(me.role==='professor' && !(sec && (sec.professorId===me.uid || (sec.schedule||[]).some(x=>x.professorId===me.uid)))){ results.push({id:j.logId, status:'failed', error:'ليست من شعبك'}); continue; }
+    if(sentHour >= c.max){ results.push({id:j.logId, status:'failed', error:`بلغ حد الإرسال (${c.max} في الساعة)`}); continue; }
+    const stu = await getRow('students', j.stuId), crs = sec ? await getRow('courses', sec.courseId) : null, phone = waPhone(stu?.guardianPhone);
+    if(j.kind==='alert' && !(stu?.enrollments||[]).some(e=>e.sectionId===j.sectionId)){ results.push({id:j.logId, status:'failed', error:'الطالب غير مسجّل في الشعبة'}); continue; }
+    const log = {id:j.logId, kind:j.kind, studentId:j.stuId, sectionId:j.sectionId, ...j.extra, at:new Date().toISOString(), attempts:(prev?.attempts||0)+1, channel:'server', by:me.uid};
+    if(!stu || !phone) Object.assign(log, {status:'failed', error:'لا يوجد رقم هاتف عُماني صالح لولي الأمر', to:''});
+    else {
+      const params = [stu.guardianName||'ولي الأمر', st.deanship, j.title, stu.name, stu.studentNo, `${crs?.code||''} ${crs?.name||''}`, `${j.rate}%`, j.ref];
+      const r = await waMeta(c, phone, {name:c.template, language:{code:c.lang}, components:[{type:'body', parameters:params.map(t=>({type:'text', text:waClean(t)}))}]});
+      Object.assign(log, {to:waMask(phone), status:r.ok?'sent':'failed', waMessageId:r.id||null, error:r.error||null});
+      if(r.ok) sentHour++;
+    }
+    writes.push({col:'waLogs', id:j.logId, data:log, deleted:false, updated_by:'server'});
+    results.push({id:j.logId, status:log.status, error:log.error||undefined});
+  }
+  if(writes.length){ await sql`insert into athar_rows ${sql(writes, 'col','id','data','deleted','updated_by')} on conflict (col, id) do update set data=excluded.data, deleted=false, updated_at=clock_timestamp(), updated_by='server'`; broadcast('changed', {wa:writes.length}); }
+  return json({ok:true, results});
+}
+
 async function actRevokeAll(b){
   const me = await who(b.token); if(!me || me.role!=='admin') return fail('auth', 'للعمادة فقط', 403);
   await sql`insert into athar_config(k, v) values('token_version', ${String(Date.now())}) on conflict(k) do update set v=excluded.v`; CFG = null;
@@ -388,6 +462,8 @@ export async function handle(req){
       case 'verify': return await actVerify(b);
       case 'revokeAll': return await actRevokeAll(b);
       case 'setMaint': return await actSetMaint(b);
+      case 'waSend': return await actWaSend(b);
+      case 'waStatus': return await actWaStatus(b);
       default: return fail('bad_action', 'إجراء غير معروف');
     }
   }catch(e){
