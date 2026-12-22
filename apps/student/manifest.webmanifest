@@ -1,0 +1,38 @@
+{
+ "name": "أثر — الطالب",
+ "short_name": "الطالب",
+ "description": "تسجيل الحضور، ومتابعة نسبة الغياب، والأعذار والواجبات والدرجات.",
+ "id": "/nu-attendance/apps/student/",
+ "start_url": "../../?app=student&source=app",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#1D4ED8",
+ "theme_color": "#1D4ED8",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

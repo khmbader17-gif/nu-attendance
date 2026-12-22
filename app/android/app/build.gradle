@@ -4,7 +4,7 @@ android {
     namespace "om.nu.athar"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "om.nu.athar"
+        applicationId (System.getenv("APP_ID") ?: "om.nu.athar")
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // رقم الإصدار يأتي من رقم البناء في GitHub Actions حتى يقبل الهاتف التحديث فوق النسخة السابقة

@@ -10,5 +10,5 @@ button{margin-top:1.2rem;background:#C99A2C;color:#2B256D;border:0;border-radius
 const U='https://khmbader17-gif.github.io/nu-attendance/?source=android';
 function go(){ location.href=U; }
 addEventListener('online', ()=>setTimeout(go, 600));
-setInterval(()=>{ fetch(U.replace('?source=android','version.json?t='+Date.now()), {cache:'no-store', mode:'no-cors'}).then(()=>go()).catch(()=>{}); }, 5000);
+setInterval(()=>{ fetch(U.split('?')[0]+'version.json?t='+Date.now(), {cache:'no-store', mode:'no-cors'}).then(()=>go()).catch(()=>{}); }, 5000);
 </script></body></html>

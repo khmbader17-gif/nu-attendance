@@ -12,8 +12,31 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {key: nu,      id: om.nu.athar,         name: 'أثر NU',        app: ''}
+          - {key: admin,   id: om.nu.athar.admin,   name: 'أثر الإدارة',   app: admin}
+          - {key: prof,    id: om.nu.athar.prof,    name: 'أثر الأستاذ',   app: prof}
+          - {key: student, id: om.nu.athar.student, name: 'أثر الطالب',    app: student}
+          - {key: parent,  id: om.nu.athar.parent,  name: 'أثر ولي الأمر', app: parent}
+          - {key: control, id: om.nu.athar.control, name: 'أثر التحكم',    app: control}
     steps:
       - uses: actions/checkout@v4
+
+      - name: تجهيز نسخة التطبيق (${{ matrix.name }})
+        if: matrix.app != ''
+        working-directory: app
+        env:
+          APP: ${{ matrix.app }}
+          NAME: ${{ matrix.name }}
+        run: |
+          sed -i "s#?source=android#?app=$APP\&source=android#g" capacitor.config.json www/index.html www/offline.html
+          sed -i "s#\"appName\": \"[^\"]*\"#\"appName\": \"$NAME\"#" capacitor.config.json
+          cp -r variants/$APP/res/. android/app/src/main/res/
+          sed -i "s#<string name=\"app_name\">[^<]*</string>#<string name=\"app_name\">$NAME</string>#; s#<string name=\"title_activity_main\">[^<]*</string>#<string name=\"title_activity_main\">$NAME</string>#" android/app/src/main/res/values/strings.xml
+          grep -n "url\|appName" capacitor.config.json; grep -n "app_name" android/app/src/main/res/values/strings.xml
 
       - uses: actions/setup-java@v4
         with:
@@ -71,24 +94,33 @@ jobs:
         working-directory: app/android
         env:
           VERSION_CODE: ${{ github.run_number }}
+          APP_ID: ${{ matrix.id }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/athar-nu.apk"
-          ls -la "$GITHUB_WORKSPACE/athar-nu.apk"
-          keytool -printcert -jarfile "$GITHUB_WORKSPACE/athar-nu.apk" | grep -m1 SHA256 || true
-
-      - name: نشر الإصدار (رابط ثابت للتحميل)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="android-v8.6.${{ github.run_number }}"
-          gh release create "$TAG" athar-nu.apk \
-            --title "أثر NU لأندرويد — 8.6.${{ github.run_number }}" \
-            --notes "ثبّت التطبيق من صفحة التحميل: https://khmbader17-gif.github.io/nu-attendance/install.html" \
-            --latest
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/athar-${{ matrix.key }}.apk"
+          ls -la "$GITHUB_WORKSPACE/athar-${{ matrix.key }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: athar-nu-apk
-          path: athar-nu.apk
+          name: apk-${{ matrix.key }}
+          path: athar-${{ matrix.key }}.apk
+
+  release:
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: apk-*
+          merge-multiple: true
+      - name: نشر الإصدار (روابط ثابتة لكل التطبيقات)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la *.apk
+          TAG="android-v12.${{ github.run_number }}"
+          gh release create "$TAG" *.apk --repo "${{ github.repository }}" \
+            --title "تطبيقات أثر NU لأندرويد — 12.${{ github.run_number }}" \
+            --notes "تطبيق لكل دور: الإدارة، الأستاذ، الطالب، ولي الأمر، والتحكم للمطوّرين. صفحة التثبيت: https://khmbader17-gif.github.io/nu-attendance/apps/" \
+            --latest

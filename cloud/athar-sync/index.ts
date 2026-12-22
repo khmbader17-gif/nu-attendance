@@ -5,11 +5,11 @@
    • الدخول بحسابات أثر نفسها ← رمز موقَّع (HMAC) صالح 30 يوماً.
    • كل دور يستلم ما يخصه فقط: الطالب يرى سجلاته وحده، ولا يصله سرّ رمز QR.
    • التحقق من رمز QR وتسجيل الحضور يتمان هنا على الخادم.
-   الإصدار 1.3 (لوحة المطوّرين: إعادة هيكلة الإدارة والعمادة) — الإعداد: athar-setup.sql ثم انشر هذا الملف باسم athar-sync
+   الإصدار 1.4 (تطبيقات الأدوار ومركز التحكم: تحديث كل الأجهزة وإحصاءات السحابة) — الإعداد: athar-setup.sql ثم انشر هذا الملف باسم athar-sync
    ============================================================ */
 import postgres from 'npm:postgres@3.4.5';
 
-const VERSION = 'athar-sync 1.3';
+const VERSION = 'athar-sync 1.4';
 const DB_URL = Deno.env.get('SUPABASE_DB_URL') || Deno.env.get('ATHAR_DB_URL');
 const sql = postgres(DB_URL, {prepare:false, max:4, idle_timeout:20, connect_timeout:10});
 const CORS = {'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Methods':'POST, OPTIONS',
@@ -55,7 +55,7 @@ async function cfg(){
   const rows = await sql`select k, v from athar_config`;
   const m = {}; rows.forEach(r=>m[r.k] = r.v);
   let maint = null; try{ maint = m.maintenance ? JSON.parse(m.maintenance) : null; }catch(e){}
-  CFG = {at:Date.now(), secret:m.token_secret, setup:m.setup_code, initialized:m.initialized==='true', tokenVer:m.token_version||'1', maint};
+  CFG = {at:Date.now(), secret:m.token_secret, setup:m.setup_code, initialized:m.initialized==='true', tokenVer:m.token_version||'1', maint, reloadAt:+m.reload_at||0};
   return CFG;
 }
 async function hmac(key, msg){ const k = await crypto.subtle.importKey('raw', enc.encode(key), {name:'HMAC', hash:'SHA-256'}, false, ['sign']); return b64u(await crypto.subtle.sign('HMAC', k, enc.encode(msg))); }
@@ -226,7 +226,7 @@ async function rule(me, row, ex, ctx){
 }
 
 /* ---------- الإجراءات ---------- */
-async function actStatus(){ const c = await cfg(); const n = await sql`select count(*)::int as n from athar_rows where not deleted`; return json({ok:true, version:VERSION, initialized:c.initialized, rows:n[0].n, now:new Date().toISOString(), maint:c.maint, rt:'athar'}); }
+async function actStatus(){ const c = await cfg(); const n = await sql`select count(*)::int as n from athar_rows where not deleted`; return json({ok:true, version:VERSION, initialized:c.initialized, rows:n[0].n, now:new Date().toISOString(), maint:c.maint, reloadAt:c.reloadAt||0, rt:'athar'}); }
 
 async function actBootstrap(b){
   const c = await cfg();
@@ -455,8 +455,22 @@ async function actWaSend(b){
   return json({ok:true, results});
 }
 
+const isDevOrAdmin = me=>!!me && (me.role==='admin' || (me.role==='supervisor' && me.row?.dev===true && me.row?.active!==false));
+async function actForceReload(b){
+  const me = await who(b.token); if(!isDevOrAdmin(me)) return fail('auth', 'للمطوّرين والعمادة فقط', 403);
+  const at = Date.now();
+  await sql`insert into athar_config(k, v) values('reload_at', ${String(at)}) on conflict(k) do update set v=excluded.v`; CFG = null;
+  await broadcast('reload', {at});
+  return json({ok:true, at});
+}
+async function actCtlStats(b){
+  const me = await who(b.token); if(!isDevOrAdmin(me)) return fail('auth', 'للمطوّرين والعمادة فقط', 403);
+  const cols = {}; (await sql`select col, count(*)::int as n from athar_rows where not deleted group by col`).forEach(r=>cols[r.col] = r.n);
+  const recent = (await sql`select col, updated_at as at, updated_by as by from athar_rows where col not in ('audit') order by updated_at desc limit 12`).map(r=>({col:r.col, at:r.at, by:r.by}));
+  return json({ok:true, cols, recent, version:VERSION});
+}
 async function actRevokeAll(b){
-  const me = await who(b.token); if(!me || me.role!=='admin') return fail('auth', 'للعمادة فقط', 403);
+  const me = await who(b.token); if(!isDevOrAdmin(me)) return fail('auth', 'للمطوّرين والعمادة فقط', 403);
   await sql`insert into athar_config(k, v) values('token_version', ${String(Date.now())}) on conflict(k) do update set v=excluded.v`; CFG = null;
   return json({ok:true});
 }
@@ -477,6 +491,8 @@ export async function handle(req){
       case 'setMaint': return await actSetMaint(b);
       case 'waSend': return await actWaSend(b);
       case 'waStatus': return await actWaStatus(b);
+      case 'forceReload': return await actForceReload(b);
+      case 'ctlStats': return await actCtlStats(b);
       default: return fail('bad_action', 'إجراء غير معروف');
     }
   }catch(e){

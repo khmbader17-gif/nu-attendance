@@ -1,0 +1,38 @@
+{
+ "name": "أثر — الإدارة",
+ "short_name": "الإدارة",
+ "description": "إدارة الحضور والإنذارات والجداول والتقارير والصلاحيات.",
+ "id": "/nu-attendance/apps/admin/",
+ "start_url": "../../?app=admin&source=app",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#7A1E3A",
+ "theme_color": "#7A1E3A",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "أثر — الأستاذ",
+ "short_name": "الأستاذ",
+ "description": "تحضير الطلاب برمز QR، ورصد الغياب، والواجبات والدرجات.",
+ "id": "/nu-attendance/apps/prof/",
+ "start_url": "../../?app=prof&source=app",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#0F5E63",
+ "theme_color": "#0F5E63",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

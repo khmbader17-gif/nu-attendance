@@ -1,0 +1,38 @@
+{
+ "name": "أثر — التحكم",
+ "short_name": "التحكم",
+ "description": "مركز التحكم: تحديث كل الأجهزة، والصيانة، وهيكل الإدارة، وحالة السحابة.",
+ "id": "/nu-attendance/apps/control/",
+ "start_url": "../../?app=control&source=app",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#111827",
+ "theme_color": "#111827",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
