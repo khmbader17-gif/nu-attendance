@@ -5,11 +5,11 @@
    • الدخول بحسابات أثر نفسها ← رمز موقَّع (HMAC) صالح 30 يوماً.
    • كل دور يستلم ما يخصه فقط: الطالب يرى سجلاته وحده، ولا يصله سرّ رمز QR.
    • التحقق من رمز QR وتسجيل الحضور يتمان هنا على الخادم.
-   الإصدار 1.2 (واتساب عبر الخادم) — الإعداد: athar-setup.sql ثم انشر هذا الملف باسم athar-sync
+   الإصدار 1.3 (لوحة المطوّرين: إعادة هيكلة الإدارة والعمادة) — الإعداد: athar-setup.sql ثم انشر هذا الملف باسم athar-sync
    ============================================================ */
 import postgres from 'npm:postgres@3.4.5';
 
-const VERSION = 'athar-sync 1.2';
+const VERSION = 'athar-sync 1.3';
 const DB_URL = Deno.env.get('SUPABASE_DB_URL') || Deno.env.get('ATHAR_DB_URL');
 const sql = postgres(DB_URL, {prepare:false, max:4, idle_timeout:20, connect_timeout:10});
 const CORS = {'Access-Control-Allow-Origin':'*', 'Access-Control-Allow-Methods':'POST, OPTIONS',
@@ -170,11 +170,13 @@ async function rule(me, row, ex, ctx){
   const {col, id, deleted} = row; let d = row.data;
   if(!deleted && (!d || typeof d!=='object' || String(d.id ?? id)!==String(id)) && col!=='meta') return {no:'bad_row'};
   const R = me.role;
-  if(R==='admin') return deleted ? {ok:true} : {ok:true, data:col==='meta' ? d : preserveSecrets(col, d, ex)};
+  const dev = R==='supervisor' && me.row?.dev===true && me.row?.active!==false;
+  if(col==='staff' && deleted && id===me.uid) return {no:'self_delete'};
+  if(R==='admin' || dev) return deleted ? {ok:true} : {ok:true, data:col==='meta' ? d : preserveSecrets(col, d, ex)};
   if(col==='audit') return !deleted && !ex ? {ok:true, data:{...d, by:d.by}} : {no:'audit_append_only'};
   if(R==='supervisor'){
     if(col==='staff' && id!==me.uid) return {no:'forbidden'};
-    if(col==='staff' && !deleted) return {ok:true, data:{...preserveSecrets(col, d, ex), role:ex?.role || 'supervisor', active:ex?.active}};
+    if(col==='staff' && !deleted){ const o = {...preserveSecrets(col, d, ex), role:ex?.role || 'supervisor', active:ex?.active, perms:ex?.perms, dev:ex?.dev}; Object.keys(o).forEach(k=>o[k]===undefined && delete o[k]); return {ok:true, data:o}; }
     return deleted ? {ok:true} : {ok:true, data:col==='meta' ? d : preserveSecrets(col, d, ex)};
   }
   if(R==='professor'){
@@ -340,6 +342,17 @@ async function actPush(b){
     }
   }
   ctx.extra.forEach(x=>writes.push({...x, deleted:false, updated_by:'server'}));
+  // يبقى حساب عمادة فعّال واحد على الأقل
+  if(writes.some(w=>w.col==='staff') || dels.some(([c])=>c==='staff')){
+    const all = new Map((await sql`select id, data from athar_rows where col='staff' and not deleted`).map(r=>[r.id, r.data]));
+    writes.filter(w=>w.col==='staff').forEach(w=>all.set(w.id, w.data)); dels.filter(([c])=>c==='staff').forEach(([, id])=>all.delete(id));
+    if(![...all.values()].some(x=>x && x.role==='admin' && x.active!==false)){
+      const touched = new Set([...writes.filter(w=>w.col==='staff').map(w=>w.id), ...dels.filter(([c])=>c==='staff').map(([, id])=>id)]);
+      for(let i=writes.length-1; i>=0; i--) if(writes[i].col==='staff') writes.splice(i, 1);
+      for(let i=dels.length-1; i>=0; i--) if(dels[i][0]==='staff') dels.splice(i, 1);
+      results.forEach((r, i)=>{ if(r.col==='staff' && touched.has(r.id)){ const ex = exist.get('staff\u0001'+r.id); results[i] = {col:'staff', id:r.id, ok:false, reason:'last_admin', data:ex ? viewFor(me)('staff', ex) : null}; } });
+    }
+  }
   if(writes.length || dels.length) await sql.begin(async t=>{
     for(let i=0; i<writes.length; i+=300){ const part = writes.slice(i, i+300);
       await t`insert into athar_rows ${t(part, 'col', 'id', 'data', 'deleted', 'updated_by')} on conflict (col, id) do update set data=excluded.data, deleted=false, updated_at=clock_timestamp(), updated_by=excluded.updated_by`; }
